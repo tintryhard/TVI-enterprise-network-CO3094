@@ -32,11 +32,9 @@ DN-ASW1,P02,GigabitEthernet0/1,L22,DN-GW2,L2 trunk,up
 DN-ASW1,P03,GigabitEthernet0/2,L23,DN-PC,L2 access,up
 DN-GW1,P04,GigabitEthernet0/3,L24,DN-EDGE1,L3 OSPF,shutdown (Phase3)
 DN-GW2,P04,GigabitEthernet0/3,L25,DN-EDGE1,L3 OSPF,shutdown (Phase3)
-HQ-GW1,P05,GigabitEthernet1/0,L32,HQ-LF1,L3 OSPF,shutdown (Phase3)
-HQ-GW2,P05,GigabitEthernet1/0,L33,HQ-LF2,L3 OSPF,shutdown (Phase3)
-HQ-ASW1,P04,GigabitEthernet0/3,TEMP,HQ-SVC (temporary),Access test only,shutdown until staging
-HQ-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging
-HN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until staging
-HN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging
-DN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until staging
-DN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging
+HQ-ASW1,P04,GigabitEthernet0/3,L34,HQ-SVC,Access VLAN80 permanent,up
+HQ-ASW1,P05,GigabitEthernet1/0,X01,HQ-AUTO,Access VLAN99,shutdown until Phase5
+HN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until test
+HN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until test
+DN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until test
+DN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until test

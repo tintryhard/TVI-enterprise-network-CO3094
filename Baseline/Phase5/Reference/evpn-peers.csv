@@ -1,5 +1,0 @@
-RR,RR loopback,Client,Client loopback,ASN,AF,Expected state
-HQ-SP1,10.10.250.4,HQ-LF1,10.10.250.6,65010,EVPN,Established
-HQ-SP1,10.10.250.4,HQ-LF2,10.10.250.7,65010,EVPN,Established
-HQ-SP2,10.10.250.5,HQ-LF1,10.10.250.6,65010,EVPN,Established
-HQ-SP2,10.10.250.5,HQ-LF2,10.10.250.7,65010,EVPN,Established

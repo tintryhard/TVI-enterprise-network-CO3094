@@ -1,2 +1,2 @@
-STATIC PASS: 9 switches, 16 campus VLANs, 13 DHCP scopes, 3 LACP pairs; no DC SVI in permanent campus configs. Runtime not tested.
-GATE: port mapping remains unverified. Do not bulk paste. Verify interfaces, update map, regenerate.
+STATIC PASS (see root Tools/check_handoff.py): VLAN80 HSRP on both HQ gateways, OSPF service advertisement, 13 DHCP scopes. 17 site VLAN entries checked by Phase5 checker. Runtime not tested.
+GATE: actual port and CLI mapping unverified.

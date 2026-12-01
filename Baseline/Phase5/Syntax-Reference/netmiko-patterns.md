@@ -48,6 +48,6 @@ ntp server 10.10.47.10
 logging host 10.10.47.10
 banner motd ^CUnauthorized access to TVI infrastructure is prohibited.^C
 ```
-AAA local reference (`aaa new-model`, `aaa authentication login default local`) requires a verified local recovery user and console, and existing VTY settings review. Do not include in unattended initial push or replace current working login blindly. Validate from a second SSH session. On EOS check separate vendor syntax and no VLAN changes on spines; collect only approved baseline telemetry there unless explicit changes reviewed.
+AAA local reference (`aaa new-model`, `aaa authentication login default local`) requires a verified local recovery user and console, and existing VTY settings review. Do not include in unattended initial push or replace current working login blindly. Validate from a second SSH session.
 
 Drift syntax: use `difflib.unified_diff` on sanitized snapshots or canonical desired/current sets; exclude volatile timestamps and counters only with documented rules. Never ignore security-related lines indiscriminately. Use status values PASS/FAIL/ERROR/PENDING and report both expected and actual values for operational validation. No automated corrective push in reference scope.

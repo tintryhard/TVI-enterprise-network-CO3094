@@ -1,21 +1,9 @@
-# TVI – Simulation handoff v1.0 (Phase 6)
+# TVI Simulation Handoff Compact v3.0
+Bản simulation rút gọn 20 node, chỉ Cisco vIOS-L2, Cisco vIOS-L3 và Ubuntu Server minimal. Thay thế hoàn toàn Lite v2.0. **Production vẫn có Spine–Leaf EVPN-VXLAN; không dựng fabric trong EVE-NG bản này. Phải xin giảng viên đồng ý phạm vi rút gọn; không coi EVPN đã hoàn thành.**
 
-**Mục tiêu:** bàn giao cho người dựng lab EVE-NG. Không bao gồm report, slide hay demo script. Đây là gói tham chiếu có cấu hình chưa xác minh runtime, KHÔNG phải EVE-NG lab đã import/chạy thành công. Không có file .unl hay network image; người dựng lab phải tạo topology với đúng template/image hợp lệ đang có. Đề bài giới hạn AI cho tham khảo cú pháp/debugging; nhóm tự kiểm chứng, điều chỉnh, giải thích và xuất cấu hình thực tế.
-
-## Bắt đầu ở đây
-
-1. Mở `RUNBOOK.md` (trình tự triển khai + điểm dừng).
-2. Mở `Baseline/Phase1/Design/Topology/TVI.drawio`, trang Integrated Lab Target. Dùng `Build/01-wiring.csv` làm nguồn chính xác cho 38 dây vật lý; T01–T04 là tunnel, không nối dây.
-3. Điền image/version, RAM, port thực tế trong `Build/02-node-inventory.csv` và `Build/01-wiring.csv`. Dùng `Build/04-config-index.csv` tìm file theo hostname, KHÔNG apply theo thứ tự dòng CSV; dùng thứ tự RUNBOOK.
-4. Dựng lab từng module, ghi lỗi vào `Acceptance/issues.csv`. Chạy test tương ứng trong `Acceptance/master-test-matrix.csv` (200 test kế thừa, tất cả PENDING). `priority-tests.md` là thứ tự ưu tiên khi thiếu thời gian, không thay thế full testing.
-5. Xuất lab/config đã kiểm chứng, evidence và bảng kết quả theo `RETURN-CHECKLIST.md` để bàn giao người viết report/demo.
-
-## Cấu trúc
-- `Baseline/Phase1`–`Phase5`: giữ nguyên bản Final đã có; Phase5 là v1.1 có auto_provision.py và unit tests.
-- `Build/`: node, wiring, extra test links, index cấu hình.
-- `CLI-Reference/`: 39 đoạn CLI theo thiết bị cho Phase4/5 được mở rộng từ các matrix và ví dụ trước. Chỉ áp dụng sau review; placeholder PSK và DHCP lease bắt buộc thay. Không chứa PSK/password thật.
-- `Acceptance/`: bảng test tổng, loopback/QoS measurements, issue log, checkpoint log và traceability.
-- `Tools/check_handoff.py`: kiểm tra tĩnh gói bàn giao.
-- `Known-Gaps.md`: những mục cần xử lý hoặc ghi nhận chưa đạt.
-
-Baseline là 25 node, 38 link vật lý + 4 tunnel; thêm HQ-AUTO (1 node/1 link) cho Step9; Linux test nodes dùng lần lượt hoặc thay VPCS, không cần bật tất cả cùng lúc. Số cổng thực tế và RAM phụ thuộc image.
+- 9 switch, 5 router, 6 Linux (4 endpoint + HQ-SVC + HQ-AUTO); 31 dây vật lý và 4 tunnel logic. Không có Arista, FRR, Keepalived hay VPCS trong simulation.
+- HQ-SVC nối HQ-ASW1 Gi0/3 (L34), VLAN80 static 10.10.47.10/24, HSRP VIP .1 trên HQ-GW1/GW2. HQ-AUTO Gi1/0 (X01), VLAN99. Không nối các link L28–33/L35–36 đã bỏ.
+- Mở RUNBOOK.md, Build/00-image-profiles.md, 01-wiring.csv, 02-node-inventory.csv, 04-config-index.csv. Draw.io trang 01–06 là production, trang 07–08 là lab. Chỉ dùng trang 08 để dựng dây.
+- Cấu hình theo thứ tự Campus → optional IPv6-FHRP → Underlay → Tracking → WAN/security → QoS/automation. Phase2 đã tích hợp VLAN80; không dùng staging/transition cũ. Các CLI là reference, cần kiểm tra image và console.
+- Acceptance/master-test-matrix.csv là 183 test dự kiến; deferred-datacenter-tests.csv là 12 test DC cũ không thực hiện trong lab. Không đánh dấu PASS nếu chưa chạy thực tế. RETURN-CHECKLIST.md bàn giao evidence; Known-Gaps.md nêu giới hạn.
+- `python Tools/check_handoff.py` kiểm tra offline. Không phải file .unl, không có runtime hoặc startup-config thực tế. Tuân thủ giới hạn AI syntax/debugging trong đề; nhóm tự kiểm chứng và triển khai. Report/demo ngoài phạm vi.

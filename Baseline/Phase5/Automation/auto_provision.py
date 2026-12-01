@@ -38,7 +38,7 @@ def load_inputs(inventory, payload):
         if not isinstance(host, str) or not NAME.fullmatch(host) or host in seen:
             raise ValueError('Invalid/duplicate hostname')
         seen.add(host)
-        if dev['device_type'] not in ('cisco_ios', 'arista_eos'):
+        if dev['device_type'] != 'cisco_ios':
             raise ValueError('Unsupported driver')
         if type(dev['port']) is not int or not 1 <= dev['port'] <= 65535:
             raise ValueError('Invalid SSH port')
@@ -245,7 +245,7 @@ def validate_operational(conn, dev, folder):
             for af, cmd in [('4','show ip ospf neighbor'),('6','show ipv6 ospf neighbor')]:
                 run('ospf'+af,cmd,parse_ospf,count,lambda a,e: a==e)
         else:
-            results.append({'check':'EOS OSPF/EVPN/VXLAN','status':'PENDING','note':'Version-specific parsing; manual verification required'})
+            results.append({'check':'Non-Cisco protocol checks','status':'PENDING','note':'Version-specific parsing; manual verification required'})
     if dev['device_type']=='cisco_ios':
         for af,cmd in [('4','show ip bgp summary'),('6','show bgp ipv6 unicast summary')]:
             if bgp[af]:

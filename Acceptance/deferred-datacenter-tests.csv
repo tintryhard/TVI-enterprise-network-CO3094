@@ -1,0 +1,13 @@
+ID,Requirement,Module,Test,Expected,Actual,Status,Evidence
+P3-25,R09,HQ DC,Verify underlay paths LF1 to LF2 (OSPF routes),Two equal-cost spine paths; capture route next hops; may require platform ECMP support,,DEFERRED — instructor approval pending,
+P3-26,R09,HQ DC,Validate underlay MTU on each spine-leaf link,1500-byte inner IP plus VXLAN overhead supported; 1600 target verified; no MTU mismatch,,DEFERRED — instructor approval pending,
+P3-27,R09,HQ DC,Check all EVPN AF sessions,4 sessions total; each RR and leaf sees 2 Established peers,,DEFERRED — instructor approval pending,
+P3-28,R09,HQ DC,Check EVPN type 3 before learning host MACs,Remote VTEP appears for VNI 10080 and RT matches,,DEFERRED — instructor approval pending,
+P3-29,R09,HQ DC,Generate ARP/ping from both DC PCs; inspect type 2 and MAC tables,"Remote MAC learned through EVPN with correct VTEP next hop, not a static flood list",,DEFERRED — instructor approval pending,
+P3-30,R09,HQ DC,Ping DC-PC 10.10.47.20 to DC-PC2 10.10.47.21 and reverse,Same VLAN over two leaves; no campus L2 connection,,DEFERRED — instructor approval pending,
+P3-31,R09,HQ DC,Capture on spine-leaf link during remote DC ping,"UDP/4789, VNI 10080, outer VTEP IPs and inner Ethernet visible",,DEFERRED — instructor approval pending,
+P3-32,R09/R07,HQ DC,Repeat DC-to-DC with IPv6 hosts,Neighbor Discovery and IPv6 data transported over VNI,,DEFERRED — instructor approval pending,
+P3-33,R09/R02,HQ DC,"Stop HQ-SP1, keep SP2 and both leaves up; ping between DC endpoints","One EVPN RR session remains per leaf; one spine path remains, measure recovery",,DEFERRED — instructor approval pending,
+P3-34,R09/R02,HQ DC,Restore SP1; repeat SP2 failure independently then restore,Both paths and RR sessions recover after each failure,,DEFERRED — instructor approval pending,
+P3-35,R06/R09,HQ migration,Disconnect staging service and remove campus SVI80/VLAN80; inspect all HQ campus switches,VLAN80 absent on campus and no duplicate gateway before Linux IRB enabled,,DEFERRED — instructor approval pending,
+P3-43,R05/R09,HQ DC gateway,"Stop Keepalived on current master only; test dual-stack VIP move, restart and check recovery",One owner for each VIP; no split brain; service reachable after convergence; measured interruption,,DEFERRED — instructor approval pending,

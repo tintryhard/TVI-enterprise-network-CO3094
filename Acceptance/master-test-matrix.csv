@@ -1,4 +1,4 @@
-﻿Phase,Test ID,Target,Precondition,Procedure,Expected,Evidence to collect,Status,Actual result,Evidence path,Operator,Timestamp,Notes,Priority
+Phase,Test ID,Target,Precondition,Procedure,Expected,Evidence to collect,Status,Actual result,Evidence path,Operator,Timestamp,Notes,Priority
 2,HQ-01,HQ,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FIRST
 2,HQ-02,HQ,Campus up,show interfaces trunk on both ends,802.1Q; native 998; matching allowed list,,PENDING,,,,,,FIRST
 2,HQ-03,HQ,Po1 up,show etherchannel summary; shut one member; restore,Po1 up with one member; re-bundle after restoration,,PENDING,,,,,,FIRST
@@ -7,7 +7,7 @@
 2,HQ-06,HQ,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
 2,HQ-07,HQ,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FIRST
 2,HQ-08,HQ,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
-2,HQ-09,HQ,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,HQ-09,HQ,HQ service reachable via permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
 2,HQ-10,HQ,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
 2,HQ-11,HQ,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
 2,HN-01,HN,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FULL
@@ -18,7 +18,7 @@
 2,HN-06,HN,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
 2,HN-07,HN,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FULL
 2,HN-08,HN,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
-2,HN-09,HN,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,HN-09,HN,HQ service reachable via permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
 2,HN-10,HN,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
 2,HN-11,HN,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
 2,DN-01,DN,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FULL
@@ -29,54 +29,41 @@
 2,DN-06,DN,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
 2,DN-07,DN,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FULL
 2,DN-08,DN,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
-2,DN-09,DN,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,DN-09,DN,HQ service reachable via permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
 2,DN-10,DN,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
 2,DN-11,DN,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
 2,HQ-12,HQ,Service running; fresh client available,Stop dnsmasq; request new lease; restart and retry,No new lease while service down; successful new lease after restore,,PENDING,,,,,,FULL
-2,STG-01,All,Optional branch static stage completed,Run matching cleanup; show routes and interfaces,No temporary branch static routes remain; test links shutdown,,PENDING,,,,,,FULL
-2,STG-02,HQ,Before EVPN fabric service migration,Remove temporary VLAN80; check campus; reconnect HQ-SVC to LF1 when ready,No temporary campus SVI80; no duplicate gateway/subnet; post-migration retest pending Phase3,,PENDING,,,,,,FULL
-3,P3-01,HQ,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
-3,P3-02,HQ,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FIRST
-3,P3-03,HQ,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
-3,P3-04,HQ,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
-3,P3-05,HQ,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FIRST
-3,P3-06,HQ,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
-3,P3-07,HQ,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
-3,P3-08,HQ,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
-3,P3-09,HN,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
-3,P3-10,HN,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
-3,P3-11,HN,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
-3,P3-12,HN,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
-3,P3-13,HN,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
-3,P3-14,HN,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
-3,P3-15,HN,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
-3,P3-16,HN,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
-3,P3-17,DN,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
-3,P3-18,DN,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
-3,P3-19,DN,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
-3,P3-20,DN,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
-3,P3-21,DN,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
-3,P3-22,DN,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
-3,P3-23,DN,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
-3,P3-24,DN,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
-3,P3-25,HQ DC,,Verify underlay paths LF1 to LF2 (OSPF routes),Two equal-cost spine paths; capture route next hops; may require platform ECMP support,,PENDING,,,,,,FIRST
-3,P3-26,HQ DC,,Validate underlay MTU on each spine-leaf link,1500-byte inner IP plus VXLAN overhead supported; 1600 target verified; no MTU mismatch,,PENDING,,,,,,FULL
-3,P3-27,HQ DC,,Check all EVPN AF sessions,4 sessions total; each RR and leaf sees 2 Established peers,,PENDING,,,,,,FIRST
-3,P3-28,HQ DC,,Check EVPN type 3 before learning host MACs,Remote VTEP appears for VNI 10080 and RT matches,,PENDING,,,,,,FULL
-3,P3-29,HQ DC,,Generate ARP/ping from both DC PCs; inspect type 2 and MAC tables,"Remote MAC learned through EVPN with correct VTEP next hop, not a static flood list",,PENDING,,,,,,FIRST
-3,P3-30,HQ DC,,Ping DC-PC 10.10.47.20 to DC-PC2 10.10.47.21 and reverse,Same VLAN over two leaves; no campus L2 connection,,PENDING,,,,,,FIRST
-3,P3-31,HQ DC,,Capture on spine-leaf link during remote DC ping,"UDP/4789, VNI 10080, outer VTEP IPs and inner Ethernet visible",,PENDING,,,,,,FIRST
-3,P3-32,HQ DC,,Repeat DC-to-DC with IPv6 hosts,Neighbor Discovery and IPv6 data transported over VNI,,PENDING,,,,,,FULL
-3,P3-33,HQ DC,,"Stop HQ-SP1, keep SP2 and both leaves up; ping between DC endpoints","One EVPN RR session remains per leaf; one spine path remains, measure recovery",,PENDING,,,,,,FIRST
-3,P3-34,HQ DC,,Restore SP1; repeat SP2 failure independently then restore,Both paths and RR sessions recover after each failure,,PENDING,,,,,,FULL
-3,P3-35,HQ migration,,Disconnect staging service and remove campus SVI80/VLAN80; inspect all HQ campus switches,VLAN80 absent on campus and no duplicate gateway before IRB enabled,,PENDING,,,,,,FULL
-3,P3-36,HQ migration,,Check VARP on leaves and HQ EDGE route to 10.10.47.0/24,Shared VIP/MAC; physical IP unique; only leaves advertise prefix,,PENDING,,,,,,FIRST
-3,P3-37,HQ migration,,"Move HQ-SVC to LF1; ping VIP, HQ user subnet and LF2 PC","Unchanged service IP/default gateway, bidirectional connectivity",,PENDING,,,,,,FULL
-3,P3-38,HQ migration,,Release/renew HQ-PC IPv4 and query DNS from HQ Linux test client,"Correct DHCP pool, gateway, DNS; DNS answer 10.10.47.10",,PENDING,,,,,,FIRST
-3,P3-39,HQ migration,,Shut GW1-to-LF1 L32 (not LF1 host port); ping HQ-SVC and renew DHCP,OSPF alternate via remaining campus/leaf link; measure loss; verify data plane,,PENDING,,,,,,FULL
-3,P3-40,HQ migration,,"Test static IPv6 HQ client to DC host/service, reverse traffic","OSPFv3 route to 2001:db8:10:50::/64, anycast gateway verified",,PENDING,,,,,,FULL
-3,P3-41,HQ limitation,,Record failure of LF1 or HQ-SVC as expected service outage,Single-homed service not HA; restore before proceeding,,PENDING,,,,,,FULL
-3,P3-42,Phase4 dependency,,Both branch DHCP/DNS after real WAN setup,PENDING until Phase4; do not mark as failure of local OSPF or as passed now,,PENDING,,,,,,FIRST
+3,P3-01,HQ,Campus/underlay or WAN as applicable,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-02,HQ,Campus/underlay or WAN as applicable,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FIRST
+3,P3-03,HQ,Campus/underlay or WAN as applicable,Execute all same-site loopback pings using Cisco Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-04,HQ,Campus/underlay or WAN as applicable,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-05,HQ,Campus/underlay or WAN as applicable,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FIRST
+3,P3-06,HQ,Campus/underlay or WAN as applicable,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-07,HQ,Campus/underlay or WAN as applicable,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-08,HQ,Campus/underlay or WAN as applicable,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-09,HN,Campus/underlay or WAN as applicable,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-10,HN,Campus/underlay or WAN as applicable,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
+3,P3-11,HN,Campus/underlay or WAN as applicable,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-12,HN,Campus/underlay or WAN as applicable,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-13,HN,Campus/underlay or WAN as applicable,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
+3,P3-14,HN,Campus/underlay or WAN as applicable,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-15,HN,Campus/underlay or WAN as applicable,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-16,HN,Campus/underlay or WAN as applicable,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-17,DN,Campus/underlay or WAN as applicable,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-18,DN,Campus/underlay or WAN as applicable,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
+3,P3-19,DN,Campus/underlay or WAN as applicable,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-20,DN,Campus/underlay or WAN as applicable,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-21,DN,Campus/underlay or WAN as applicable,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
+3,P3-22,DN,Campus/underlay or WAN as applicable,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-23,DN,Campus/underlay or WAN as applicable,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-24,DN,Campus/underlay or WAN as applicable,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-36,HQ services,Campus/underlay or WAN as applicable,Verify HSRP VLAN80 and HQ EDGE OSPF service route,GW1 Active/GW2 Standby; .1 VIP; 10.10.47.0/24 learned by EDGE,,PENDING,,,,,,FIRST
+3,P3-37,HQ services,Campus/underlay or WAN as applicable,From HQ-SVC ping .1 and authorized HQ user; test reverse,Service reachable with unchanged .10 address,,PENDING,,,,,,FULL
+3,P3-38,HQ services,Campus/underlay or WAN as applicable,Release/renew HQ-PC DHCP; query DNS,"Correct lease, VIP, DNS resolves 10.10.47.10",,PENDING,,,,,,FIRST
+3,P3-39,HQ services,Campus/underlay or WAN as applicable,"Shut GW1 P04, test HQ-SVC to edge and branch when WAN up, then restore",HSRP moves to GW2 and service traffic recovers; record loss,,PENDING,,,,,,FULL
+3,P3-40,HQ services,Campus/underlay or WAN as applicable,Test IPv6 HQ client to HQ-SVC and reverse,Service /64 in OSPFv3; verified RA/HSRPv6 if supported,,PENDING,,,,,,FULL
+3,P3-41,HQ limitation,Campus/underlay or WAN as applicable,Stop HQ-SVC or HQ-ASW1 and restore,Expected service outage; single-homed service remains SPOF,,PENDING,,,,,,FULL
+3,P3-42,WAN dependency,Campus/underlay or WAN as applicable,Both branch DHCP/DNS after WAN setup,Pending until Phase4; then verify both branches,,PENDING,,,,,,FIRST
 4,P4-01,Transport,,HQ edge to ISP1,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
 4,P4-02,Transport,,HQ edge to ISP2,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
 4,P4-03,Transport,,HN edge to ISP1,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
@@ -179,10 +166,6 @@
 5,P5-37,DN-GW2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
 5,P5-38,DN-ASW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
 5,P5-39,DN-EDGE1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
-5,P5-40,HQ-SP1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
-5,P5-41,HQ-SP2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
-5,P5-42,HQ-LF1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
-5,P5-43,HQ-LF2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
 5,P5-44,HQ campus,,"Apply reviewed VLAN delta, verify and repeat","Correct site VLAN names, second run zero changes",plan and show vlan brief,PENDING,,,,,,FIRST
 5,P5-45,HQ campus,,"Validate AAA recovery, banner, NTP and Syslog","Authorized access remains, actual sync/log event; unsupported recorded",console/SSH + service log,PENDING,,,,,,FIRST
 5,P5-46,HN campus,,"Apply reviewed VLAN delta, verify and repeat","Correct site VLAN names, second run zero changes",plan and show vlan brief,PENDING,,,,,,FULL

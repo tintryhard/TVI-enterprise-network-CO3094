@@ -1,0 +1,13 @@
+*.qcow2
+*.vmdk
+*.iso
+*.ova
+*.vdi
+.env
+secrets.yaml
+secrets.json
+.venv/
+__pycache__/
+*.pyc
+backups/
+logs/

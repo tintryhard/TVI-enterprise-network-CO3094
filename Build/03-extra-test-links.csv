@@ -1,5 +1,4 @@
-﻿ID,Device A,Port A candidate,Device B,Port B candidate,VLAN,Purpose,Actual port A,Actual port B,Status
-X01,HQ-ASW1,GigabitEthernet1/0,HQ-AUTO,lab NIC,99,Persistent automation controller; proposed addition from Phase5,,,PENDING
-X-HQ,HQ-ASW1,GigabitEthernet0/3,HQ-TEST-LINUX,lab NIC,change by test,Optional sequential second client; use DHCP for user VLAN tests; remove or shutdown after test,,,PENDING
+ID,Device A,Port A candidate,Device B,Port B candidate,VLAN,Purpose,Actual port A,Actual port B,Status
+X-HQ,HQ-ASW1,GigabitEthernet1/1,HQ-TEST-LINUX,lab NIC,change by test,Optional sequential second client; P06; never repurpose service P04 or controller P05,,,PENDING
 X-HN,HN-ASW1,GigabitEthernet0/3,HN-TEST-LINUX,lab NIC,change by test,Optional sequential second client; use DHCP for user VLAN tests; remove or shutdown after test,,,PENDING
 X-DN,DN-ASW1,GigabitEthernet0/3,DN-TEST-LINUX,lab NIC,change by test,Optional sequential second client; use DHCP for user VLAN tests; remove or shutdown after test,,,PENDING

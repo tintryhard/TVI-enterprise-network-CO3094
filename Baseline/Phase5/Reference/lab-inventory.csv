@@ -1,7 +1,7 @@
 Hostname,Site,Image family,ASN,Physical ports needed,Loopback IPv4,Loopback IPv6,Status
-HQ-GW1,HQ,IOSv-L2,,5,10.10.250.1/32,2001:db8:10:fe00::1/128,Unverified image/interface names
-HQ-GW2,HQ,IOSv-L2,,5,10.10.250.2/32,2001:db8:10:fe00::2/128,Unverified image/interface names
-HQ-ASW1,HQ,IOSv-L2,,3,,,Unverified image/interface names
+HQ-GW1,HQ,IOSv-L2,,4,10.10.250.1/32,2001:db8:10:fe00::1/128,Unverified image/interface names
+HQ-GW2,HQ,IOSv-L2,,4,10.10.250.2/32,2001:db8:10:fe00::2/128,Unverified image/interface names
+HQ-ASW1,HQ,IOSv-L2,,5,,,Unverified image/interface names
 HQ-EDGE1,HQ,IOSv,65010,4,10.10.250.3/32,2001:db8:10:fe00::3/128,Unverified image/interface names
 HN-GW1,HN,IOSv-L2,,4,10.20.250.1/32,2001:db8:20:fe00::1/128,Unverified image/interface names
 HN-GW2,HN,IOSv-L2,,4,10.20.250.2/32,2001:db8:20:fe00::2/128,Unverified image/interface names
@@ -13,14 +13,9 @@ DN-ASW1,DN,IOSv-L2,,3,,,Unverified image/interface names
 DN-EDGE1,DN,IOSv,65030,4,10.30.250.3/32,2001:db8:30:fe00::3/128,Unverified image/interface names
 ISP1,ISP1,IOSv,65100,5,,,Unverified image/interface names
 ISP2,ISP2,IOSv,65200,4,,,Unverified image/interface names
-HQ-SP1,HQ,vEOS,65010,2,10.10.250.4/32,2001:db8:10:fe00::4/128,Unverified image/interface names
-HQ-SP2,HQ,vEOS,65010,2,10.10.250.5/32,2001:db8:10:fe00::5/128,Unverified image/interface names
-HQ-LF1,HQ,vEOS,65010,5,10.10.250.6/32,2001:db8:10:fe00::6/128,Unverified image/interface names
-HQ-LF2,HQ,vEOS,65010,4,10.10.250.7/32,2001:db8:10:fe00::7/128,Unverified image/interface names
 HQ-SVC,HQ,Linux,,1,,,Unverified image/interface names
-HQ-PC,HQ,VPCS,,1,,,Unverified image/interface names
-HN-PC,HN,VPCS,,1,,,Unverified image/interface names
-DN-PC,DN,VPCS,,1,,,Unverified image/interface names
-HQ-DC-PC,HQ,VPCS,,1,,,Unverified image/interface names
-HQ-DC-PC2,HQ,VPCS,,1,,,Unverified image/interface names
-INET-PC,INET,VPCS,,1,,,Unverified image/interface names
+HQ-PC,HQ,Linux endpoint,,1,,,Unverified image/interface names
+HN-PC,HN,Linux endpoint,,1,,,Unverified image/interface names
+DN-PC,DN,Linux endpoint,,1,,,Unverified image/interface names
+INET-PC,INET,Linux endpoint,,1,,,Unverified image/interface names
+HQ-AUTO,HQ,Linux,,1,,,Unverified image/interface names

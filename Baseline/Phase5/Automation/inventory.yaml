@@ -121,46 +121,6 @@
       "note": "Candidate; confirm SSH host key and reachability. Remote edge /32 requires explicit management route exception."
     },
     {
-      "hostname": "HQ-SP1",
-      "ip": "10.10.250.4",
-      "device_type": "arista_eos",
-      "port": 22,
-      "site": "HQ",
-      "role": "dc_fabric",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
-    },
-    {
-      "hostname": "HQ-SP2",
-      "ip": "10.10.250.5",
-      "device_type": "arista_eos",
-      "port": 22,
-      "site": "HQ",
-      "role": "dc_fabric",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
-    },
-    {
-      "hostname": "HQ-LF1",
-      "ip": "10.10.250.6",
-      "device_type": "arista_eos",
-      "port": 22,
-      "site": "HQ",
-      "role": "dc_fabric",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
-    },
-    {
-      "hostname": "HQ-LF2",
-      "ip": "10.10.250.7",
-      "device_type": "arista_eos",
-      "port": 22,
-      "site": "HQ",
-      "role": "dc_fabric",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
-    },
-    {
       "hostname": "ISP1",
       "ip": null,
       "device_type": "cisco_ios",
