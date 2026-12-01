@@ -17,6 +17,6 @@ test_vlan_parser (test_auto_provision.Tests.test_vlan_parser) ... ok
 test_wrong_host (test_auto_provision.Tests.test_wrong_host) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.039s
+Ran 17 tests in 0.033s
 
 OK

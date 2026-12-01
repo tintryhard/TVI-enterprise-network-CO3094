@@ -7,10 +7,10 @@ def rows(name):
         return list(csv.DictReader(f))
 inv = json.loads((P/'Automation/inventory.yaml').read_text())['devices']
 orig = {r['Hostname']: r for r in rows('Reference/lab-inventory.csv')}
-assert len(inv) == 18 and len({r['hostname'] for r in inv}) == 18
+assert len(inv) == 14 and len({r['hostname'] for r in inv}) == 14
 assert all(d['hostname'] in orig and d['port']==22 and not d['enabled'] for d in inv)
 ips = [str(ipaddress.ip_address(d['ip'])) for d in inv if d['ip']]
-assert len(ips) == len(set(ips)) == 16
+assert len(ips) == len(set(ips)) == 12
 mgmt = {r['Site']: r for r in rows('Reference/campus-address-matrix.csv') if r['VLAN']=='99'}
 for d in inv:
     if d.get('role') == 'campus_switch':
@@ -18,12 +18,12 @@ for d in inv:
         assert d['ip'] == mgmt[d['site']][key]
     elif d['ip']:
         assert d['ip'] == str(ipaddress.ip_interface(orig[d['hostname']]['Loopback IPv4']).ip)
-print('PASS: 16 candidate enterprise management targets + 2 disabled provider records; unique addresses, baseline match')
+print('PASS: 12 candidate enterprise Cisco management targets + 2 disabled provider records; unique addresses, baseline match')
 expected = {(r['Site'], int(r['VLAN'])) for r in rows('Reference/campus-address-matrix.csv')}
 payload = json.loads((P/'Automation/vlan-payload.yaml').read_text())['sites']
 assert {(s,v['id']) for s, vs in payload.items() for v in vs} == expected
 assert all(len({v['id'] for v in vs})==len(vs) for vs in payload.values())
-print('PASS: 16 site-specific VLAN entries, DC VLAN80 excluded')
+print('PASS: 17 site-specific VLAN entries, including HQ VLAN80')
 t = rows('Reference/tunnels.csv'); q=rows('Design/qos-tunnel-map.csv')
 assert len(t)==4 and len(q)==8
 expected_ends = {(r['ID'],r[e],r['Tunnel '+e],r['Source interface '+e],r['ISP']) for r in t for e in 'AB'}

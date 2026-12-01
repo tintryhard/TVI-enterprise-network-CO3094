@@ -7,3 +7,4 @@
 5. Student adapts assignment starter: offline validate inventory and VLAN payload, read-only backup on one target, minimal provisioning on one campus switch, verify and save, repeat idempotency check. Expand only after successful test. Capture before/after on all intended devices; provider via separate trusted management or console with limitation recorded. Negative SSH tests on isolated lab only, no credential brute force.
 6. Implement read-only drift and operational validation extensions with synthetic fixtures first. Preserve raw evidence; record measured results in test matrix. Do not mark unexecuted tests PASS.
 7. Phase6 handoff: archive sanitized configs, scripts, exact image versions, evidence, actual failover measures and known limitations. No secrets in GitHub. No production SLA claims.
+

@@ -8,3 +8,4 @@ Step 8: classify/mark simulated media and prioritize it on six WAN physical egre
 
 ## v1.1 addendum — runnable automation reference
 `Automation/auto_provision.py` and `Automation/test_auto_provision.py` supersede the earlier fragment-only implementation guide. See updated `Automation/START-HERE.md` for exact commands and safety gates. The earlier v1.0 wording is retained as project history, not a claim that the script is missing. This implementation provides offline plan, backup, validate, and explicit campus-only apply (VLANs, AAA, NTP, Syslog, banner). All runtime evidence remains pending. See `Design/automation-offline-test-output.txt` for actual offline unit test output. Do not submit AI-generated reference code unchanged contrary to course rules.
+

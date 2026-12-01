@@ -178,3 +178,5 @@ Private site blocks: HCMC 10.10.0.0/16, Hanoi 10.20.0.0/16, Da Nang 10.30.0.0/16
 | ISP transport lab | 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | 2001:db8:100::/48 | /30 or /31, /127; documentation only |
 
 Specific interface assignments depend on final node inventory. VLAN 999 has no SVI. HQ service addresses reserved in first server subnet after gateway: .10 DHCP/DNS A, .11 DHCP/DNS B, .12 NTP, .13 Syslog, .14 AAA (relative to subnet network address).
+
+Lite implementation note: production IRB/anycast entries are design intent only. Lab VLAN80 uses Keepalived VRRP active/standby (.1 / ::1 VIP), physical .2/.3 and ::2/::3. VLAN801 is not simulated.

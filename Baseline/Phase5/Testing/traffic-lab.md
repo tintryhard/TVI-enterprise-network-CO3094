@@ -1,6 +1,6 @@
 # Reproducible traffic experiment
 
-VPCS cannot act as iperf3 sender/receiver. Use two lightweight Linux nodes temporarily replacing the representative endpoints at the two sites, or spare confirmed access ports with existing hardening. Do not increase the production topology. At each site use VLAN60, obtain DHCP, validate DAI binding, record actual lease and MAC; do not trust host access port. Install iperf3/tcpdump on isolated lab guests beforehand. Confirm ACL exceptions for UDP 5004, 5201 and optional 5006 plus TCP control and its return for exact endpoints, both gateways. Permit no Internet for these test Voice hosts. Revert temporary exceptions/port changes after experiments. Disable test client host firewall only via narrow approved ports, not globally.
+Reuse two existing Linux representative endpoints, or spare confirmed access ports with existing hardening. Install iperf3 in the same Ubuntu image. Do not increase the production topology. At each site use VLAN60, obtain DHCP, validate DAI binding, record actual lease and MAC; do not trust host access port. Install iperf3/tcpdump on isolated lab guests beforehand. Confirm ACL exceptions for UDP 5004, 5201 and optional 5006 plus TCP control and its return for exact endpoints, both gateways. Permit no Internet for these test Voice hosts. Revert temporary exceptions/port changes after experiments. Disable test client host firewall only via narrow approved ports, not globally.
 
 At receiver, run in separate terminals:
 ```

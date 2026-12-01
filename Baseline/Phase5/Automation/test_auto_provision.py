@@ -24,7 +24,7 @@ class Fake:
         if cmd in ('show running-config','show startup-config'): return self.cfg
         if cmd=='show ip interface brief': return 'Interface IP-Address OK? Method Status Protocol\nVlan99 10.10.46.2 YES manual up up'
         if cmd=='show vlan brief': return 'VLAN Name Status Ports\n---- ---- ------ -----\n'+'\n'.join(f'{v} {n} active' for v,n in self.vlans.items())
-        if cmd in ('show ip ospf neighbor','show ipv6 ospf neighbor'): return 'Neighbor ID Pri State Dead Time Address Interface\n10.10.250.3 0 FULL/ - 00:00:30 10.10.240.1 Gi0/3\n10.10.250.6 0 FULL/ - 00:00:30 10.10.240.5 Gi1/0'
+        if cmd in ('show ip ospf neighbor','show ipv6 ospf neighbor'): return 'Neighbor ID Pri State Dead Time Address Interface\n10.10.250.3 0 FULL/ - 00:00:30 10.10.240.1 Gi0/3'
         raise RuntimeError('Unsupported fixture')
     def send_config_set(self,cmds,**kw):
         self.commands.extend(cmds)
@@ -52,7 +52,7 @@ class Tests(unittest.TestCase):
         return r,files
     def test_load_inventory(self):
         d,s=a.load_inputs(a.BASE/'inventory.yaml',a.BASE/'vlan-payload.yaml')
-        self.assertEqual(len(d),18); self.assertEqual(sum(map(len,s.values())),16)
+        self.assertEqual(len(d),14); self.assertEqual(sum(map(len,s.values())),17)
     def test_duplicate_address_rejected(self):
         with tempfile.TemporaryDirectory() as p:
             i=Path(p)/'i.json'; i.write_text(json.dumps({'devices':[DEV,dict(DEV,hostname='OTHER')]}))

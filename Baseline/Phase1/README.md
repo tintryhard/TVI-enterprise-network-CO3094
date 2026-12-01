@@ -1,3 +1,2 @@
-# TVI Phase 1 — design baseline v1.0
-
-Start with Design/implementation-baseline.md, then requirements, architecture, security and IP plan. Open Design/Topology/TVI.drawio (8 pages). Lab CSVs provide logical port aliases and addressing, not verified CLI interface names. All lab tests remain pending. The assignment restricts AI to syntax/debugging; use this as a reference for your own team design and verification, not a ready-to-submit assessed solution.
+# Phase1 — Compact scope
+Production Draw.io pages 01–06 retained. Pages 07–08 and lab-inventory.csv/lab-links.csv are the 20-node simulation target. `ip-addressing.csv` is production, `lab-vlans.csv` is lab override for VLAN80. No EVPN runtime; see root Known-Gaps.md.

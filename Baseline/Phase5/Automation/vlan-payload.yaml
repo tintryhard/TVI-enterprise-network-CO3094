@@ -24,6 +24,10 @@
       {
         "id": 99,
         "name": "MANAGEMENT"
+      },
+      {
+        "id": 80,
+        "name": "HQ_SERVICES"
       }
     ],
     "HN": [
@@ -71,5 +75,5 @@
       }
     ]
   },
-  "note": "Campus switches only; preserve existing trunks, VLAN 998/999, SVI and security policies. DC VNI 10080 out of scope."
+  "note": "Campus switches only; VLAN80 permanent HQ services; preserve trunk/SVI/ACL and VLAN998/999."
 }

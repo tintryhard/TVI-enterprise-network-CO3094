@@ -1,4 +1,4 @@
 Site,VLAN,Subnet IPv4,Gateway,DHCP pool,IPv6 prefix,Endpoint mode,Status
-HQ,60,10.10.24.0/24,10.10.24.1,10.10.24.100-.199,2001:db8:10:3c::/64,"Temporary Linux replacing VPCS; use DHCP, verify binding and record actual lease",PENDING
-HN,60,10.20.18.0/24,10.20.18.1,10.20.18.100-.199,2001:db8:20:3c::/64,"Temporary Linux replacing VPCS; use DHCP, verify binding and record actual lease",PENDING
-DN,60,10.30.42.0/24,10.30.42.1,10.30.42.100-.199,2001:db8:30:3c::/64,"Temporary Linux replacing VPCS; use DHCP, verify binding and record actual lease",PENDING
+HQ,60,10.10.24.0/24,10.10.24.1,10.10.24.100-.199,2001:db8:10:3c::/64,"Temporary Linux replacing Linux endpoint; use DHCP, verify binding and record actual lease",PENDING
+HN,60,10.20.18.0/24,10.20.18.1,10.20.18.100-.199,2001:db8:20:3c::/64,"Temporary Linux replacing Linux endpoint; use DHCP, verify binding and record actual lease",PENDING
+DN,60,10.30.42.0/24,10.30.42.1,10.30.42.100-.199,2001:db8:30:3c::/64,"Temporary Linux replacing Linux endpoint; use DHCP, verify binding and record actual lease",PENDING

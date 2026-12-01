@@ -1,6 +1,4 @@
-# First-pass evidence (not full acceptance)
-
-Record only in master-test-matrix.csv; these IDs are a priority filter. All other rows remain required as appropriate.
+# First-pass evidence
 
 - HQ-01 — show vlan brief; inspect access ports
 - HQ-02 — show interfaces trunk on both ends
@@ -15,15 +13,9 @@ Record only in master-test-matrix.csv; these IDs are a priority filter. All othe
 - P3-05 — Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC
 - P3-09 — Verify OSPFv2 neighbors on all participating nodes
 - P3-17 — Verify OSPFv2 neighbors on all participating nodes
-- P3-25 — Verify underlay paths LF1 to LF2 (OSPF routes)
-- P3-27 — Check all EVPN AF sessions
-- P3-29 — Generate ARP/ping from both DC PCs; inspect type 2 and MAC tables
-- P3-30 — Ping DC-PC 10.10.47.20 to DC-PC2 10.10.47.21 and reverse
-- P3-31 — Capture on spine-leaf link during remote DC ping
-- P3-33 — Stop HQ-SP1, keep SP2 and both leaves up; ping between DC endpoints
-- P3-36 — Check VARP on leaves and HQ EDGE route to 10.10.47.0/24
-- P3-38 — Release/renew HQ-PC IPv4 and query DNS from HQ Linux test client
-- P3-42 — Both branch DHCP/DNS after real WAN setup
+- P3-36 — Verify HSRP VLAN80 and HQ EDGE OSPF service route
+- P3-38 — Release/renew HQ-PC DHCP; query DNS
+- P3-42 — Both branch DHCP/DNS after WAN setup
 - P4-01 — HQ edge to ISP1
 - P4-02 — HQ edge to ISP2
 - P4-03 — HN edge to ISP1

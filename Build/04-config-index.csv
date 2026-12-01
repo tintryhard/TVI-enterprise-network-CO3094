@@ -1,4 +1,4 @@
-﻿Device,Reference file,Status,Notes
+Device,Reference file,Status,Notes
 HQ-GW1,Baseline/Phase2/Configurations/Phase2/Campus/HQ-GW1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
 HQ-GW1,Baseline/Phase2/Configurations/Phase2/IPv6-FHRP/HQ-GW1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
 HQ-GW1,Baseline/Phase3/Configurations/Phase3/Tracking/HQ-GW1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
@@ -70,20 +70,6 @@ DN-EDGE1,CLI-Reference/04f-nat/DN-EDGE1.cfg,UNVERIFIED,Use order in RUNBOOK; not
 DN-EDGE1,CLI-Reference/05-qos-SUBSTITUTE-LEASES/DN-EDGE1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
 ISP1,CLI-Reference/04a-transport/ISP1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
 ISP2,CLI-Reference/04a-transport/ISP2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP1,Baseline/Phase3/Configurations/Phase3/EVPN/HQ-SP1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP1,Baseline/Phase3/Configurations/Phase3/Preflight/HQ-SP1-multi-agent.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP1,Baseline/Phase3/Configurations/Phase3/Underlay/HQ-SP1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP2,Baseline/Phase3/Configurations/Phase3/EVPN/HQ-SP2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP2,Baseline/Phase3/Configurations/Phase3/Preflight/HQ-SP2-multi-agent.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-SP2,Baseline/Phase3/Configurations/Phase3/Underlay/HQ-SP2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF1,Baseline/Phase3/Configurations/Phase3/EVPN/HQ-LF1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF1,Baseline/Phase3/Configurations/Phase3/IRB/HQ-LF1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF1,Baseline/Phase3/Configurations/Phase3/Preflight/HQ-LF1-multi-agent.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF1,Baseline/Phase3/Configurations/Phase3/Underlay/HQ-LF1.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF2,Baseline/Phase3/Configurations/Phase3/EVPN/HQ-LF2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF2,Baseline/Phase3/Configurations/Phase3/IRB/HQ-LF2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF2,Baseline/Phase3/Configurations/Phase3/Preflight/HQ-LF2-multi-agent.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
-HQ-LF2,Baseline/Phase3/Configurations/Phase3/Underlay/HQ-LF2.cfg,UNVERIFIED,Use order in RUNBOOK; not a startup-config
 DN-EDGE1,CLI-Reference/05-management-REVIEW/DN-EDGE1.cfg,UNVERIFIED,Optional management delta; review first
 HN-EDGE1,CLI-Reference/05-management-REVIEW/HN-EDGE1.cfg,UNVERIFIED,Optional management delta; review first
 HQ-ASW1,CLI-Reference/05-management-REVIEW/HQ-ASW1.cfg,UNVERIFIED,Optional management delta; review first
