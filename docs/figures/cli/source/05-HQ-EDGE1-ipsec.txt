@@ -1,0 +1,21 @@
+show crypto session brief
+Status: A- Active, U - Up, D - Down, I - Idle, S - Standby, N - Negotiating 
+        K - No IKE
+ivrf = (none)
+Peer            I/F          Username        Group/Phase1_id          Uptime   Status
+192.0.2.5       Tu100                        192.0.2.5                01:54:18 UA   
+198.51.100.5    Tu101                        198.51.100.5             01:54:21 UA   
+192.0.2.9       Tu102                        192.0.2.9                01:54:20 UA   
+198.51.100.9    Tu103                        198.51.100.9             01:54:20 UA   
+
+HQ-EDGE1#
+show crypto ikev2 sa | include READY|Encr
+2         198.51.100.1/500      198.51.100.5/500      none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+1         192.0.2.1/500         192.0.2.5/500         none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+7         198.51.100.1/500      198.51.100.9/500      none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+6         192.0.2.1/500         192.0.2.9/500         none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+HQ-EDGE1#

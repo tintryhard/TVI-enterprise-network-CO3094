@@ -11,4 +11,4 @@ Startup configurations of the 14 Cisco devices of the lab `TVI-Compact-20`, expo
 
 Secret values are replaced by `<removed>`: password hashes (`secret`, `password`) and IPsec pre-shared keys. To redeploy a device, substitute the pre-shared keys as described in `CLI-Reference/04b-ipsec-SUBSTITUTE-PSK` and recreate the management account with `Implementation/07-phase5-automation/bootstrap-ssh.cfg`.
 
-The automation script, inventory and payload are in `Baseline/Phase5/Automation/`; a sanitised backup sample is in `Implementation/07-phase5-automation/evidence/sample-backup/`.
+The automation script, inventory and payload are in `Baseline/Phase5/Automation/`; the sanitised automation backups and log are in `Implementation/07-phase5-automation/evidence/backups/` and `evidence/logs/`.

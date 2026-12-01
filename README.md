@@ -59,6 +59,7 @@ Measured convergence: gateway failure 5.4 s; gateway uplink failure 2.8 s; loss 
 ├── README.md                     this page
 ├── docs/
 │   ├── REPORT-BASIS.md           report content organised by rubric criterion
+│   ├── figures/                  report figures: EVE-NG topology, CLI screenshots (with captions)
 │   ├── RUNBOOK.md                phase-by-phase build procedure and acceptance gates
 │   ├── SCOPE.md                  implemented scope and design-only components
 │   └── RETURN-CHECKLIST.md       evidence hand-over checklist

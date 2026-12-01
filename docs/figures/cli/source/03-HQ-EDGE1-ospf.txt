@@ -1,0 +1,14 @@
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.250.2       0   FULL/  -        00:00:38    10.10.240.2     GigabitEthernet0/1
+10.10.250.1       0   FULL/  -        00:00:38    10.10.240.0     GigabitEthernet0/0
+HQ-EDGE1#
+show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.10.250.3) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.10.250.2       0   FULL/  -        00:00:36    19              GigabitEthernet0/1
+10.10.250.1       0   FULL/  -        00:00:34    19              GigabitEthernet0/0
+HQ-EDGE1#

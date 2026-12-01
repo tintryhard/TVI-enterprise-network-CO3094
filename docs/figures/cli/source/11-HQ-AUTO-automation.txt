@@ -1,0 +1,5 @@
+root@HQ-AUTO:/opt/tvi/Phase5$ python3 Automation/auto_provision.py apply --target HQ-GW1 --yes
+/usr/lib/python3.10/getpass.py:91: GetPassWarning: Can not control echo on the terminal.
+Warning: Password input may be echoed.
+HQ-GW1: PASS changed=False saved=False
+Private results: /opt/tvi/Phase5/Automation/backups/20261201T221622903234Z_3efc5e2f

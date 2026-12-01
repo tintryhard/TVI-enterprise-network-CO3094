@@ -48,4 +48,4 @@ python3 Automation/auto_provision.py validate --target HQ-GW1
 ## Notes
 - Configuration changes (`apply`) are restricted by the script to campus switches; edge routers are covered by `backup` and `validate`.
 - The SSH key exchange uses SHA-1 because it is the only method supported by the IOS 15 images.
-- Backups on HQ-AUTO contain complete configurations and remain on the controller; the repository holds one sanitised sample (HQ-GW1).
+- All backup runs and the automation log are exported to `evidence/backups/` and `evidence/logs/` with password hashes and pre-shared keys replaced by `<removed>`; `evidence/sample-backup/` holds the HQ-GW1 before/after pair used for the diff.

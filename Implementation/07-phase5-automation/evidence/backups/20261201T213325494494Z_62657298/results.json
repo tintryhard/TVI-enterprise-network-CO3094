@@ -1,0 +1,11 @@
+[
+  {
+    "hostname": "HQ-GW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false,
+    "vlan_drift": [],
+    "planned_commands": [],
+    "scope": "VLAN and baseline configuration (service health not tested)"
+  }
+]
