@@ -1,0 +1,39 @@
+### backup (all enabled)
+  passwd = fallback_getpass(prompt, stream)
+Enable secret (blank if unnecessary): 
+HQ-GW1: PASS changed=False saved=False
+HQ-GW2: PASS changed=False saved=False
+HQ-ASW1: PASS changed=False saved=False
+HQ-EDGE1: PASS changed=False saved=False
+HN-GW1: PASS changed=False saved=False
+HN-GW2: PASS changed=False saved=False
+HN-ASW1: PASS changed=False saved=False
+HN-EDGE1: PASS changed=False saved=False
+DN-GW1: PASS changed=False saved=False
+DN-GW2: PASS changed=False saved=False
+DN-ASW1: PASS changed=False saved=False
+DN-EDGE1: PASS changed=False saved=False
+Private results: /opt/tvi/Phase5/Automation/backups/20261201T213055093842Z_dda88a09
+### apply --allow-aaa HQ-GW1
+  passwd = fallback_getpass(prompt, stream)
+Enable secret (blank if unnecessary): 
+HQ-GW1: PASS changed=True saved=True
+Private results: /opt/tvi/Phase5/Automation/backups/20261201T213252755504Z_dc652c31
+### apply again (expect changed=False)
+  passwd = fallback_getpass(prompt, stream)
+Enable secret (blank if unnecessary): 
+HQ-GW1: PASS changed=False saved=False
+Private results: /opt/tvi/Phase5/Automation/backups/20261201T213325494494Z_62657298
+### validate HQ-GW1
+  passwd = fallback_getpass(prompt, stream)
+Enable secret (blank if unnecessary): 
+HQ-GW1: PASS changed=False saved=False
+Private results: /opt/tvi/Phase5/Automation/backups/20261201T213335723568Z_1ee60728
+2026-12-01 21:33:26,282 INFO Authentication (password) successful!
+2026-12-01 21:33:31,033 INFO HQ-GW1 SSH and before snapshot OK
+2026-12-01 21:33:35,584 INFO HQ-GW1 apply PASS changed=False saved=False
+2026-12-01 21:33:35,894 INFO Connected (version 2.0, client Cisco-1.25)
+2026-12-01 21:33:36,251 INFO Auth banner: b'\r\nIOSv - Cisco Systems Confidential -\r\n\r\nSupplemental End User License Restrictions\r\n\r\nThis IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.\r\n\r\nBy using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.\r\n'
+2026-12-01 21:33:36,278 INFO Authentication (password) successful!
+2026-12-01 21:33:41,776 INFO HQ-GW1 SSH and before snapshot OK
+2026-12-01 21:33:46,582 INFO HQ-GW1 validate PASS changed=False saved=False

@@ -7,8 +7,8 @@
       "port": 22,
       "site": "HQ",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HQ-GW2",
@@ -17,8 +17,8 @@
       "port": 22,
       "site": "HQ",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HQ-ASW1",
@@ -27,8 +27,8 @@
       "port": 22,
       "site": "HQ",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HQ-EDGE1",
@@ -37,8 +37,8 @@
       "port": 22,
       "site": "HQ",
       "role": "edge",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HN-GW1",
@@ -47,8 +47,8 @@
       "port": 22,
       "site": "HN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HN-GW2",
@@ -57,8 +57,8 @@
       "port": 22,
       "site": "HN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HN-ASW1",
@@ -67,8 +67,8 @@
       "port": 22,
       "site": "HN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "HN-EDGE1",
@@ -77,8 +77,8 @@
       "port": 22,
       "site": "HN",
       "role": "edge",
-      "enabled": false,
-      "note": "Candidate; confirm SSH host key and reachability. Remote edge /32 requires explicit management route exception."
+      "enabled": true,
+      "note": "Enabled in lab; reached via 05-management-REVIEW /32 export; host key verified against console."
     },
     {
       "hostname": "DN-GW1",
@@ -87,8 +87,8 @@
       "port": 22,
       "site": "DN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "DN-GW2",
@@ -97,8 +97,8 @@
       "port": 22,
       "site": "DN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "DN-ASW1",
@@ -107,8 +107,8 @@
       "port": 22,
       "site": "DN",
       "role": "campus_switch",
-      "enabled": false,
-      "note": "Candidate; confirm SSH and ACL."
+      "enabled": true,
+      "note": "Enabled in lab; SSH host key verified against console show ip ssh."
     },
     {
       "hostname": "DN-EDGE1",
@@ -117,8 +117,8 @@
       "port": 22,
       "site": "DN",
       "role": "edge",
-      "enabled": false,
-      "note": "Candidate; confirm SSH host key and reachability. Remote edge /32 requires explicit management route exception."
+      "enabled": true,
+      "note": "Enabled in lab; reached via 05-management-REVIEW /32 export; host key verified against console."
     },
     {
       "hostname": "ISP1",

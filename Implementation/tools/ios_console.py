@@ -12,7 +12,7 @@ import time
 PROMPT = re.compile(rb"\r?\n[A-Za-z0-9_.\-]+(\([A-Za-z0-9_.\-/]+\))?[>#] ?$")
 PATTERNS = [
     PROMPT,
-    re.compile(rb"initial configuration dialog\? \[yes/no\]: ?$"),
+    re.compile(rb"\[yes/no\]: ?$"),  # setup dialog, "replace RSA keys?" ... -> no
     re.compile(rb"terminate autoinstall\? \[yes\]: ?$"),
     re.compile(rb"Press RETURN to get started"),
     re.compile(rb"--More-- ?$"),
