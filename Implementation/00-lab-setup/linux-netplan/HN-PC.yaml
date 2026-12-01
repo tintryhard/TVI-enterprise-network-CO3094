@@ -1,0 +1,11 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens3:
+      dhcp4: false
+      addresses: [10.20.0.100/24, 198.18.17.1/24]
+      routes:
+        - to: default
+          via: 10.20.0.1
+      nameservers: {addresses: [10.10.47.10], search: [tvi.test]}
