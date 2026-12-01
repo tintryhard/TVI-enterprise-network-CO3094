@@ -1,0 +1,16 @@
+HQ-PC
+ens3             UP             198.18.16.1/24 10.10.0.169/24 metric 100 2001:db8:10:a:54:56ff:fe49:1010/64 fe80::54:56ff:fe49:1010/64 
+default via 10.10.0.1 dev ens3 proto dhcp src 10.10.0.169 metric 100 
+Link 2 (ens3): 10.10.47.10
+Link 2 (ens3): tvi.test
+
+dig @10.10.47.10 svc.tvi.test:
+10.10.47.10
+dig +tcp:
+10.10.47.10
+system resolver:
+svc.tvi.test: 10.10.47.10                                   -- link: ens3
+
+10.10.0.1: 3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+10.10.47.10: 3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+10.10.250.3: 3 packets transmitted, 3 received, 0% packet loss, time 2004ms

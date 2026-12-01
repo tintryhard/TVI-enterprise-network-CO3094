@@ -1,0 +1,104 @@
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.20.250.3       0   FULL/  -        00:00:38    10.20.240.1     GigabitEthernet0/3
+HN-GW1#
+show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.20.250.1) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.20.250.3       0   FULL/  -        00:00:37    2               GigabitEthernet0/3
+HN-GW1#
+show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 16 subnets, 3 masks
+O        10.20.240.2/31 [110/20] via 10.20.240.1, 00:03:16, GigabitEthernet0/3
+O        10.20.250.2/32 [110/21] via 10.20.240.1, 00:03:16, GigabitEthernet0/3
+O        10.20.250.3/32 [110/11] via 10.20.240.1, 00:03:16, GigabitEthernet0/3
+HN-GW1#
+show ipv6 route ospf
+IPv6 Routing Table - default - 17 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2
+       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+O   2001:DB8:20:FE00::2/128 [110/20]
+     via FE80::5200:FF:FE08:0, GigabitEthernet0/3
+O   2001:DB8:20:FE00::3/128 [110/10]
+     via FE80::5200:FF:FE08:0, GigabitEthernet0/3
+O   2001:DB8:20:FF00::2/127 [110/20]
+     via FE80::5200:FF:FE08:0, GigabitEthernet0/3
+HN-GW1#
+show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          10    0               10.20.250.1/32     1     LOOP  0/0
+Vl99         10    0               10.20.34.2/24      1     DR    0/0
+Vl70         10    0               10.20.32.2/24      1     DR    0/0
+Vl60         10    0               10.20.18.2/24      1     DR    0/0
+Vl50         10    0               10.20.14.2/24      1     DR    0/0
+Vl20         10    0               10.20.0.2/24       1     DR    0/0
+Gi0/3        10    0               10.20.240.0/31     10    P2P   1/1
+HN-GW1#
+show ipv6 ospf interface brief
+Interface    PID   Area            Intf ID    Cost  State Nbrs F/C
+Lo0          10    0               18         1     LOOP  0/0
+Vl99         10    0               16         1     DR    0/0
+Vl70         10    0               15         1     DR    0/0
+Vl60         10    0               14         1     DR    0/0
+Vl50         10    0               13         1     DR    0/0
+Vl20         10    0               12         1     DR    0/0
+Gi0/3        10    0               17         10    P2P   1/1
+HN-GW1#
+show track
+Track 10
+  Interface GigabitEthernet0/3 line-protocol
+  Line protocol is Up
+    1 change, last change 00:02:04
+  Tracked by:
+    HSRP Vlan20 20
+    HSRP Vlan20 1020
+    HSRP Vlan50 50
+    HSRP Vlan50 1050
+    HSRP Vlan60 60
+    HSRP Vlan60 1060
+    HSRP Vlan70 70
+    HSRP Vlan70 1070
+    HSRP Vlan99 99
+    HSRP Vlan99 1099
+HN-GW1#
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl20        20   110 P Active  local           10.20.0.3       10.20.0.1
+Vl20        1020 110 P Active  local           FE80::5200:FF:FE06:8014
+                                                               FE80::1
+Vl50        50   110 P Active  local           10.20.14.3      10.20.14.1
+Vl50        1050 110 P Active  local           FE80::5200:FF:FE06:8032
+                                                               FE80::1
+Vl60        60   110 P Active  local           10.20.18.3      10.20.18.1
+Vl60        1060 110 P Active  local           FE80::5200:FF:FE06:803C
+                                                               FE80::1
+Vl70        70   110 P Active  local           10.20.32.3      10.20.32.1
+Vl70        1070 110 P Active  local           FE80::5200:FF:FE06:8046
+                                                               FE80::1
+Vl99        99   110 P Active  local           10.20.34.3      10.20.34.1
+Vl99        1099 110 P Active  local           FE80::5200:FF:FE06:8063
+                                                               FE80::1
+HN-GW1#

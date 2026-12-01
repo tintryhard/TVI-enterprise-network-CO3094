@@ -1,0 +1,118 @@
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.250.3       0   FULL/  -        00:00:32    10.10.240.3     GigabitEthernet0/3
+HQ-GW2#
+show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.10.250.2) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.10.250.3       0   FULL/  -        00:00:34    3               GigabitEthernet0/3
+HQ-GW2#
+show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 20 subnets, 3 masks
+O        10.10.240.0/31 [110/20] via 10.10.240.3, 00:26:56, GigabitEthernet0/3
+O        10.10.250.1/32 [110/21] via 10.10.240.3, 00:26:56, GigabitEthernet0/3
+O        10.10.250.3/32 [110/11] via 10.10.240.3, 00:26:56, GigabitEthernet0/3
+HQ-GW2#
+show ipv6 route ospf
+IPv6 Routing Table - default - 21 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2
+       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+O   2001:DB8:10:FE00::1/128 [110/20]
+     via FE80::5200:FF:FE04:1, GigabitEthernet0/3
+O   2001:DB8:10:FE00::3/128 [110/10]
+     via FE80::5200:FF:FE04:1, GigabitEthernet0/3
+O   2001:DB8:10:FF00::/127 [110/20]
+     via FE80::5200:FF:FE04:1, GigabitEthernet0/3
+HQ-GW2#
+show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          10    0               10.10.250.2/32     1     LOOP  0/0
+Vl99         10    0               10.10.46.3/24      1     DR    0/0
+Vl80         10    0               10.10.47.3/24      1     DR    0/0
+Vl70         10    0               10.10.44.3/24      1     DR    0/0
+Vl60         10    0               10.10.24.3/24      1     DR    0/0
+Vl50         10    0               10.10.20.3/24      1     DR    0/0
+Vl40         10    0               10.10.2.3/24       1     DR    0/0
+Vl10         10    0               10.10.0.3/24       1     DR    0/0
+Gi0/3        10    0               10.10.240.2/31     10    P2P   1/1
+HQ-GW2#
+show ipv6 ospf interface brief
+Interface    PID   Area            Intf ID    Cost  State Nbrs F/C
+Lo0          10    0               20         1     LOOP  0/0
+Vl99         10    0               18         1     DR    0/0
+Vl80         10    0               17         1     DR    0/0
+Vl70         10    0               16         1     DR    0/0
+Vl60         10    0               15         1     DR    0/0
+Vl50         10    0               14         1     DR    0/0
+Vl40         10    0               13         1     DR    0/0
+Vl10         10    0               12         1     DR    0/0
+Gi0/3        10    0               19         10    P2P   1/1
+HQ-GW2#
+show track
+Track 10
+  Interface GigabitEthernet0/3 line-protocol
+  Line protocol is Up
+    1 change, last change 00:02:04
+  Tracked by:
+    HSRP Vlan10 10
+    HSRP Vlan10 1010
+    HSRP Vlan40 40
+    HSRP Vlan40 1040
+    HSRP Vlan50 50
+    HSRP Vlan50 1050
+    HSRP Vlan60 60
+    HSRP Vlan60 1060
+    HSRP Vlan70 70
+    HSRP Vlan70 1070
+    HSRP Vlan80 80
+    HSRP Vlan80 1080
+    HSRP Vlan99 99
+    HSRP Vlan99 1099
+HQ-GW2#
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   100 P Standby 10.10.0.2       local           10.10.0.1
+Vl10        1010 100 P Standby FE80::5200:FF:FE01:800A
+                                               local           FE80::1
+Vl40        40   100 P Standby 10.10.2.2       local           10.10.2.1
+Vl40        1040 100 P Standby FE80::5200:FF:FE01:8028
+                                               local           FE80::1
+Vl50        50   100 P Standby 10.10.20.2      local           10.10.20.1
+Vl50        1050 100 P Standby FE80::5200:FF:FE01:8032
+                                               local           FE80::1
+Vl60        60   100 P Standby 10.10.24.2      local           10.10.24.1
+Vl60        1060 100 P Standby FE80::5200:FF:FE01:803C
+                                               local           FE80::1
+Vl70        70   100 P Standby 10.10.44.2      local           10.10.44.1
+Vl70        1070 100 P Standby FE80::5200:FF:FE01:8046
+                                               local           FE80::1
+Vl80        80   100 P Standby 10.10.47.2      local           10.10.47.1
+Vl80        1080 100 P Standby FE80::5200:FF:FE01:8050
+                                               local           FE80::1
+Vl99        99   100 P Standby 10.10.46.2      local           10.10.46.1
+Vl99        1099 100 P Standby FE80::5200:FF:FE01:8063
+                                               local           FE80::1
+HQ-GW2#

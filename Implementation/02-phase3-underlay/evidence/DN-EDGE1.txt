@@ -1,0 +1,88 @@
+show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.30.250.2       0   FULL/  -        00:00:38    10.30.240.2     GigabitEthernet0/1
+10.30.250.1       0   FULL/  -        00:00:39    10.30.240.0     GigabitEthernet0/0
+DN-EDGE1#
+show ipv6 ospf neighbor
+
+            OSPFv3 Router with ID (10.30.250.3) (Process ID 10)
+
+Neighbor ID     Pri   State           Dead Time   Interface ID    Interface
+10.30.250.2       0   FULL/  -        00:00:31    17              GigabitEthernet0/1
+10.30.250.1       0   FULL/  -        00:00:38    17              GigabitEthernet0/0
+DN-EDGE1#
+show ip route ospf
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 12 subnets, 3 masks
+O        10.30.0.0/24 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+                      [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.6.0/24 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+                      [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.42.0/24 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+                       [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.48.0/24 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+                       [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.50.0/24 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+                       [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.250.1/32 [110/11] via 10.30.240.0, 00:03:22, GigabitEthernet0/0
+O        10.30.250.2/32 [110/11] via 10.30.240.2, 00:03:22, GigabitEthernet0/1
+DN-EDGE1#
+show ipv6 route ospf
+IPv6 Routing Table - default - 13 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea
+       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+O   2001:DB8:30:1E::/64 [110/11]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:32::/64 [110/11]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:3C::/64 [110/11]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:46::/64 [110/11]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:63::/64 [110/11]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:FE00::1/128 [110/10]
+     via FE80::5200:FF:FE09:3, GigabitEthernet0/0
+O   2001:DB8:30:FE00::2/128 [110/10]
+     via FE80::5200:FF:FE0A:3, GigabitEthernet0/1
+DN-EDGE1#
+show ip ospf interface brief
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Lo0          10    0               10.30.250.3/32     1     LOOP  0/0
+Gi0/1        10    0               10.30.240.3/31     10    P2P   1/1
+Gi0/0        10    0               10.30.240.1/31     10    P2P   1/1
+DN-EDGE1#
+show ipv6 ospf interface brief
+Interface    PID   Area            Intf ID    Cost  State Nbrs F/C
+Lo0          10    0               13         1     LOOP  0/0
+Gi0/1        10    0               3          10    P2P   1/1
+Gi0/0        10    0               2          10    P2P   1/1
+DN-EDGE1#
+show track
+DN-EDGE1#
+show standby brief
+DN-EDGE1#
