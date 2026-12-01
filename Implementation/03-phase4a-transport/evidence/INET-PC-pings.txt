@@ -1,0 +1,7 @@
+ens3             UP             203.0.113.6/30 198.18.19.1/24 fe80::54:56ff:fe49:1310/64 
+203.0.113.5: 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+192.0.2.1: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+192.0.2.5: 3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+192.0.2.9: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+198.51.100.1: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+10.10.0.1: 3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2005ms

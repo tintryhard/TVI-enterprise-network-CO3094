@@ -1,0 +1,28 @@
+ping 192.0.2.2 source GigabitEthernet0/2 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.0.2.2, timeout is 2 seconds:
+Packet sent with a source address of 192.0.2.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/4/10 ms
+HQ-EDGE1#
+ping 198.51.100.2 source GigabitEthernet0/3 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 198.51.100.2, timeout is 2 seconds:
+Packet sent with a source address of 198.51.100.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 3/4/8 ms
+HQ-EDGE1#
+ping 203.0.113.6 source GigabitEthernet0/2 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 203.0.113.6, timeout is 2 seconds:
+Packet sent with a source address of 192.0.2.1 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/5/14 ms
+HQ-EDGE1#
+traceroute 203.0.113.6 source GigabitEthernet0/3 numeric timeout 1 probe 1
+Type escape sequence to abort.
+Tracing the route to 203.0.113.6
+VRF info: (vrf in name/id, vrf out name/id)
+  1 192.0.2.2 [AS 65100] 7 msec
+  2 203.0.113.6 [AS 65100] 7 msec
+HQ-EDGE1#

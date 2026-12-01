@@ -28,5 +28,5 @@ L26,DN-EDGE1,P03,GigabitEthernet0/2,,,ISP1,P03,GigabitEthernet0/2,,,L3 eBGP,192.
 L27,DN-EDGE1,P04,GigabitEthernet0/3,,,ISP2,P03,GigabitEthernet0/2,,,L3 eBGP,198.51.100.9/30,198.51.100.10/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
 L34,HQ-ASW1,P04,GigabitEthernet0/3,,,HQ-SVC,P01,eth0 (candidate),,,L2 access,,,,,PENDING,Permanent VLAN80 HQ-SVC
 L37,ISP1,P04,GigabitEthernet0/3,,,ISP2,P04,GigabitEthernet0/3,,,L3 eBGP,203.0.113.1/30,203.0.113.2/30,,,PENDING,
-L38,ISP1,P05,GigabitEthernet1/0,,,INET-PC,P01,eth0 (candidate),,,L3 access,203.0.113.5/30,203.0.113.6/30,,,PENDING,Simulated Internet target only
+L38,ISP1,P05,GigabitEthernet0/4,,GigabitEthernet0/4,INET-PC,P01,eth0 (candidate),,,L3 access,203.0.113.5/30,203.0.113.6/30,,,PENDING,Simulated Internet target only
 X01,HQ-ASW1,P05,GigabitEthernet1/0,,,HQ-AUTO,P01,eth0 (candidate),,,L2 access,,,,,PENDING,VLAN99 management

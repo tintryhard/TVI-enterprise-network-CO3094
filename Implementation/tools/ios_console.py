@@ -26,8 +26,12 @@ def wait(tn, timeout=20):
     buf = b""
     end = time.time() + timeout
     while time.time() < end:
-        idx, _, data = tn.expect(PATTERNS, timeout=max(0.5, end - time.time()))
+        idx, _, data = tn.expect(PATTERNS, timeout=min(5, max(0.5, end - time.time())))
         buf += data
+        if idx == -1:
+            # A syslog line printed after the prompt hides it: press Enter to redraw.
+            tn.write(b"\r")
+            continue
         if idx == 0:
             return buf.decode(errors="replace")
         if idx == 1:
@@ -67,6 +71,8 @@ def open_console(port):
 
 
 def run(tn, line, timeout=60):
+    time.sleep(0.05)
+    tn.read_very_eager()  # drop prompts redrawn by earlier Enter nudges
     tn.write(line.encode() + b"\r")
     return wait(tn, timeout)
 
