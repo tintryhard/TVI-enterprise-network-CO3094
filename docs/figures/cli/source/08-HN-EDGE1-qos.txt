@@ -1,0 +1,25 @@
+show policy-map interface GigabitEthernet0/2 output | include Class-map|packets|drops|Priority|bandwidth|shape
+    Class-map: class-default (match-any)  
+      12258 packets, 6321548 bytes
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/2135/0
+      shape (average) cir 512000, bc 2048, be 2048
+      target shape rate 512000
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+        Class-map: LAB-EF (match-any)  
+          1760 packets, 494720 bytes
+            1760 packets, 494720 bytes
+          Priority: 160 kbps, burst bytes 4000, b/w exceed drops: 0
+        Class-map: LAB-AF31 (match-any)  
+          0 packets, 0 bytes
+            0 packets, 0 bytes
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          bandwidth 120 kbps
+        Class-map: class-default (match-any)  
+          10498 packets, 5826828 bytes
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/2135/0/2135
+          Fair-queue: per-flow queue limit 16 packets
+HN-EDGE1#

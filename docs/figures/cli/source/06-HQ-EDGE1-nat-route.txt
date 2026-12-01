@@ -1,0 +1,18 @@
+show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 192.0.2.1:20      10.10.0.169:20     203.0.113.6:20     203.0.113.6:20
+HQ-EDGE1#
+show ip route 10.20.0.0
+Routing entry for 10.20.0.0/24
+  Known via "bgp 65010", distance 20, metric 11
+  Tag 65020, type external
+  Redistributing via ospf 10
+  Advertised by ospf 10 metric 20 metric-type 1 subnets route-map WAN-TO-OSPF4
+  Last update from 10.250.0.2 00:57:50 ago
+  Routing Descriptor Blocks:
+  * 10.250.0.2, from 10.250.0.2, 00:57:50 ago
+      Route metric is 11, traffic share count is 1
+      AS Hops 1
+      Route tag 65020
+      MPLS label: none
+HQ-EDGE1#

@@ -1,90 +1,4 @@
-== 20261201T213003392834Z_eed2a28b
-[
-  {
-    "hostname": "HQ-GW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HQ-GW2",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HQ-ASW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HQ-EDGE1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HN-GW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HN-GW2",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HN-ASW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "HN-EDGE1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "DN-GW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "DN-GW2",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "DN-ASW1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  },
-  {
-    "hostname": "DN-EDGE1",
-    "status": "ERROR",
-    "changed": false,
-    "saved": false,
-    "error": "NetmikoTimeoutException"
-  }
-]== 20261201T213055093842Z_dda88a09
+== 20261201T213055093842Z_dda88a09
 [
   {
     "hostname": "HQ-GW1",
@@ -158,7 +72,8 @@
     "changed": false,
     "saved": false
   }
-]== 20261201T213252755504Z_dc652c31
+]
+== 20261201T213252755504Z_dc652c31
 [
   {
     "hostname": "HQ-GW1",
@@ -174,7 +89,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213325494494Z_62657298
+]
+== 20261201T213325494494Z_62657298
 [
   {
     "hostname": "HQ-GW1",
@@ -185,7 +101,8 @@
     "planned_commands": [],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213335723568Z_1ee60728
+]
+== 20261201T213335723568Z_1ee60728
 [
   {
     "hostname": "HQ-GW1",
@@ -220,7 +137,8 @@
       }
     ]
   }
-]== 20261201T213401469877Z_1c15232c
+]
+== 20261201T213401469877Z_1c15232c
 [
   {
     "hostname": "HQ-GW2",
@@ -236,7 +154,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213433706543Z_76ae5c80
+]
+== 20261201T213433706543Z_76ae5c80
 [
   {
     "hostname": "HQ-ASW1",
@@ -252,7 +171,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213459150599Z_ade8ae07
+]
+== 20261201T213459150599Z_ade8ae07
 [
   {
     "hostname": "HN-GW1",
@@ -268,7 +188,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213534562197Z_43eb4eb9
+]
+== 20261201T213534562197Z_43eb4eb9
 [
   {
     "hostname": "HN-GW2",
@@ -284,7 +205,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213608194511Z_9caa91a1
+]
+== 20261201T213608194511Z_9caa91a1
 [
   {
     "hostname": "HN-ASW1",
@@ -300,7 +222,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213636548744Z_c22b13e7
+]
+== 20261201T213636548744Z_c22b13e7
 [
   {
     "hostname": "DN-GW1",
@@ -316,7 +239,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213714626660Z_c7fbdc09
+]
+== 20261201T213714626660Z_c7fbdc09
 [
   {
     "hostname": "DN-GW2",
@@ -332,7 +256,8 @@
     ],
     "scope": "VLAN and baseline configuration (service health not tested)"
   }
-]== 20261201T213751627092Z_3a941d2f
+]
+== 20261201T213751627092Z_3a941d2f
 [
   {
     "hostname": "DN-ASW1",

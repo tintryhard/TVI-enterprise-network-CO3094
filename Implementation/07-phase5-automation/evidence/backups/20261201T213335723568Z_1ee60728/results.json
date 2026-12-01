@@ -1,0 +1,35 @@
+[
+  {
+    "hostname": "HQ-GW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false,
+    "vlan_drift": [],
+    "baseline_check": {
+      "status": "PASS",
+      "missing": []
+    },
+    "checks": [
+      {
+        "check": "ospf4",
+        "status": "PASS",
+        "expected": [
+          "10.10.250.3"
+        ],
+        "actual": [
+          "10.10.250.3"
+        ]
+      },
+      {
+        "check": "ospf6",
+        "status": "PASS",
+        "expected": [
+          "10.10.250.3"
+        ],
+        "actual": [
+          "10.10.250.3"
+        ]
+      }
+    ]
+  }
+]

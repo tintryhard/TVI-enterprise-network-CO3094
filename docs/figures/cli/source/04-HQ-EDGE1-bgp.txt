@@ -1,0 +1,20 @@
+show bgp ipv4 unicast summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.250.0.2      4        65020     382     371      193    0    0 00:57:45        6
+10.250.0.6      4        65020     734     720      193    0    0 01:53:07        6
+10.250.0.10     4        65030     748     746      193    0    0 01:53:08        6
+10.250.0.14     4        65030     753     739      193    0    0 01:53:00        6
+192.0.2.2       4        65100     144     136      193    0    0 02:01:39        4
+198.51.100.2    4        65200     145     137      193    0    0 01:59:48        4
+HQ-EDGE1#
+show bgp ipv6 unicast summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+2001:DB8:250:1::1
+                4        65020     374     370      118    0    0 00:57:43        5
+2001:DB8:250:2::1
+                4        65020     724     718      118    0    0 01:53:04        5
+2001:DB8:250:3::1
+                4        65030     743     721      118    0    0 01:52:57        5
+2001:DB8:250:4::1
+                4        65030     742     719      118    0    0 01:53:02        5
+HQ-EDGE1#

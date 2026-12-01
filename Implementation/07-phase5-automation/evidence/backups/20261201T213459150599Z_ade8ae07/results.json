@@ -1,0 +1,16 @@
+[
+  {
+    "hostname": "HN-GW1",
+    "status": "PASS",
+    "changed": true,
+    "saved": true,
+    "vlan_drift": [],
+    "planned_commands": [
+      "ntp server 10.10.47.10",
+      "logging host 10.10.47.10",
+      "banner motd #Unauthorized access to TVI infrastructure is prohibited.#",
+      "aaa authentication login default local"
+    ],
+    "scope": "VLAN and baseline configuration (service health not tested)"
+  }
+]

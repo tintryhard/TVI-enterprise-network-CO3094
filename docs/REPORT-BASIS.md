@@ -337,7 +337,10 @@ The following technical considerations were identified during deployment; each i
 
 | Topic | File |
 |---|---|
+| Report figures (topology, CLI screenshots) with suggested captions | `docs/figures/README.md` |
+| Diagram exports (PNG per page, combined PDF) | `Baseline/Phase1/Design/Topology/export/` |
 | Final device configuration | `Configurations/<Site>_Startup_Configs/<host>.cfg` |
+| Automation backups (all runs) and log | `Implementation/07-phase5-automation/evidence/backups/`, `evidence/logs/automation.log` |
 | EtherChannel, spanning tree, HSRP | `Implementation/01-phase2-campus/evidence/<host>.txt` |
 | OSPF adjacencies and routes, loopback tests | `Implementation/02-phase3-underlay/evidence/` |
 | DHCP lease and DNS | `Implementation/02-phase3-underlay/evidence/HQ-PC-dhcp-dns.txt`, `Implementation/04-phase4b-ipsec-overlay/evidence/branch-dhcp.txt` |

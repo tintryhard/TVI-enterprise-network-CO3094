@@ -1,0 +1,19 @@
+root@DN-PC:~$ ip -4 -br addr show ens3
+ens3             UP             10.30.0.167/24 metric 100 
+root@DN-PC:~$ traceroute -n 10.20.0.168
+traceroute to 10.20.0.168 (10.20.0.168), 30 hops max, 60 byte packets
+ 1  10.30.0.2  16.893 ms
+ 2  10.30.240.1  23.926 ms
+ 3  10.250.0.9  80.370 ms
+ 4  10.250.0.2  151.288 ms
+ 5  10.20.240.0  196.532 ms
+ 6  10.20.0.168  204.393 ms
+root@DN-PC:~$ ping -c3 203.0.113.6
+PING 203.0.113.6 (203.0.113.6) 56(84) bytes of data.
+64 bytes from 203.0.113.6: icmp_seq=1 ttl=61 time=18.2 ms
+64 bytes from 203.0.113.6: icmp_seq=2 ttl=61 time=16.9 ms
+64 bytes from 203.0.113.6: icmp_seq=3 ttl=61 time=21.3 ms
+
+--- 203.0.113.6 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2007ms
+rtt min/avg/max/mdev = 16.876/18.787/21.293/1.851 ms

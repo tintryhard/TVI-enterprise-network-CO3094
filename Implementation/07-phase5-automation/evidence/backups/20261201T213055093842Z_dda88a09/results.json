@@ -1,0 +1,74 @@
+[
+  {
+    "hostname": "HQ-GW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HQ-GW2",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HQ-ASW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HQ-EDGE1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HN-GW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HN-GW2",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HN-ASW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "HN-EDGE1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "DN-GW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "DN-GW2",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "DN-ASW1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  },
+  {
+    "hostname": "DN-EDGE1",
+    "status": "PASS",
+    "changed": false,
+    "saved": false
+  }
+]

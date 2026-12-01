@@ -14,3 +14,7 @@ logs/
 
 # Course material (assignment brief) is not redistributed
 *.docx
+
+# Sanitised automation evidence is part of the submission
+!Implementation/07-phase5-automation/evidence/backups/
+!Implementation/07-phase5-automation/evidence/logs/

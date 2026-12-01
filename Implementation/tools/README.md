@@ -26,6 +26,11 @@ These scripts support the deployment and verification of the lab; they are not p
 | `qos_probe_run.sh` | Runs scenarios A, B and C three times each with `udp_probe.py` and records the policy-map and access-uplink counters |
 | `qos_summary.py` | Summarises the probe results and policy-map counters as a Markdown table |
 
+## Report figures
+| Script | Purpose |
+|---|---|
+| `render_cli.py` | Renders captured CLI output as terminal-style HTML pages (device prompt added to each command, text otherwise unchanged); the pages are captured to PNG with headless Microsoft Edge into `docs/figures/cli/` |
+
 ## Notes
 - The scripts assume the topology and node identifiers of the lab `TVI-Compact-20`.
 - `ep.sh` disables SSH host-key checking because it reaches only lab Linux hosts over a non-routed address; network devices are accessed with verified host keys (`verify_hostkeys.py`).

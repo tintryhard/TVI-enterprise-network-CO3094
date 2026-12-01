@@ -1,0 +1,26 @@
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl10        10   110 P Active  local           10.10.0.3       10.10.0.1
+Vl10        1010 110 P Active  local           FE80::5200:FF:FE02:800A
+                                                               FE80::1
+Vl40        40   110 P Active  local           10.10.2.3       10.10.2.1
+Vl40        1040 110 P Active  local           FE80::5200:FF:FE02:8028
+                                                               FE80::1
+Vl50        50   110 P Active  local           10.10.20.3      10.10.20.1
+Vl50        1050 110 P Active  local           FE80::5200:FF:FE02:8032
+                                                               FE80::1
+Vl60        60   110 P Active  local           10.10.24.3      10.10.24.1
+Vl60        1060 110 P Active  local           FE80::5200:FF:FE02:803C
+                                                               FE80::1
+Vl70        70   110 P Active  local           10.10.44.3      10.10.44.1
+Vl70        1070 110 P Active  local           FE80::5200:FF:FE02:8046
+                                                               FE80::1
+Vl80        80   110 P Active  local           10.10.47.3      10.10.47.1
+Vl80        1080 110 P Active  local           FE80::5200:FF:FE02:8050
+                                                               FE80::1
+Vl99        99   110 P Active  local           10.10.46.3      10.10.46.1
+Vl99        1099 110 P Active  local           FE80::5200:FF:FE02:8063
+                                                               FE80::1
+HQ-GW1#
