@@ -1,0 +1,22 @@
+test_aaa_blocked (test_auto_provision.Tests.test_aaa_blocked) ... ok
+test_apply_and_idempotent (test_auto_provision.Tests.test_apply_and_idempotent) ... ok
+test_auth_failure_redacted (test_auto_provision.Tests.test_auth_failure_redacted) ... ok
+test_backup_read_only (test_auto_provision.Tests.test_backup_read_only) ... ok
+test_bgp_summary (test_auto_provision.Tests.test_bgp_summary) ... ok
+test_cli_error (test_auto_provision.Tests.test_cli_error) ... ok
+test_disabled_apply_rejected (test_auto_provision.Tests.test_disabled_apply_rejected) ... ok
+test_drift_validate (test_auto_provision.Tests.test_drift_validate) ... ok
+test_duplicate_address_rejected (test_auto_provision.Tests.test_duplicate_address_rejected) ... ok
+test_load_inventory (test_auto_provision.Tests.test_load_inventory) ... ok
+test_offline_plan_no_ssh (test_auto_provision.Tests.test_offline_plan_no_ssh) ... ok
+test_ospf_state (test_auto_provision.Tests.test_ospf_state) ... ok
+test_post_verify_failure (test_auto_provision.Tests.test_post_verify_failure) ... ok
+test_rename_requires_approval (test_auto_provision.Tests.test_rename_requires_approval) ... ok
+test_timeout (test_auto_provision.Tests.test_timeout) ... ok
+test_vlan_parser (test_auto_provision.Tests.test_vlan_parser) ... ok
+test_wrong_host (test_auto_provision.Tests.test_wrong_host) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.039s
+
+OK

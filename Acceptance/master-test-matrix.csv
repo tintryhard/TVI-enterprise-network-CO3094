@@ -1,0 +1,201 @@
+﻿Phase,Test ID,Target,Precondition,Procedure,Expected,Evidence to collect,Status,Actual result,Evidence path,Operator,Timestamp,Notes,Priority
+2,HQ-01,HQ,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FIRST
+2,HQ-02,HQ,Campus up,show interfaces trunk on both ends,802.1Q; native 998; matching allowed list,,PENDING,,,,,,FIRST
+2,HQ-03,HQ,Po1 up,show etherchannel summary; shut one member; restore,Po1 up with one member; re-bundle after restoration,,PENDING,,,,,,FIRST
+2,HQ-04,HQ,All links up,show spanning-tree; shut primary ASW uplink; restore,GW1 root; alternate path forwards after fault,,PENDING,,,,,,FIRST
+2,HQ-05,HQ,Two clients same VLAN,Static .20/.21; ping both ways,Same VLAN connectivity,,PENDING,,,,,,FULL
+2,HQ-06,HQ,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
+2,HQ-07,HQ,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FIRST
+2,HQ-08,HQ,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
+2,HQ-09,HQ,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,HQ-10,HQ,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
+2,HQ-11,HQ,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
+2,HN-01,HN,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FULL
+2,HN-02,HN,Campus up,show interfaces trunk on both ends,802.1Q; native 998; matching allowed list,,PENDING,,,,,,FULL
+2,HN-03,HN,Po1 up,show etherchannel summary; shut one member; restore,Po1 up with one member; re-bundle after restoration,,PENDING,,,,,,FULL
+2,HN-04,HN,All links up,show spanning-tree; shut primary ASW uplink; restore,GW1 root; alternate path forwards after fault,,PENDING,,,,,,FULL
+2,HN-05,HN,Two clients same VLAN,Static .20/.21; ping both ways,Same VLAN connectivity,,PENDING,,,,,,FULL
+2,HN-06,HN,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
+2,HN-07,HN,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FULL
+2,HN-08,HN,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
+2,HN-09,HN,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,HN-10,HN,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
+2,HN-11,HN,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
+2,DN-01,DN,Campus up,show vlan brief; inspect access ports,Correct VLANs; unused ports VLAN999/shutdown,,PENDING,,,,,,FULL
+2,DN-02,DN,Campus up,show interfaces trunk on both ends,802.1Q; native 998; matching allowed list,,PENDING,,,,,,FULL
+2,DN-03,DN,Po1 up,show etherchannel summary; shut one member; restore,Po1 up with one member; re-bundle after restoration,,PENDING,,,,,,FULL
+2,DN-04,DN,All links up,show spanning-tree; shut primary ASW uplink; restore,GW1 root; alternate path forwards after fault,,PENDING,,,,,,FULL
+2,DN-05,DN,Two clients same VLAN,Static .20/.21; ping both ways,Same VLAN connectivity,,PENDING,,,,,,FULL
+2,DN-06,DN,Two clients different campus VLANs,Assign addresses and .1 gateways; ping both ways,Inter-VLAN reachability in isolated pre-security lab,,PENDING,,,,,,FULL
+2,DN-07,DN,HSRP up; two different VLAN endpoints,Continuous ping; stop GW1; restore,GW2 active; traffic recovers; GW1 preempts after restore; measure convergence,,PENDING,,,,,,FULL
+2,DN-08,DN,IPv6 feature confirmed; two Linux endpoints,Inspect RA/default route; IPv6 ping; stop GW1 and restore,IPv6 reachability and verified virtual gateway failover,,PENDING,,,,,,FULL
+2,DN-09,DN,HQ service reachable via stage or permanent routing,Request fresh DHCP lease; inspect options and giaddr,"Correct scope .100-.199, /24, VIP .1, DNS .10",,PENDING,,,,,,FIRST
+2,DN-10,DN,Client routed to HQ service,dig UDP and TCP from client VLAN,svc.tvi.test resolves to 10.10.47.10,,PENDING,,,,,,FULL
+2,DN-11,DN,Only campus permanent config; all devices healthy,Check VLAN99 static management and ping ASW .4,Management reachability within site,,PENDING,,,,,,FULL
+2,HQ-12,HQ,Service running; fresh client available,Stop dnsmasq; request new lease; restart and retry,No new lease while service down; successful new lease after restore,,PENDING,,,,,,FULL
+2,STG-01,All,Optional branch static stage completed,Run matching cleanup; show routes and interfaces,No temporary branch static routes remain; test links shutdown,,PENDING,,,,,,FULL
+2,STG-02,HQ,Before EVPN fabric service migration,Remove temporary VLAN80; check campus; reconnect HQ-SVC to LF1 when ready,No temporary campus SVI80; no duplicate gateway/subnet; post-migration retest pending Phase3,,PENDING,,,,,,FULL
+3,P3-01,HQ,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-02,HQ,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FIRST
+3,P3-03,HQ,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-04,HQ,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-05,HQ,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FIRST
+3,P3-06,HQ,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-07,HQ,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-08,HQ,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-09,HN,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-10,HN,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
+3,P3-11,HN,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-12,HN,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-13,HN,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
+3,P3-14,HN,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-15,HN,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-16,HN,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-17,DN,,Verify OSPFv2 neighbors on all participating nodes,FULL counts in expected-neighbors.csv; no adjacencies on user/ISP ports,,PENDING,,,,,,FIRST
+3,P3-18,DN,,Verify OSPFv3 neighbors and IPv6 routes,Same adjacency graph; IPv6 prefixes present,,PENDING,,,,,,FULL
+3,P3-19,DN,,Execute all same-site loopback pings using Loopback0 source,All directed IPv4/IPv6 rows pass in loopback-matrix.csv,,PENDING,,,,,,FULL
+3,P3-20,DN,,From EDGE inspect OSPF routes for every active local campus VLAN,Expected /24 and /64 present; inactive SVIs not advertised,,PENDING,,,,,,FULL
+3,P3-21,DN,,Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC,GW1 priority 90; GW2 takes over after convergence; measure packet loss and elapsed time,,PENDING,,,,,,FULL
+3,P3-22,DN,,Restore GW1 P04 and verify preemption,GW1 returns Active after configured delay; routes recover,,PENDING,,,,,,FULL
+3,P3-23,DN,,Repeat uplink failure with IPv6 client and IPv6 FHRP applied,"IPv6 default gateway remains usable; if unsupported record BLOCKED, no pass",,PENDING,,,,,,FULL
+3,P3-24,DN,,Check no ISP/overlay OSPF neighbor or external route,No WAN OSPF or cross-site learned routes during phase 3,,PENDING,,,,,,FULL
+3,P3-25,HQ DC,,Verify underlay paths LF1 to LF2 (OSPF routes),Two equal-cost spine paths; capture route next hops; may require platform ECMP support,,PENDING,,,,,,FIRST
+3,P3-26,HQ DC,,Validate underlay MTU on each spine-leaf link,1500-byte inner IP plus VXLAN overhead supported; 1600 target verified; no MTU mismatch,,PENDING,,,,,,FULL
+3,P3-27,HQ DC,,Check all EVPN AF sessions,4 sessions total; each RR and leaf sees 2 Established peers,,PENDING,,,,,,FIRST
+3,P3-28,HQ DC,,Check EVPN type 3 before learning host MACs,Remote VTEP appears for VNI 10080 and RT matches,,PENDING,,,,,,FULL
+3,P3-29,HQ DC,,Generate ARP/ping from both DC PCs; inspect type 2 and MAC tables,"Remote MAC learned through EVPN with correct VTEP next hop, not a static flood list",,PENDING,,,,,,FIRST
+3,P3-30,HQ DC,,Ping DC-PC 10.10.47.20 to DC-PC2 10.10.47.21 and reverse,Same VLAN over two leaves; no campus L2 connection,,PENDING,,,,,,FIRST
+3,P3-31,HQ DC,,Capture on spine-leaf link during remote DC ping,"UDP/4789, VNI 10080, outer VTEP IPs and inner Ethernet visible",,PENDING,,,,,,FIRST
+3,P3-32,HQ DC,,Repeat DC-to-DC with IPv6 hosts,Neighbor Discovery and IPv6 data transported over VNI,,PENDING,,,,,,FULL
+3,P3-33,HQ DC,,"Stop HQ-SP1, keep SP2 and both leaves up; ping between DC endpoints","One EVPN RR session remains per leaf; one spine path remains, measure recovery",,PENDING,,,,,,FIRST
+3,P3-34,HQ DC,,Restore SP1; repeat SP2 failure independently then restore,Both paths and RR sessions recover after each failure,,PENDING,,,,,,FULL
+3,P3-35,HQ migration,,Disconnect staging service and remove campus SVI80/VLAN80; inspect all HQ campus switches,VLAN80 absent on campus and no duplicate gateway before IRB enabled,,PENDING,,,,,,FULL
+3,P3-36,HQ migration,,Check VARP on leaves and HQ EDGE route to 10.10.47.0/24,Shared VIP/MAC; physical IP unique; only leaves advertise prefix,,PENDING,,,,,,FIRST
+3,P3-37,HQ migration,,"Move HQ-SVC to LF1; ping VIP, HQ user subnet and LF2 PC","Unchanged service IP/default gateway, bidirectional connectivity",,PENDING,,,,,,FULL
+3,P3-38,HQ migration,,Release/renew HQ-PC IPv4 and query DNS from HQ Linux test client,"Correct DHCP pool, gateway, DNS; DNS answer 10.10.47.10",,PENDING,,,,,,FIRST
+3,P3-39,HQ migration,,Shut GW1-to-LF1 L32 (not LF1 host port); ping HQ-SVC and renew DHCP,OSPF alternate via remaining campus/leaf link; measure loss; verify data plane,,PENDING,,,,,,FULL
+3,P3-40,HQ migration,,"Test static IPv6 HQ client to DC host/service, reverse traffic","OSPFv3 route to 2001:db8:10:50::/64, anycast gateway verified",,PENDING,,,,,,FULL
+3,P3-41,HQ limitation,,Record failure of LF1 or HQ-SVC as expected service outage,Single-homed service not HA; restore before proceeding,,PENDING,,,,,,FULL
+3,P3-42,Phase4 dependency,,Both branch DHCP/DNS after real WAN setup,PENDING until Phase4; do not mark as failure of local OSPF or as passed now,,PENDING,,,,,,FIRST
+4,P4-01,Transport,,HQ edge to ISP1,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-02,Transport,,HQ edge to ISP2,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-03,Transport,,HN edge to ISP1,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-04,Transport,,HN edge to ISP2,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-05,Transport,,DN edge to ISP1,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-06,Transport,,DN edge to ISP2,IPv4 peer Established; only allowed prefixes,show ip bgp summary; show ip bgp neighbors ... advertised-routes,PENDING,,,,,,FIRST
+4,P4-07,Transport,,ISP1 to ISP2,"Established, transport and INET only",show ip bgp; show ip route,PENDING,,,,,,FIRST
+4,P4-08,IPsec,,T01 establish encrypted GRE,IKEv2 and IPsec SA active; encrypted packet counters increment,show crypto ikev2 sa; show crypto ipsec sa; packet capture,PENDING,,,,,,FIRST
+4,P4-09,Overlay,,T01 IPv4 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-10,Overlay,,T01 IPv6 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-11,IPsec,,T02 establish encrypted GRE,IKEv2 and IPsec SA active; encrypted packet counters increment,show crypto ikev2 sa; show crypto ipsec sa; packet capture,PENDING,,,,,,FIRST
+4,P4-12,Overlay,,T02 IPv4 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-13,Overlay,,T02 IPv6 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-14,IPsec,,T03 establish encrypted GRE,IKEv2 and IPsec SA active; encrypted packet counters increment,show crypto ikev2 sa; show crypto ipsec sa; packet capture,PENDING,,,,,,FIRST
+4,P4-15,Overlay,,T03 IPv4 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-16,Overlay,,T03 IPv6 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-17,IPsec,,T04 establish encrypted GRE,IKEv2 and IPsec SA active; encrypted packet counters increment,show crypto ikev2 sa; show crypto ipsec sa; packet capture,PENDING,,,,,,FIRST
+4,P4-18,Overlay,,T04 IPv4 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-19,Overlay,,T04 IPv6 BGP,Established; allowed prefixes only,show bgp ipv4 unicast summary / show bgp ipv6 unicast summary,PENDING,,,,,,FIRST
+4,P4-20,Redistribution,,HQ IPv4 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-21,Redistribution,,HQ IPv6 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-22,Redistribution,,HN IPv4 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-23,Redistribution,,HN IPv6 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-24,Redistribution,,DN IPv4 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-25,Redistribution,,DN IPv6 remote prefixes,OSPF external tag 65040; no own site feedback or transport routes,show ip route ospf; show ipv6 route ospf; database external,PENDING,,,,,,FULL
+4,P4-26,NAT,,HQ client to INET-PC,Ping 203.0.113.6; PAT uses local ISP address,show ip nat translations; trace; capture,PENDING,,,,,,FIRST
+4,P4-27,NAT,,HQ private traffic,"Original private IP in decrypted tunnel, no NAT",show ip nat translations; tunnel capture,PENDING,,,,,,FIRST
+4,P4-28,Services,,HQ DHCP renew + DNS,"Correct scope, .1 gateway, DNS .47.10",DHCP lease; dig svc.tvi.test; capture,PENDING,,,,,,FULL
+4,P4-29,Security,,"HQ Guest to corporate, management and other site private",Denied IPv4 and IPv6; counters increment,show access-lists; show ipv6 access-list; pings,PENDING,,,,,,FIRST
+4,P4-30,Security,,HQ Guest to HQ DNS and DHCP,Allowed narrowly scoped; no SSH to service,dig; DHCP renew; denied TCP 22,PENDING,,,,,,FIRST
+4,P4-31,Security,,HQ IoT to corporate,Denied; DNS and DHCP still work,ACL counters; negative test,PENDING,,,,,,FULL
+4,P4-32,Security,,HQ rogue DHCP on isolated access port,Offer rejected; authorized lease still succeeds,show ip dhcp snooping; binding; counters,PENDING,,,,,,FIRST
+4,P4-33,Security,,HQ invalid ARP on isolated access port,Dropped by DAI; valid DHCP client unaffected,show ip arp inspection statistics,PENDING,,,,,,FIRST
+4,P4-34,Security,,HQ unauthorized additional MAC,Port security violation counter increments; valid MAC works,show port-security interface,PENDING,,,,,,FULL
+4,P4-35,Failover,,HQ ISP1 link shutdown,Secondary overlay and INET path; new NAT session works; measure loss,"before/after BGP, IPsec, NAT, timestamps",PENDING,,,,,,FIRST
+4,P4-36,NAT,,HN client to INET-PC,Ping 203.0.113.6; PAT uses local ISP address,show ip nat translations; trace; capture,PENDING,,,,,,FULL
+4,P4-37,NAT,,HN private traffic,"Original private IP in decrypted tunnel, no NAT",show ip nat translations; tunnel capture,PENDING,,,,,,FULL
+4,P4-38,Services,,HN DHCP renew + DNS,"Correct scope, .1 gateway, DNS .47.10",DHCP lease; dig svc.tvi.test; capture,PENDING,,,,,,FIRST
+4,P4-39,Security,,"HN Guest to corporate, management and other site private",Denied IPv4 and IPv6; counters increment,show access-lists; show ipv6 access-list; pings,PENDING,,,,,,FULL
+4,P4-40,Security,,HN Guest to HQ DNS and DHCP,Allowed narrowly scoped; no SSH to service,dig; DHCP renew; denied TCP 22,PENDING,,,,,,FULL
+4,P4-41,Security,,HN IoT to corporate,Denied; DNS and DHCP still work,ACL counters; negative test,PENDING,,,,,,FULL
+4,P4-42,Security,,HN rogue DHCP on isolated access port,Offer rejected; authorized lease still succeeds,show ip dhcp snooping; binding; counters,PENDING,,,,,,FULL
+4,P4-43,Security,,HN invalid ARP on isolated access port,Dropped by DAI; valid DHCP client unaffected,show ip arp inspection statistics,PENDING,,,,,,FULL
+4,P4-44,Security,,HN unauthorized additional MAC,Port security violation counter increments; valid MAC works,show port-security interface,PENDING,,,,,,FULL
+4,P4-45,Failover,,HN ISP1 link shutdown,Secondary overlay and INET path; new NAT session works; measure loss,"before/after BGP, IPsec, NAT, timestamps",PENDING,,,,,,FULL
+4,P4-46,NAT,,DN client to INET-PC,Ping 203.0.113.6; PAT uses local ISP address,show ip nat translations; trace; capture,PENDING,,,,,,FULL
+4,P4-47,NAT,,DN private traffic,"Original private IP in decrypted tunnel, no NAT",show ip nat translations; tunnel capture,PENDING,,,,,,FULL
+4,P4-48,Services,,DN DHCP renew + DNS,"Correct scope, .1 gateway, DNS .47.10",DHCP lease; dig svc.tvi.test; capture,PENDING,,,,,,FIRST
+4,P4-49,Security,,"DN Guest to corporate, management and other site private",Denied IPv4 and IPv6; counters increment,show access-lists; show ipv6 access-list; pings,PENDING,,,,,,FULL
+4,P4-50,Security,,DN Guest to HQ DNS and DHCP,Allowed narrowly scoped; no SSH to service,dig; DHCP renew; denied TCP 22,PENDING,,,,,,FULL
+4,P4-51,Security,,DN IoT to corporate,Denied; DNS and DHCP still work,ACL counters; negative test,PENDING,,,,,,FULL
+4,P4-52,Security,,DN rogue DHCP on isolated access port,Offer rejected; authorized lease still succeeds,show ip dhcp snooping; binding; counters,PENDING,,,,,,FULL
+4,P4-53,Security,,DN invalid ARP on isolated access port,Dropped by DAI; valid DHCP client unaffected,show ip arp inspection statistics,PENDING,,,,,,FULL
+4,P4-54,Security,,DN unauthorized additional MAC,Port security violation counter increments; valid MAC works,show port-security interface,PENDING,,,,,,FULL
+4,P4-55,Failover,,DN ISP1 link shutdown,Secondary overlay and INET path; new NAT session works; measure loss,"before/after BGP, IPsec, NAT, timestamps",PENDING,,,,,,FULL
+4,P4-56,Failover,,ISP1 router failure,ISP2 still has tunnels but INET-PC attached only to ISP1 is unavailable,BGP/crypto; record residual SPOF,PENDING,,,,,,FULL
+4,P4-57,Failover,,HQ edge failure,Branch-to-branch hub path unavailable; local breakout may remain,"record design limitation, not failover pass",PENDING,,,,,,FULL
+4,P4-58,Failover,,Restore primary,Preferred routes return after convergence; no route leak,BGP table; repeat tests,PENDING,,,,,,FULL
+4,P4-59,Security,,Provider route leak audit,"No 10/8, 2001:db8 private overlay prefixes at ISP",show ip bgp; show bgp ipv6 unicast,PENDING,,,,,,FIRST
+4,P4-60,Security,,WAN capture,ESP/UDP 4500 if NAT-T; no visible private GRE payload,Wireshark esp or udp.port==4500; not plaintext GRE,PENDING,,,,,,FIRST
+4,P4-61,Security,,Control plane and management,HSRP/STP/OSPF unaffected; SSH only admin if ACL installed,show standby brief; show ip ospf neighbor; access lists,PENDING,,,,,,FULL
+4,P4-62,IPv6,,IPv6 PMTUD through protected GRE,1280-byte inner IPv6 works; measure larger usable size,ping size; ICMPv6 Packet Too Big,PENDING,,,,,,FULL
+4,P4-63,Security,,Same-VLAN isolation boundary,Document that routed ACL cannot inspect same VLAN traffic,test two same-VLAN hosts; no claim of microsegmentation,PENDING,,,,,,FULL
+5,P5-01,HQ-EDGE1,,"Verify image, two LAN ingress and two WAN egress ports",Confirmed interface map and supported MQC commands,show version / interface / policy output,PENDING,,,,,,FULL
+5,P5-02,HQ-EDGE1 ISP1,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FIRST
+5,P5-03,HQ-EDGE1 ISP2,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FIRST
+5,P5-04,HN-EDGE1,,"Verify image, two LAN ingress and two WAN egress ports",Confirmed interface map and supported MQC commands,show version / interface / policy output,PENDING,,,,,,FULL
+5,P5-05,HN-EDGE1 ISP1,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FULL
+5,P5-06,HN-EDGE1 ISP2,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FULL
+5,P5-07,DN-EDGE1,,"Verify image, two LAN ingress and two WAN egress ports",Confirmed interface map and supported MQC commands,show version / interface / policy output,PENDING,,,,,,FULL
+5,P5-08,DN-EDGE1 ISP1,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FULL
+5,P5-09,DN-EDGE1 ISP2,,Inspect output parent and child under congestion,Shape active and EF class counter grows; BE congestion visible,show policy-map interface before/after,PENDING,,,,,,FULL
+5,P5-10,HQ->HN ISP1,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FIRST
+5,P5-11,HQ->HN ISP1,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FIRST
+5,P5-12,HQ->HN ISP2,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FIRST
+5,P5-13,HQ->HN ISP2,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-14,HN->HQ ISP1,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-15,HN->HQ ISP1,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-16,HN->HQ ISP2,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-17,HN->HQ ISP2,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-18,HQ->DN ISP1,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-19,HQ->DN ISP1,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-20,HQ->DN ISP2,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-21,HQ->DN ISP2,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-22,DN->HQ ISP1,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-23,DN->HQ ISP1,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-24,DN->HQ ISP2,,Three repeated A/B/C runs; confirm active encrypted path,Measured receiver loss/jitter/throughput and class counters; no fabricated improvement,"iperf3 JSON, BGP route, IPsec counters, policy counters",PENDING,,,,,,FULL
+5,P5-25,DN->HQ ISP2,,Capture before encryption and WAN outer DSCP,Authorized UDP media marked EF; verify propagation or supported preclassify alternative,pcap + classifier counters,PENDING,,,,,,FULL
+5,P5-26,HQ,,Optional video test,AF31 counters increase; video bandwidth class verified,pcap and policy counters,PENDING,,,,,,FULL
+5,P5-27,All,,Restore temporary test ACL/ports; validate DHCP/DAI/Guest isolation,Previous baseline behavior restored,ACL and bindings plus connectivity,PENDING,,,,,,FIRST
+5,P5-28,HQ-GW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FIRST
+5,P5-29,HQ-GW2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-30,HQ-ASW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-31,HQ-EDGE1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-32,HN-GW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-33,HN-GW2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-34,HN-ASW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-35,HN-EDGE1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-36,DN-GW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-37,DN-GW2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-38,DN-ASW1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-39,DN-EDGE1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-40,HQ-SP1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-41,HQ-SP2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-42,HQ-LF1,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-43,HQ-LF2,,"Verify SSH host key, access and collect before/after state",Correct hostname and readable config/interface brief; private backups timestamped,sanitized log + filename only,PENDING,,,,,,FULL
+5,P5-44,HQ campus,,"Apply reviewed VLAN delta, verify and repeat","Correct site VLAN names, second run zero changes",plan and show vlan brief,PENDING,,,,,,FIRST
+5,P5-45,HQ campus,,"Validate AAA recovery, banner, NTP and Syslog","Authorized access remains, actual sync/log event; unsupported recorded",console/SSH + service log,PENDING,,,,,,FIRST
+5,P5-46,HN campus,,"Apply reviewed VLAN delta, verify and repeat","Correct site VLAN names, second run zero changes",plan and show vlan brief,PENDING,,,,,,FULL
+5,P5-47,HN campus,,"Validate AAA recovery, banner, NTP and Syslog","Authorized access remains, actual sync/log event; unsupported recorded",console/SSH + service log,PENDING,,,,,,FULL
+5,P5-48,DN campus,,"Apply reviewed VLAN delta, verify and repeat","Correct site VLAN names, second run zero changes",plan and show vlan brief,PENDING,,,,,,FULL
+5,P5-49,DN campus,,"Validate AAA recovery, banner, NTP and Syslog","Authorized access remains, actual sync/log event; unsupported recorded",console/SSH + service log,PENDING,,,,,,FULL
+5,P5-50,Inventory,,Duplicate IP or invalid port,Reject before SSH,test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-51,Dry-run,,Plan without change,No SSH or configuration side effect,test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-52,SSH,,Wrong credential on isolated target,Authentication error logged safely,test fixture or sanitized actual evidence,PENDING,,,,,,FIRST
+5,P5-53,SSH,,Unreachable authorized target,Timeout logged safely,test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-54,CLI,,Invalid command fixture,"No save, report partial change",test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-55,Drift,,Controlled mismatched VLAN name fixture,"Report deviation, no auto push",test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-56,Validation,,Expected neighbor down fixture,FAIL not PASS,test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-57,Validation,,Missing or unparsable output,ERROR/PENDING not PASS,test fixture or sanitized actual evidence,PENDING,,,,,,FULL
+5,P5-58,Secrets,,Inspect repo and sanitized log,No credentials or raw backup committed,test fixture or sanitized actual evidence,PENDING,,,,,,FIRST
+5,P5-59,Provider,,Separate isolated management or console capture,Provider state captured; limitation explicit if automation unavailable,test fixture or sanitized actual evidence,PENDING,,,,,,FULL

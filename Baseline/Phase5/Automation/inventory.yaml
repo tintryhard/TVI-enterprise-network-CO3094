@@ -1,0 +1,180 @@
+{
+  "devices": [
+    {
+      "hostname": "HQ-GW1",
+      "ip": "10.10.46.2",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HQ",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-GW2",
+      "ip": "10.10.46.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HQ",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-ASW1",
+      "ip": "10.10.46.4",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HQ",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-EDGE1",
+      "ip": "10.10.250.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HQ",
+      "role": "edge",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HN-GW1",
+      "ip": "10.20.34.2",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HN-GW2",
+      "ip": "10.20.34.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HN-ASW1",
+      "ip": "10.20.34.4",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HN-EDGE1",
+      "ip": "10.20.250.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "HN",
+      "role": "edge",
+      "enabled": false,
+      "note": "Candidate; confirm SSH host key and reachability. Remote edge /32 requires explicit management route exception."
+    },
+    {
+      "hostname": "DN-GW1",
+      "ip": "10.30.50.2",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "DN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "DN-GW2",
+      "ip": "10.30.50.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "DN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "DN-ASW1",
+      "ip": "10.30.50.4",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "DN",
+      "role": "campus_switch",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "DN-EDGE1",
+      "ip": "10.30.250.3",
+      "device_type": "cisco_ios",
+      "port": 22,
+      "site": "DN",
+      "role": "edge",
+      "enabled": false,
+      "note": "Candidate; confirm SSH host key and reachability. Remote edge /32 requires explicit management route exception."
+    },
+    {
+      "hostname": "HQ-SP1",
+      "ip": "10.10.250.4",
+      "device_type": "arista_eos",
+      "port": 22,
+      "site": "HQ",
+      "role": "dc_fabric",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-SP2",
+      "ip": "10.10.250.5",
+      "device_type": "arista_eos",
+      "port": 22,
+      "site": "HQ",
+      "role": "dc_fabric",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-LF1",
+      "ip": "10.10.250.6",
+      "device_type": "arista_eos",
+      "port": 22,
+      "site": "HQ",
+      "role": "dc_fabric",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "HQ-LF2",
+      "ip": "10.10.250.7",
+      "device_type": "arista_eos",
+      "port": 22,
+      "site": "HQ",
+      "role": "dc_fabric",
+      "enabled": false,
+      "note": "Candidate; confirm SSH and ACL."
+    },
+    {
+      "hostname": "ISP1",
+      "ip": null,
+      "device_type": "cisco_ios",
+      "port": 22,
+      "scope": "provider_console_or_separate_verified_management",
+      "enabled": false
+    },
+    {
+      "hostname": "ISP2",
+      "ip": null,
+      "device_type": "cisco_ios",
+      "port": 22,
+      "scope": "provider_console_or_separate_verified_management",
+      "enabled": false
+    }
+  ]
+}

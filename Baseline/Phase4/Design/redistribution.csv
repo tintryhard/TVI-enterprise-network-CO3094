@@ -1,0 +1,7 @@
+Site,AF,IGP to BGP,BGP to IGP,OSPF route tag,Notes
+HQ,4,HQ4,OSPF-IN-HQ4,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default
+HQ,6,HQ6,OSPF-IN-HQ6,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default
+HN,4,HN4,OSPF-IN-HN4,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default
+HN,6,HN6,OSPF-IN-HN6,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default
+DN,4,DN4,OSPF-IN-DN4,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default
+DN,6,DN6,OSPF-IN-DN6,65040,BGP network exact active RIB entries; no OSPF redistribute into BGP; no default

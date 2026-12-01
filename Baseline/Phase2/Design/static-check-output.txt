@@ -1,0 +1,2 @@
+STATIC PASS: 9 switches, 16 campus VLANs, 13 DHCP scopes, 3 LACP pairs; no DC SVI in permanent campus configs. Runtime not tested.
+GATE: port mapping remains unverified. Do not bulk paste. Verify interfaces, update map, regenerate.

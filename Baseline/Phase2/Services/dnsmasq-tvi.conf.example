@@ -1,0 +1,78 @@
+# Lab-only DNS and DHCP; use only on isolated HQ-SVC.
+interface=LAB_NIC_REPLACE
+bind-interfaces
+listen-address=10.10.47.10
+no-resolv
+no-hosts
+domain-needed
+bogus-priv
+local=/tvi.test/
+host-record=svc.tvi.test,10.10.47.10
+dhcp-authoritative
+log-dhcp
+dhcp-leasefile=/var/lib/misc/dnsmasq.leases
+# HQ VLAN 10 EXEC_FINANCE
+dhcp-range=set:hq_v10,10.10.0.100,10.10.0.199,255.255.255.0,12h
+dhcp-option=tag:hq_v10,option:router,10.10.0.1
+dhcp-option=tag:hq_v10,option:dns-server,10.10.47.10
+dhcp-option=tag:hq_v10,option:domain-name,tvi.test
+# HQ VLAN 40 CORPORATE
+dhcp-range=set:hq_v40,10.10.2.100,10.10.2.199,255.255.255.0,12h
+dhcp-option=tag:hq_v40,option:router,10.10.2.1
+dhcp-option=tag:hq_v40,option:dns-server,10.10.47.10
+dhcp-option=tag:hq_v40,option:domain-name,tvi.test
+# HQ VLAN 50 IOT
+dhcp-range=set:hq_v50,10.10.20.100,10.10.20.199,255.255.255.0,12h
+dhcp-option=tag:hq_v50,option:router,10.10.20.1
+dhcp-option=tag:hq_v50,option:dns-server,10.10.47.10
+dhcp-option=tag:hq_v50,option:domain-name,tvi.test
+# HQ VLAN 60 VOICE
+dhcp-range=set:hq_v60,10.10.24.100,10.10.24.199,255.255.255.0,12h
+dhcp-option=tag:hq_v60,option:router,10.10.24.1
+dhcp-option=tag:hq_v60,option:dns-server,10.10.47.10
+dhcp-option=tag:hq_v60,option:domain-name,tvi.test
+# HQ VLAN 70 GUEST
+dhcp-range=set:hq_v70,10.10.44.100,10.10.44.199,255.255.255.0,12h
+dhcp-option=tag:hq_v70,option:router,10.10.44.1
+dhcp-option=tag:hq_v70,option:dns-server,10.10.47.10
+dhcp-option=tag:hq_v70,option:domain-name,tvi.test
+# HN VLAN 20 RND_ENGINEERING
+dhcp-range=set:hn_v20,10.20.0.100,10.20.0.199,255.255.255.0,12h
+dhcp-option=tag:hn_v20,option:router,10.20.0.1
+dhcp-option=tag:hn_v20,option:dns-server,10.10.47.10
+dhcp-option=tag:hn_v20,option:domain-name,tvi.test
+# HN VLAN 50 IOT
+dhcp-range=set:hn_v50,10.20.14.100,10.20.14.199,255.255.255.0,12h
+dhcp-option=tag:hn_v50,option:router,10.20.14.1
+dhcp-option=tag:hn_v50,option:dns-server,10.10.47.10
+dhcp-option=tag:hn_v50,option:domain-name,tvi.test
+# HN VLAN 60 VOICE
+dhcp-range=set:hn_v60,10.20.18.100,10.20.18.199,255.255.255.0,12h
+dhcp-option=tag:hn_v60,option:router,10.20.18.1
+dhcp-option=tag:hn_v60,option:dns-server,10.10.47.10
+dhcp-option=tag:hn_v60,option:domain-name,tvi.test
+# HN VLAN 70 GUEST
+dhcp-range=set:hn_v70,10.20.32.100,10.20.32.199,255.255.255.0,12h
+dhcp-option=tag:hn_v70,option:router,10.20.32.1
+dhcp-option=tag:hn_v70,option:dns-server,10.10.47.10
+dhcp-option=tag:hn_v70,option:domain-name,tvi.test
+# DN VLAN 30 LOGISTICS_OPS
+dhcp-range=set:dn_v30,10.30.0.100,10.30.0.199,255.255.255.0,12h
+dhcp-option=tag:dn_v30,option:router,10.30.0.1
+dhcp-option=tag:dn_v30,option:dns-server,10.10.47.10
+dhcp-option=tag:dn_v30,option:domain-name,tvi.test
+# DN VLAN 50 IOT
+dhcp-range=set:dn_v50,10.30.6.100,10.30.6.199,255.255.255.0,12h
+dhcp-option=tag:dn_v50,option:router,10.30.6.1
+dhcp-option=tag:dn_v50,option:dns-server,10.10.47.10
+dhcp-option=tag:dn_v50,option:domain-name,tvi.test
+# DN VLAN 60 VOICE
+dhcp-range=set:dn_v60,10.30.42.100,10.30.42.199,255.255.255.0,12h
+dhcp-option=tag:dn_v60,option:router,10.30.42.1
+dhcp-option=tag:dn_v60,option:dns-server,10.10.47.10
+dhcp-option=tag:dn_v60,option:domain-name,tvi.test
+# DN VLAN 70 GUEST
+dhcp-range=set:dn_v70,10.30.48.100,10.30.48.199,255.255.255.0,12h
+dhcp-option=tag:dn_v70,option:router,10.30.48.1
+dhcp-option=tag:dn_v70,option:dns-server,10.10.47.10
+dhcp-option=tag:dn_v70,option:domain-name,tvi.test

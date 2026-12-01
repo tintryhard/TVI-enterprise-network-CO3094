@@ -1,0 +1,3 @@
+# Phase 5 handoff
+
+Require Phase4 verification, interface map, SSH admin/automation source, sanitized inventory and credentials stored outside repository. QoS: classify real simulated VoIP media at ingress, DSCP EF for RTP, verify marking and LLQ on WAN egress; GRE/IPsec hides inner headers, verify `qos pre-classify` or supported marking propagation. Measure queue counters and actual delay/loss; no unmeasured performance claim. Automation: Python + Netmiko/YAML, credential input/env or secret manager, validate dry-run, backup configs, drift detection and automated validation. Never print or commit PSKs, passwords or secret-containing configs. Preserve exact WAN route policy and Phase3 OSPF/EVPN; no automation pushes until console fallback and runtime baseline verified.

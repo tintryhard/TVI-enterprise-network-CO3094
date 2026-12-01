@@ -1,0 +1,59 @@
+Device,Alias,Interface,Purpose,Verified
+HQ-GW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HQ-GW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HQ-GW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HQ-GW1,P04,GigabitEthernet0/3,Phase 1 link,NO
+HQ-GW1,P05,GigabitEthernet1/0,Phase 1 link,NO
+HQ-GW2,P01,GigabitEthernet0/0,Phase 1 link,NO
+HQ-GW2,P02,GigabitEthernet0/1,Phase 1 link,NO
+HQ-GW2,P03,GigabitEthernet0/2,Phase 1 link,NO
+HQ-GW2,P04,GigabitEthernet0/3,Phase 1 link,NO
+HQ-GW2,P05,GigabitEthernet1/0,Phase 1 link,NO
+HQ-ASW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HQ-ASW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HQ-ASW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HQ-EDGE1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HQ-EDGE1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HQ-EDGE1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HQ-EDGE1,P04,GigabitEthernet0/3,Phase 1 link,NO
+HN-GW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HN-GW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HN-GW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HN-GW1,P04,GigabitEthernet0/3,Phase 1 link,NO
+HN-GW2,P01,GigabitEthernet0/0,Phase 1 link,NO
+HN-GW2,P02,GigabitEthernet0/1,Phase 1 link,NO
+HN-GW2,P03,GigabitEthernet0/2,Phase 1 link,NO
+HN-GW2,P04,GigabitEthernet0/3,Phase 1 link,NO
+HN-ASW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HN-ASW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HN-ASW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HN-EDGE1,P01,GigabitEthernet0/0,Phase 1 link,NO
+HN-EDGE1,P02,GigabitEthernet0/1,Phase 1 link,NO
+HN-EDGE1,P03,GigabitEthernet0/2,Phase 1 link,NO
+HN-EDGE1,P04,GigabitEthernet0/3,Phase 1 link,NO
+DN-GW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+DN-GW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+DN-GW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+DN-GW1,P04,GigabitEthernet0/3,Phase 1 link,NO
+DN-GW2,P01,GigabitEthernet0/0,Phase 1 link,NO
+DN-GW2,P02,GigabitEthernet0/1,Phase 1 link,NO
+DN-GW2,P03,GigabitEthernet0/2,Phase 1 link,NO
+DN-GW2,P04,GigabitEthernet0/3,Phase 1 link,NO
+DN-ASW1,P01,GigabitEthernet0/0,Phase 1 link,NO
+DN-ASW1,P02,GigabitEthernet0/1,Phase 1 link,NO
+DN-ASW1,P03,GigabitEthernet0/2,Phase 1 link,NO
+DN-EDGE1,P01,GigabitEthernet0/0,Phase 1 link,NO
+DN-EDGE1,P02,GigabitEthernet0/1,Phase 1 link,NO
+DN-EDGE1,P03,GigabitEthernet0/2,Phase 1 link,NO
+DN-EDGE1,P04,GigabitEthernet0/3,Phase 1 link,NO
+ISP1,P01,GigabitEthernet0/0,Phase 1 link,NO
+ISP1,P02,GigabitEthernet0/1,Phase 1 link,NO
+ISP1,P03,GigabitEthernet0/2,Phase 1 link,NO
+ISP1,P04,GigabitEthernet0/3,Phase 1 link,NO
+ISP1,P05,GigabitEthernet1/0,Phase 1 link,NO
+HQ-ASW1,P04,GigabitEthernet0/3,Temporary HQ service (HQ only) / spare test port,NO
+HQ-ASW1,P05,GigabitEthernet1/0,Optional second test PC,NO
+HN-ASW1,P04,GigabitEthernet0/3,Temporary HQ service (HQ only) / spare test port,NO
+HN-ASW1,P05,GigabitEthernet1/0,Optional second test PC,NO
+DN-ASW1,P04,GigabitEthernet0/3,Temporary HQ service (HQ only) / spare test port,NO
+DN-ASW1,P05,GigabitEthernet1/0,Optional second test PC,NO

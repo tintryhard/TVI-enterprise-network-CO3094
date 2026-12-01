@@ -1,0 +1,18 @@
+Site,VLAN,Role,IPv4 prefix,IPv6 prefix,WAN eligibility,Note
+HCMC,10,Executive,10.10.0.0/24,2001:db8:10:a::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+HCMC,40,Corporate,10.10.2.0/24,2001:db8:10:28::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+HCMC,50,IoT,10.10.20.0/24,2001:db8:10:32::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+HCMC,60,Voice,10.10.24.0/24,2001:db8:10:3c::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+HCMC,70,Guest,10.10.44.0/24,2001:db8:10:46::/64,Conditional — resolve relay return path,Guest local breakout; private overlay return path if centralized DHCP requires; enforce ACL
+HCMC,99,Management,10.10.46.0/24,2001:db8:10:63::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+HCMC,80,DC servers,10.10.47.0/24,2001:db8:10:50::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Hanoi,20,Engineering,10.20.0.0/24,2001:db8:20:14::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Hanoi,50,IoT,10.20.14.0/24,2001:db8:20:32::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Hanoi,60,Voice,10.20.18.0/24,2001:db8:20:3c::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Hanoi,70,Guest,10.20.32.0/24,2001:db8:20:46::/64,Conditional — resolve relay return path,Guest local breakout; private overlay return path if centralized DHCP requires; enforce ACL
+Hanoi,99,Management,10.20.34.0/24,2001:db8:20:63::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Da Nang,30,Logistics,10.30.0.0/24,2001:db8:30:1e::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Da Nang,50,IoT,10.30.6.0/24,2001:db8:30:32::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Da Nang,60,Voice,10.30.42.0/24,2001:db8:30:3c::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP
+Da Nang,70,Guest,10.30.48.0/24,2001:db8:30:46::/64,Conditional — resolve relay return path,Guest local breakout; private overlay return path if centralized DHCP requires; enforce ACL
+Da Nang,99,Management,10.30.50.0/24,2001:db8:30:63::/64,Candidate only,Advertise only if active and policy approves; never leak to public ISP

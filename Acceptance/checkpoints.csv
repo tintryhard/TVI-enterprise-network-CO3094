@@ -1,0 +1,13 @@
+﻿Stage,Checkpoint path,Date,Operator,Verified tests,Status,Notes
+00-image-preflight,,,,,PENDING,
+02-campus,,,,,PENDING,
+03-underlay,,,,,PENDING,
+03-evpn,,,,,PENDING,
+03-services,,,,,PENDING,
+04-transport,,,,,PENDING,
+04-ipsec,,,,,PENDING,
+04-overlay,,,,,PENDING,
+04-security,,,,,PENDING,
+05-qos,,,,,PENDING,
+05-automation,,,,,PENDING,
+06-final,,,,,PENDING,

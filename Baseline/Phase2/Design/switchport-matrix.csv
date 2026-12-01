@@ -1,0 +1,42 @@
+Device,Alias,Interface candidate,Link,Peer,Role,Phase2 state
+HQ-GW1,P01,GigabitEthernet0/0,L01,HQ-GW2,L2 LACP,up
+HQ-GW2,P01,GigabitEthernet0/0,L01,HQ-GW1,L2 LACP,up
+HQ-GW1,P02,GigabitEthernet0/1,L02,HQ-GW2,L2 LACP,up
+HQ-GW2,P02,GigabitEthernet0/1,L02,HQ-GW1,L2 LACP,up
+HQ-GW1,P03,GigabitEthernet0/2,L03,HQ-ASW1,L2 trunk,up
+HQ-ASW1,P01,GigabitEthernet0/0,L03,HQ-GW1,L2 trunk,up
+HQ-GW2,P03,GigabitEthernet0/2,L04,HQ-ASW1,L2 trunk,up
+HQ-ASW1,P02,GigabitEthernet0/1,L04,HQ-GW2,L2 trunk,up
+HQ-ASW1,P03,GigabitEthernet0/2,L05,HQ-PC,L2 access,up
+HQ-GW1,P04,GigabitEthernet0/3,L06,HQ-EDGE1,L3 OSPF,shutdown (Phase3)
+HQ-GW2,P04,GigabitEthernet0/3,L07,HQ-EDGE1,L3 OSPF,shutdown (Phase3)
+HN-GW1,P01,GigabitEthernet0/0,L10,HN-GW2,L2 LACP,up
+HN-GW2,P01,GigabitEthernet0/0,L10,HN-GW1,L2 LACP,up
+HN-GW1,P02,GigabitEthernet0/1,L11,HN-GW2,L2 LACP,up
+HN-GW2,P02,GigabitEthernet0/1,L11,HN-GW1,L2 LACP,up
+HN-GW1,P03,GigabitEthernet0/2,L12,HN-ASW1,L2 trunk,up
+HN-ASW1,P01,GigabitEthernet0/0,L12,HN-GW1,L2 trunk,up
+HN-GW2,P03,GigabitEthernet0/2,L13,HN-ASW1,L2 trunk,up
+HN-ASW1,P02,GigabitEthernet0/1,L13,HN-GW2,L2 trunk,up
+HN-ASW1,P03,GigabitEthernet0/2,L14,HN-PC,L2 access,up
+HN-GW1,P04,GigabitEthernet0/3,L15,HN-EDGE1,L3 OSPF,shutdown (Phase3)
+HN-GW2,P04,GigabitEthernet0/3,L16,HN-EDGE1,L3 OSPF,shutdown (Phase3)
+DN-GW1,P01,GigabitEthernet0/0,L19,DN-GW2,L2 LACP,up
+DN-GW2,P01,GigabitEthernet0/0,L19,DN-GW1,L2 LACP,up
+DN-GW1,P02,GigabitEthernet0/1,L20,DN-GW2,L2 LACP,up
+DN-GW2,P02,GigabitEthernet0/1,L20,DN-GW1,L2 LACP,up
+DN-GW1,P03,GigabitEthernet0/2,L21,DN-ASW1,L2 trunk,up
+DN-ASW1,P01,GigabitEthernet0/0,L21,DN-GW1,L2 trunk,up
+DN-GW2,P03,GigabitEthernet0/2,L22,DN-ASW1,L2 trunk,up
+DN-ASW1,P02,GigabitEthernet0/1,L22,DN-GW2,L2 trunk,up
+DN-ASW1,P03,GigabitEthernet0/2,L23,DN-PC,L2 access,up
+DN-GW1,P04,GigabitEthernet0/3,L24,DN-EDGE1,L3 OSPF,shutdown (Phase3)
+DN-GW2,P04,GigabitEthernet0/3,L25,DN-EDGE1,L3 OSPF,shutdown (Phase3)
+HQ-GW1,P05,GigabitEthernet1/0,L32,HQ-LF1,L3 OSPF,shutdown (Phase3)
+HQ-GW2,P05,GigabitEthernet1/0,L33,HQ-LF2,L3 OSPF,shutdown (Phase3)
+HQ-ASW1,P04,GigabitEthernet0/3,TEMP,HQ-SVC (temporary),Access test only,shutdown until staging
+HQ-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging
+HN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until staging
+HN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging
+DN-ASW1,P04,GigabitEthernet0/3,SPARE,Optional PC,Access test only,shutdown until staging
+DN-ASW1,P05,GigabitEthernet1/0,SPARE,Optional PC,Access test only,shutdown until staging

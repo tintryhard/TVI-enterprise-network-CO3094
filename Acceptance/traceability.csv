@@ -1,0 +1,11 @@
+﻿Step,Requirement,Source reference,Acceptance evidence,Status
+1,Topology/requirements,Baseline/Phase1/Design,Actual EVE topology + wiring,PENDING
+2,IP addressing,Baseline/Phase1/Design/ip-addressing.csv,Actual interface/subnet consistency,PENDING
+3,VLAN LACP STP,Baseline/Phase2/Configurations/Phase2/Campus,Phase2 test rows,PENDING
+4,HSRP DHCP DNS,Baseline/Phase2; Phase3 IRB,Phase2 and P3-35..42/P4 services,PENDING
+5,OSPF,Baseline/Phase3/Configurations/Phase3/Underlay,P3-01..26 and loopback matrix,PENDING
+6,BGP EVPN/IPsec,Baseline/Phase3; CLI-Reference/04a..04e,P3-27..34 and P4-01..25/59/60,PENDING
+7,Security NAT,CLI-Reference/04f..04i,"P4 NAT, security, negative tests",PENDING
+8,QoS,CLI-Reference/05-qos-SUBSTITUTE-LEASES,P5 QoS + measurements,PENDING
+9,Automation,Baseline/Phase5/Automation,P5 automation + runtime logs,PENDING
+10,Integration evidence,Acceptance/,"Actual evidence, exports; report/demo separate",PENDING

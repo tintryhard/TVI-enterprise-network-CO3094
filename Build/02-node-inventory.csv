@@ -1,0 +1,27 @@
+﻿Hostname,Site,Image family,ASN,Physical ports needed,Loopback IPv4,Loopback IPv6,Status,Actual image/version,RAM MiB actual,vCPU actual,Boot result,Extra port notes
+HQ-GW1,HQ,IOSv-L2,,5,10.10.250.1/32,2001:db8:10:fe00::1/128,Unverified image/interface names,,,,PENDING,
+HQ-GW2,HQ,IOSv-L2,,5,10.10.250.2/32,2001:db8:10:fe00::2/128,Unverified image/interface names,,,,PENDING,
+HQ-ASW1,HQ,IOSv-L2,,3,,,Unverified image/interface names,,,,PENDING,Reserve P04/P05 test ports; HQ P05 for automation host
+HQ-EDGE1,HQ,IOSv,65010,4,10.10.250.3/32,2001:db8:10:fe00::3/128,Unverified image/interface names,,,,PENDING,
+HN-GW1,HN,IOSv-L2,,4,10.20.250.1/32,2001:db8:20:fe00::1/128,Unverified image/interface names,,,,PENDING,
+HN-GW2,HN,IOSv-L2,,4,10.20.250.2/32,2001:db8:20:fe00::2/128,Unverified image/interface names,,,,PENDING,
+HN-ASW1,HN,IOSv-L2,,3,,,Unverified image/interface names,,,,PENDING,Reserve P04/P05 test ports; HQ P05 for automation host
+HN-EDGE1,HN,IOSv,65020,4,10.20.250.3/32,2001:db8:20:fe00::3/128,Unverified image/interface names,,,,PENDING,
+DN-GW1,DN,IOSv-L2,,4,10.30.250.1/32,2001:db8:30:fe00::1/128,Unverified image/interface names,,,,PENDING,
+DN-GW2,DN,IOSv-L2,,4,10.30.250.2/32,2001:db8:30:fe00::2/128,Unverified image/interface names,,,,PENDING,
+DN-ASW1,DN,IOSv-L2,,3,,,Unverified image/interface names,,,,PENDING,Reserve P04/P05 test ports; HQ P05 for automation host
+DN-EDGE1,DN,IOSv,65030,4,10.30.250.3/32,2001:db8:30:fe00::3/128,Unverified image/interface names,,,,PENDING,
+ISP1,ISP1,IOSv,65100,5,,,Unverified image/interface names,,,,PENDING,
+ISP2,ISP2,IOSv,65200,4,,,Unverified image/interface names,,,,PENDING,
+HQ-SP1,HQ,vEOS,65010,2,10.10.250.4/32,2001:db8:10:fe00::4/128,Unverified image/interface names,,,,PENDING,
+HQ-SP2,HQ,vEOS,65010,2,10.10.250.5/32,2001:db8:10:fe00::5/128,Unverified image/interface names,,,,PENDING,
+HQ-LF1,HQ,vEOS,65010,5,10.10.250.6/32,2001:db8:10:fe00::6/128,Unverified image/interface names,,,,PENDING,
+HQ-LF2,HQ,vEOS,65010,4,10.10.250.7/32,2001:db8:10:fe00::7/128,Unverified image/interface names,,,,PENDING,
+HQ-SVC,HQ,Linux,,1,,,Unverified image/interface names,,,,PENDING,
+HQ-PC,HQ,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+HN-PC,HN,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+DN-PC,DN,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+HQ-DC-PC,HQ,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+HQ-DC-PC2,HQ,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+INET-PC,INET,VPCS,,1,,,Unverified image/interface names,,,,PENDING,
+HQ-AUTO,HQ,Linux,,1,,,Proposed Phase5 extra node,,,,PENDING,"HQ-ASW1 P05 (Gi1/0 candidate), VLAN99; 10.10.46.20/24 gateway 10.10.46.1"

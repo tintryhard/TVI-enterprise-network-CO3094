@@ -1,0 +1,75 @@
+{
+  "sites": {
+    "HQ": [
+      {
+        "id": 10,
+        "name": "EXEC_FINANCE"
+      },
+      {
+        "id": 40,
+        "name": "CORPORATE"
+      },
+      {
+        "id": 50,
+        "name": "IOT"
+      },
+      {
+        "id": 60,
+        "name": "VOICE"
+      },
+      {
+        "id": 70,
+        "name": "GUEST"
+      },
+      {
+        "id": 99,
+        "name": "MANAGEMENT"
+      }
+    ],
+    "HN": [
+      {
+        "id": 20,
+        "name": "RND_ENGINEERING"
+      },
+      {
+        "id": 50,
+        "name": "IOT"
+      },
+      {
+        "id": 60,
+        "name": "VOICE"
+      },
+      {
+        "id": 70,
+        "name": "GUEST"
+      },
+      {
+        "id": 99,
+        "name": "MANAGEMENT"
+      }
+    ],
+    "DN": [
+      {
+        "id": 30,
+        "name": "LOGISTICS_OPS"
+      },
+      {
+        "id": 50,
+        "name": "IOT"
+      },
+      {
+        "id": 60,
+        "name": "VOICE"
+      },
+      {
+        "id": 70,
+        "name": "GUEST"
+      },
+      {
+        "id": 99,
+        "name": "MANAGEMENT"
+      }
+    ]
+  },
+  "note": "Campus switches only; preserve existing trunks, VLAN 998/999, SVI and security policies. DC VNI 10080 out of scope."
+}

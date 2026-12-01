@@ -1,0 +1,67 @@
+# First-pass evidence (not full acceptance)
+
+Record only in master-test-matrix.csv; these IDs are a priority filter. All other rows remain required as appropriate.
+
+- HQ-01 — show vlan brief; inspect access ports
+- HQ-02 — show interfaces trunk on both ends
+- HQ-03 — show etherchannel summary; shut one member; restore
+- HQ-04 — show spanning-tree; shut primary ASW uplink; restore
+- HQ-07 — Continuous ping; stop GW1; restore
+- HQ-09 — Request fresh DHCP lease; inspect options and giaddr
+- HN-09 — Request fresh DHCP lease; inspect options and giaddr
+- DN-09 — Request fresh DHCP lease; inspect options and giaddr
+- P3-01 — Verify OSPFv2 neighbors on all participating nodes
+- P3-02 — Verify OSPFv3 neighbors and IPv6 routes
+- P3-05 — Shut GW1 P04 while GW2 P04 healthy; continuously ping EDGE loopback from PC
+- P3-09 — Verify OSPFv2 neighbors on all participating nodes
+- P3-17 — Verify OSPFv2 neighbors on all participating nodes
+- P3-25 — Verify underlay paths LF1 to LF2 (OSPF routes)
+- P3-27 — Check all EVPN AF sessions
+- P3-29 — Generate ARP/ping from both DC PCs; inspect type 2 and MAC tables
+- P3-30 — Ping DC-PC 10.10.47.20 to DC-PC2 10.10.47.21 and reverse
+- P3-31 — Capture on spine-leaf link during remote DC ping
+- P3-33 — Stop HQ-SP1, keep SP2 and both leaves up; ping between DC endpoints
+- P3-36 — Check VARP on leaves and HQ EDGE route to 10.10.47.0/24
+- P3-38 — Release/renew HQ-PC IPv4 and query DNS from HQ Linux test client
+- P3-42 — Both branch DHCP/DNS after real WAN setup
+- P4-01 — HQ edge to ISP1
+- P4-02 — HQ edge to ISP2
+- P4-03 — HN edge to ISP1
+- P4-04 — HN edge to ISP2
+- P4-05 — DN edge to ISP1
+- P4-06 — DN edge to ISP2
+- P4-07 — ISP1 to ISP2
+- P4-08 — T01 establish encrypted GRE
+- P4-09 — T01 IPv4 BGP
+- P4-10 — T01 IPv6 BGP
+- P4-11 — T02 establish encrypted GRE
+- P4-12 — T02 IPv4 BGP
+- P4-13 — T02 IPv6 BGP
+- P4-14 — T03 establish encrypted GRE
+- P4-15 — T03 IPv4 BGP
+- P4-16 — T03 IPv6 BGP
+- P4-17 — T04 establish encrypted GRE
+- P4-18 — T04 IPv4 BGP
+- P4-19 — T04 IPv6 BGP
+- P4-26 — HQ client to INET-PC
+- P4-27 — HQ private traffic
+- P4-29 — HQ Guest to corporate, management and other site private
+- P4-30 — HQ Guest to HQ DNS and DHCP
+- P4-32 — HQ rogue DHCP on isolated access port
+- P4-33 — HQ invalid ARP on isolated access port
+- P4-35 — HQ ISP1 link shutdown
+- P4-38 — HN DHCP renew + DNS
+- P4-48 — DN DHCP renew + DNS
+- P4-59 — Provider route leak audit
+- P4-60 — WAN capture
+- P5-02 — Inspect output parent and child under congestion
+- P5-03 — Inspect output parent and child under congestion
+- P5-10 — Three repeated A/B/C runs; confirm active encrypted path
+- P5-11 — Capture before encryption and WAN outer DSCP
+- P5-12 — Three repeated A/B/C runs; confirm active encrypted path
+- P5-27 — Restore temporary test ACL/ports; validate DHCP/DAI/Guest isolation
+- P5-28 — Verify SSH host key, access and collect before/after state
+- P5-44 — Apply reviewed VLAN delta, verify and repeat
+- P5-45 — Validate AAA recovery, banner, NTP and Syslog
+- P5-52 — Wrong credential on isolated target
+- P5-58 — Inspect repo and sanitized log

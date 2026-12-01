@@ -1,0 +1,1 @@
+PASS: 12 links, 13 L3 nodes, 4 EVPN peer pairs, 35 reference configs, 54 directed loopback pairs. Static checks only; no runtime validation.

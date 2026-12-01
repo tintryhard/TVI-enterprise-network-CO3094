@@ -1,0 +1,13 @@
+Device,Candidate interface,Direction,Policy role,Status
+HQ-EDGE1,GigabitEthernet0/0,LAN ingress,Classify/mark authorized test flows,PENDING
+HQ-EDGE1,GigabitEthernet0/1,LAN ingress,Classify/mark authorized test flows,PENDING
+HQ-EDGE1,GigabitEthernet0/2,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING
+HQ-EDGE1,GigabitEthernet0/3,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING
+HN-EDGE1,GigabitEthernet0/0,LAN ingress,Classify/mark authorized test flows,PENDING
+HN-EDGE1,GigabitEthernet0/1,LAN ingress,Classify/mark authorized test flows,PENDING
+HN-EDGE1,GigabitEthernet0/2,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING
+HN-EDGE1,GigabitEthernet0/3,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING
+DN-EDGE1,GigabitEthernet0/0,LAN ingress,Classify/mark authorized test flows,PENDING
+DN-EDGE1,GigabitEthernet0/1,LAN ingress,Classify/mark authorized test flows,PENDING
+DN-EDGE1,GigabitEthernet0/2,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING
+DN-EDGE1,GigabitEthernet0/3,WAN physical egress,Parent shaper + child LLQ/CBWFQ,PENDING

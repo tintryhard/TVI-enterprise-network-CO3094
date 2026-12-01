@@ -1,0 +1,39 @@
+﻿Link,Device A,Alias A,Candidate CLI A,Actual EVE port A,Actual CLI A,Device B,Alias B,Candidate CLI B,Actual EVE port B,Actual CLI B,Type,IPv4 A,IPv4 B,IPv6 A,IPv6 B,Status,Notes
+L01,HQ-GW1,P01,GigabitEthernet0/0,,,HQ-GW2,P01,GigabitEthernet0/0,,,L2 LACP,,,,,PENDING,Po1 member 1
+L02,HQ-GW1,P02,GigabitEthernet0/1,,,HQ-GW2,P02,GigabitEthernet0/1,,,L2 LACP,,,,,PENDING,Po1 member 2
+L03,HQ-GW1,P03,GigabitEthernet0/2,,,HQ-ASW1,P01,GigabitEthernet0/0,,,L2 trunk,,,,,PENDING,
+L04,HQ-GW2,P03,GigabitEthernet0/2,,,HQ-ASW1,P02,GigabitEthernet0/1,,,L2 trunk,,,,,PENDING,
+L05,HQ-ASW1,P03,GigabitEthernet0/2,,,HQ-PC,P01,guest NIC / e0,,,L2 access,,,,,PENDING,HQ VLAN 10; HN VLAN 20; DN VLAN 30
+L06,HQ-GW1,P04,GigabitEthernet0/3,,,HQ-EDGE1,P01,GigabitEthernet0/0,,,L3 OSPF,10.10.240.0/31,10.10.240.1/31,2001:db8:10:ff00::/127,2001:db8:10:ff00::1/127,PENDING,
+L07,HQ-GW2,P04,GigabitEthernet0/3,,,HQ-EDGE1,P02,GigabitEthernet0/1,,,L3 OSPF,10.10.240.2/31,10.10.240.3/31,2001:db8:10:ff00::2/127,2001:db8:10:ff00::3/127,PENDING,
+L08,HQ-EDGE1,P03,GigabitEthernet0/2,,,ISP1,P01,GigabitEthernet0/0,,,L3 eBGP,192.0.2.1/30,192.0.2.2/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L09,HQ-EDGE1,P04,GigabitEthernet0/3,,,ISP2,P01,guest NIC / e0,,,L3 eBGP,198.51.100.1/30,198.51.100.2/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L10,HN-GW1,P01,GigabitEthernet0/0,,,HN-GW2,P01,GigabitEthernet0/0,,,L2 LACP,,,,,PENDING,Po1 member 1
+L11,HN-GW1,P02,GigabitEthernet0/1,,,HN-GW2,P02,GigabitEthernet0/1,,,L2 LACP,,,,,PENDING,Po1 member 2
+L12,HN-GW1,P03,GigabitEthernet0/2,,,HN-ASW1,P01,GigabitEthernet0/0,,,L2 trunk,,,,,PENDING,
+L13,HN-GW2,P03,GigabitEthernet0/2,,,HN-ASW1,P02,GigabitEthernet0/1,,,L2 trunk,,,,,PENDING,
+L14,HN-ASW1,P03,GigabitEthernet0/2,,,HN-PC,P01,guest NIC / e0,,,L2 access,,,,,PENDING,HQ VLAN 10; HN VLAN 20; DN VLAN 30
+L15,HN-GW1,P04,GigabitEthernet0/3,,,HN-EDGE1,P01,GigabitEthernet0/0,,,L3 OSPF,10.20.240.0/31,10.20.240.1/31,2001:db8:20:ff00::/127,2001:db8:20:ff00::1/127,PENDING,
+L16,HN-GW2,P04,GigabitEthernet0/3,,,HN-EDGE1,P02,GigabitEthernet0/1,,,L3 OSPF,10.20.240.2/31,10.20.240.3/31,2001:db8:20:ff00::2/127,2001:db8:20:ff00::3/127,PENDING,
+L17,HN-EDGE1,P03,GigabitEthernet0/2,,,ISP1,P02,GigabitEthernet0/1,,,L3 eBGP,192.0.2.5/30,192.0.2.6/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L18,HN-EDGE1,P04,GigabitEthernet0/3,,,ISP2,P02,guest NIC / e0,,,L3 eBGP,198.51.100.5/30,198.51.100.6/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L19,DN-GW1,P01,GigabitEthernet0/0,,,DN-GW2,P01,GigabitEthernet0/0,,,L2 LACP,,,,,PENDING,Po1 member 1
+L20,DN-GW1,P02,GigabitEthernet0/1,,,DN-GW2,P02,GigabitEthernet0/1,,,L2 LACP,,,,,PENDING,Po1 member 2
+L21,DN-GW1,P03,GigabitEthernet0/2,,,DN-ASW1,P01,GigabitEthernet0/0,,,L2 trunk,,,,,PENDING,
+L22,DN-GW2,P03,GigabitEthernet0/2,,,DN-ASW1,P02,GigabitEthernet0/1,,,L2 trunk,,,,,PENDING,
+L23,DN-ASW1,P03,GigabitEthernet0/2,,,DN-PC,P01,guest NIC / e0,,,L2 access,,,,,PENDING,HQ VLAN 10; HN VLAN 20; DN VLAN 30
+L24,DN-GW1,P04,GigabitEthernet0/3,,,DN-EDGE1,P01,GigabitEthernet0/0,,,L3 OSPF,10.30.240.0/31,10.30.240.1/31,2001:db8:30:ff00::/127,2001:db8:30:ff00::1/127,PENDING,
+L25,DN-GW2,P04,GigabitEthernet0/3,,,DN-EDGE1,P02,GigabitEthernet0/1,,,L3 OSPF,10.30.240.2/31,10.30.240.3/31,2001:db8:30:ff00::2/127,2001:db8:30:ff00::3/127,PENDING,
+L26,DN-EDGE1,P03,GigabitEthernet0/2,,,ISP1,P03,GigabitEthernet0/2,,,L3 eBGP,192.0.2.9/30,192.0.2.10/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L27,DN-EDGE1,P04,GigabitEthernet0/3,,,ISP2,P03,guest NIC / e0,,,L3 eBGP,198.51.100.9/30,198.51.100.10/30,,,PENDING,Transport IPv4 only; IPv6 carried over overlay
+L28,HQ-SP1,P01,Ethernet1,,,HQ-LF1,P01,Ethernet1,,,L3 OSPF,10.10.240.16/31,10.10.240.17/31,2001:db8:10:ff00::10/127,2001:db8:10:ff00::11/127,PENDING,
+L29,HQ-SP1,P02,Ethernet2,,,HQ-LF2,P01,Ethernet1,,,L3 OSPF,10.10.240.18/31,10.10.240.19/31,2001:db8:10:ff00::12/127,2001:db8:10:ff00::13/127,PENDING,
+L30,HQ-SP2,P01,Ethernet1,,,HQ-LF1,P02,Ethernet2,,,L3 OSPF,10.10.240.20/31,10.10.240.21/31,2001:db8:10:ff00::14/127,2001:db8:10:ff00::15/127,PENDING,
+L31,HQ-SP2,P02,Ethernet2,,,HQ-LF2,P02,Ethernet2,,,L3 OSPF,10.10.240.22/31,10.10.240.23/31,2001:db8:10:ff00::16/127,2001:db8:10:ff00::17/127,PENDING,
+L32,HQ-GW1,P05,GigabitEthernet1/0,,,HQ-LF1,P03,Ethernet3,,,L3 OSPF,10.10.240.24/31,10.10.240.25/31,2001:db8:10:ff00::18/127,2001:db8:10:ff00::19/127,PENDING,
+L33,HQ-GW2,P05,GigabitEthernet1/0,,,HQ-LF2,P03,Ethernet3,,,L3 OSPF,10.10.240.26/31,10.10.240.27/31,2001:db8:10:ff00::1a/127,2001:db8:10:ff00::1b/127,PENDING,
+L34,HQ-LF1,P04,Ethernet4,,,HQ-SVC,P01,guest NIC / e0,,,L2 access,,,,,PENDING,VLAN 80; service addresses .10-.14
+L35,HQ-LF1,P05,Ethernet5,,,HQ-DC-PC,P01,guest NIC / e0,,,L2 access,,,,,PENDING,VLAN 80
+L36,HQ-LF2,P04,Ethernet4,,,HQ-DC-PC2,P01,guest NIC / e0,,,L2 access,,,,,PENDING,VLAN 80
+L37,ISP1,P04,GigabitEthernet0/3,,,ISP2,P04,guest NIC / e0,,,L3 eBGP,203.0.113.1/30,203.0.113.2/30,,,PENDING,
+L38,ISP1,P05,GigabitEthernet1/0,,,INET-PC,P01,guest NIC / e0,,,L3 access,203.0.113.5/30,203.0.113.6/30,,,PENDING,Simulated Internet target only

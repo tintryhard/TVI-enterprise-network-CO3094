@@ -1,0 +1,5 @@
+ID,A,Tunnel A,Inner v4 A,Inner v6 A,Outer A,Next-hop A,Source interface A,B,Tunnel B,Inner v4 B,Inner v6 B,Outer B,Next-hop B,Source interface B,ISP,LocalPref
+T01,HQ-EDGE1,Tunnel100,10.250.0.1/30,2001:db8:250:1::/127,192.0.2.1,192.0.2.2,GigabitEthernet0/2,HN-EDGE1,Tunnel100,10.250.0.2/30,2001:db8:250:1::1/127,192.0.2.5,192.0.2.6,GigabitEthernet0/2,ISP1,200
+T02,HQ-EDGE1,Tunnel101,10.250.0.5/30,2001:db8:250:2::/127,198.51.100.1,198.51.100.2,GigabitEthernet0/3,HN-EDGE1,Tunnel101,10.250.0.6/30,2001:db8:250:2::1/127,198.51.100.5,198.51.100.6,GigabitEthernet0/3,ISP2,100
+T03,HQ-EDGE1,Tunnel102,10.250.0.9/30,2001:db8:250:3::/127,192.0.2.1,192.0.2.2,GigabitEthernet0/2,DN-EDGE1,Tunnel102,10.250.0.10/30,2001:db8:250:3::1/127,192.0.2.9,192.0.2.10,GigabitEthernet0/2,ISP1,200
+T04,HQ-EDGE1,Tunnel103,10.250.0.13/30,2001:db8:250:4::/127,198.51.100.1,198.51.100.2,GigabitEthernet0/3,DN-EDGE1,Tunnel103,10.250.0.14/30,2001:db8:250:4::1/127,198.51.100.9,198.51.100.10,GigabitEthernet0/3,ISP2,100

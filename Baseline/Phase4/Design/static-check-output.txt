@@ -1,0 +1,7 @@
+PASS: eight WAN links match Phase1, non-overlapping
+PASS: four tunnels retain addresses and matching provider pin routes
+PASS: 15 bidirectional BGP sessions; reciprocal policy and ASN checks; no private prefixes in provider lists
+PASS: 17 exact site VLAN prefixes per AF; redistribution excludes own prefixes
+PASS: both branch VPN paths represented (logical graph only)
+PASS: 63 planned tests, none marked runtime pass
+STATIC DATA ONLY — no CLI parsing, crypto, NAT, ACL or EVE-NG runtime verification.
