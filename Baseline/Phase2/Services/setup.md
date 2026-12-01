@@ -1,5 +1,7 @@
 # HQ-SVC — centralized DHCP and DNS proof of concept
 
+Applied lab configuration (interface `ens3`, `bind-dynamic`, systemd override, netplan) and service-level check results: see `HQ-SVC/README.md`.
+
 Use a dedicated Ubuntu/Debian Linux guest on the isolated TVI lab only. No DHCP server on the host's actual LAN. Install packages before connecting the isolated NIC, or using a temporary separate package-installation interface then disconnect it. Do not bridge lab DHCP to the physical network.
 
 1. On the Linux service node: `sudo apt update && sudo apt install dnsmasq dnsutils tcpdump` (requires package access). Save existing configuration if any. Identify lab NIC with `ip -br link` and `ip -br addr`.
