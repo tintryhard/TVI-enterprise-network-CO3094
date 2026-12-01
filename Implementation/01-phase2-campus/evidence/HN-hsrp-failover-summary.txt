@@ -1,0 +1,4 @@
+--- 10.20.250.3 ping statistics ---
+400 packets transmitted, 372 received, 7% packet loss, time 80319ms
+rtt min/avg/max/mdev = 5.673/41.396/2033.502/203.978 ms, pipe 10
+372

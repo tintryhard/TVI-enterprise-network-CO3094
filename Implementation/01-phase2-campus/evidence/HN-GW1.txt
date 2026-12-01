@@ -1,0 +1,121 @@
+show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)         LACP      Gi0/0(P)    Gi0/1(P)    
+
+HN-GW1#
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/2       on               802.1q         trunking      998
+Po1         on               802.1q         trunking      998
+
+Port        Vlans allowed on trunk
+Gi0/2       20,50,60,70,99,998
+Po1         20,50,60,70,99,998
+
+Port        Vlans allowed and active in management domain
+Gi0/2       20,50,60,70,99,998
+Po1         20,50,60,70,99,998
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/2       20,50,60,70,99,998
+Po1         20,50,60,70,99,998
+HN-GW1#
+show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5000.0005.0000         0    2   20  15                  
+VLAN0020         24596 5000.0005.0000         0    2   20  15                  
+VLAN0050         24626 5000.0005.0000         0    2   20  15                  
+VLAN0060         24636 5000.0005.0000         0    2   20  15                  
+VLAN0070         24646 5000.0005.0000         0    2   20  15                  
+VLAN0099         24675 5000.0005.0000         0    2   20  15                  
+VLAN0998         25574 5000.0005.0000         0    2   20  15                  
+HN-GW1#
+show spanning-tree summary
+Switch is in rapid-pvst mode
+Root bridge for: VLAN0001, VLAN0020, VLAN0050, VLAN0060, VLAN0070, VLAN0099
+  VLAN0998
+Extended system ID                      is enabled
+Portfast Default                        is disabled
+Portfast Edge BPDU Guard Default        is disabled
+Portfast Edge BPDU Filter Default       is disabled
+Loopguard Default                       is disabled
+PVST Simulation Default                 is enabled but inactive in rapid-pvst mode
+Bridge Assurance                        is enabled
+EtherChannel misconfig guard            is enabled
+Configured Pathcost method used is short
+UplinkFast                              is disabled
+BackboneFast                            is disabled
+
+Name                   Blocking Listening Learning Forwarding STP Active
+---------------------- -------- --------- -------- ---------- ----------
+VLAN0001                     0         0        0          4          4
+VLAN0020                     0         0        0          2          2
+VLAN0050                     0         0        0          2          2
+VLAN0060                     0         0        0          2          2
+VLAN0070                     0         0        0          2          2
+VLAN0099                     0         0        0          2          2
+VLAN0998                     0         0        0          2          2
+---------------------- -------- --------- -------- ---------- ----------
+7 vlans                      0         0        0         16         16
+HN-GW1#
+show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Vl20        20   110 P Active  local           10.20.0.3       10.20.0.1
+Vl20        1020 110 P Active  local           FE80::5200:FF:FE06:8014
+                                                               FE80::1
+Vl50        50   110 P Active  local           10.20.14.3      10.20.14.1
+Vl50        1050 110 P Active  local           FE80::5200:FF:FE06:8032
+                                                               FE80::1
+Vl60        60   110 P Active  local           10.20.18.3      10.20.18.1
+Vl60        1060 110 P Active  local           FE80::5200:FF:FE06:803C
+                                                               FE80::1
+Vl70        70   110 P Active  local           10.20.32.3      10.20.32.1
+Vl70        1070 110 P Active  local           FE80::5200:FF:FE06:8046
+                                                               FE80::1
+Vl99        99   110 P Active  local           10.20.34.3      10.20.34.1
+Vl99        1099 110 P Active  local           FE80::5200:FF:FE06:8063
+                                                               FE80::1
+HN-GW1#
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/0, Gi1/1, Gi1/2, Gi1/3
+20   RND_ENGINEERING                  active    
+50   IOT                              active    
+60   VOICE                            active    
+70   GUEST                            active    
+99   MANAGEMENT                       active    
+998  UNUSED_NATIVE                    active    
+999  BLACKHOLE                        active    
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+HN-GW1#
