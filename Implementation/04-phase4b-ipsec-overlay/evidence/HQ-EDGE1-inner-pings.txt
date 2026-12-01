@@ -1,0 +1,48 @@
+ping 10.250.0.2 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 10.250.0.2, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 8/12/17 ms
+HQ-EDGE1#
+ping 2001:db8:250:1::1 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 2001:DB8:250:1::1, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 8/14/23 ms
+HQ-EDGE1#
+ping 10.250.0.6 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 10.250.0.6, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 9/13/36 ms
+HQ-EDGE1#
+ping 2001:db8:250:2::1 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 2001:DB8:250:2::1, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 9/11/15 ms
+HQ-EDGE1#
+ping 10.250.0.10 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 10.250.0.10, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 9/12/19 ms
+HQ-EDGE1#
+ping 2001:db8:250:3::1 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 2001:DB8:250:3::1, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 8/12/17 ms
+HQ-EDGE1#
+ping 10.250.0.14 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 10.250.0.14, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 9/11/17 ms
+HQ-EDGE1#
+ping 2001:db8:250:4::1 repeat 20
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 2001:DB8:250:4::1, timeout is 2 seconds:
+!!!!!!!!!!!!!!!!!!!!
+Success rate is 100 percent (20/20), round-trip min/avg/max = 9/12/16 ms
+HQ-EDGE1#

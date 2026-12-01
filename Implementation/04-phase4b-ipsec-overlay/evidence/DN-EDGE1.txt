@@ -1,0 +1,137 @@
+show crypto ikev2 sa
+ IPv4 Crypto IKEv2  SA 
+
+Tunnel-id Local                 Remote                fvrf/ivrf            Status 
+2         198.51.100.9/500      198.51.100.1/500      none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+      Life/Active Time: 86400/512 sec
+
+Tunnel-id Local                 Remote                fvrf/ivrf            Status 
+1         192.0.2.9/500         192.0.2.1/500         none/none            READY  
+      Encr: AES-CBC, keysize: 256, PRF: SHA256, Hash: SHA256, DH Grp:14, Auth sign: PSK, Auth verify: PSK
+      Life/Active Time: 86400/512 sec
+
+ IPv6 Crypto IKEv2  SA 
+
+DN-EDGE1#
+FIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec  1 20:20:20.319: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.show crypto session brief
+Status: A- Active, U - Up, D - Down, I - Idle, S - Standby, N - Negotiating 
+        K - No IKE
+ivrf = (none)
+Peer            I/F          Username        Group/Phase1_id          Uptime   Status
+192.0.2.1       Tu102                        192.0.2.1                00:08:33 UA   
+198.51.100.1    Tu103                        198.51.100.1             00:08:33 UA   
+
+DN-EDGE1#
+show ip interface brief | include Tunnel
+Tunnel102                  10.250.0.10     YES manual up                    up      
+Tunnel103                  10.250.0.14     YES manual up                    up      
+DN-EDGE1#
+show bgp ipv4 unicast summary
+BGP router identifier 10.30.250.3, local AS number 65030
+BGP table version is 37, main routing table version 37
+24 network entries using 3456 bytes of memory
+37 path entries using 3108 bytes of memory
+13/5 BGP path/bestpath attribute entries using 2080 bytes of memory
+5 BGP AS-PATH entries using 120 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 8764 total bytes of memory
+BGP activity 41/0 prefixes, 66/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.250.0.9      4        65010      59      53       37    0    0 00:07:24       12
+10.250.0.13     4        65010      53      51       37    0    0 00:07:15       12
+192.0.2.10      4        65100      23      21       37    0    0 00:16:00        4
+198.51.100.10   4        65200      23      20       37    0    0 00:14:02        4
+DN-EDGE1#
+show bgp ipv6 unicast summary
+BGP router identifier 10.30.250.3, local AS number 65030
+BGP table version is 18, main routing table version 18
+17 network entries using 2856 bytes of memory
+29 path entries using 3132 bytes of memory
+7/3 BGP path/bestpath attribute entries using 1120 bytes of memory
+5 BGP AS-PATH entries using 120 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 7228 total bytes of memory
+BGP activity 41/0 prefixes, 66/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+2001:DB8:250:3::
+                4        65010      50      49       18    0    0 00:07:13       12
+2001:DB8:250:4::
+                4        65010      50      49       18    0    0 00:07:18       12
+DN-EDGE1#
+show ip route bgp
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 28 subnets, 4 masks
+B        10.10.0.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.2.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.20.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.24.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.44.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.46.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.10.47.0/24 [20/11] via 10.250.0.9, 00:06:57
+B        10.20.0.0/24 [20/0] via 10.250.0.9, 00:06:57
+B        10.20.14.0/24 [20/0] via 10.250.0.9, 00:06:57
+B        10.20.18.0/24 [20/0] via 10.250.0.9, 00:06:57
+B        10.20.32.0/24 [20/0] via 10.250.0.9, 00:06:57
+B        10.20.34.0/24 [20/0] via 10.250.0.9, 00:06:57
+      192.0.2.0/24 is variably subnetted, 5 subnets, 2 masks
+B        192.0.2.0/30 [20/0] via 192.0.2.10, 00:14:53
+B        192.0.2.4/30 [20/0] via 192.0.2.10, 00:14:53
+      198.51.100.0/24 is variably subnetted, 5 subnets, 2 masks
+B        198.51.100.0/30 [20/0] via 198.51.100.10, 00:13:07
+B        198.51.100.4/30 [20/0] via 198.51.100.10, 00:13:07
+      203.0.113.0/30 is subnetted, 1 subnets
+B        203.0.113.4 [20/0] via 192.0.2.10, 00:14:53
+DN-EDGE1#
+show ipv6 route bgp
+IPv6 Routing Table - default - 29 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea
+       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+B   2001:DB8:10:A::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:28::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:32::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:3C::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:46::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:50::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:10:63::/64 [20/11]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:20:14::/64 [20/0]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:20:32::/64 [20/0]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:20:3C::/64 [20/0]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:20:46::/64 [20/0]
+     via FE80::5200:FF:FE04:0, Tunnel102
+B   2001:DB8:20:63::/64 [20/0]
+     via FE80::5200:FF:FE04:0, Tunnel102
+DN-EDGE1#

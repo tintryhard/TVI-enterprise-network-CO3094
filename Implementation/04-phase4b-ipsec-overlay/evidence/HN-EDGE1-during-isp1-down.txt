@@ -1,0 +1,25 @@
+show ip interface brief | include Tunnel
+Tunnel100                  10.250.0.2      YES manual up                    down    
+Tunnel101                  10.250.0.6      YES manual up                    up      
+HN-EDGE1#
+show bgp ipv4 unicast summary | begin Neighbor
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.250.0.1      4        65010       0       0        1    0    0 00:00:46 Idle
+10.250.0.5      4        65010      39      38       41    0    0 00:05:13       12
+192.0.2.6       4        65100       0       0        1    0    0 00:00:49 Idle
+198.51.100.6    4        65200      21      19       41    0    0 00:11:57        4
+HN-EDGE1#
+show ip route 10.10.47.0
+Routing entry for 10.10.47.0/24
+  Known via "bgp 65020", distance 20, metric 11
+  Tag 65010, type external
+  Redistributing via ospf 10
+  Advertised by ospf 10 metric 20 metric-type 1 subnets route-map WAN-TO-OSPF4
+  Last update from 10.250.0.5 00:00:48 ago
+  Routing Descriptor Blocks:
+  * 10.250.0.5, from 10.250.0.5, 00:00:48 ago
+      Route metric is 11, traffic share count is 1
+      AS Hops 1
+      Route tag 65010
+      MPLS label: none
+HN-EDGE1#

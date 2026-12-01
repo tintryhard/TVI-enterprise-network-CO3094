@@ -1,0 +1,17 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on vnet0_8, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+20:12:48.068990 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x1), length 152
+20:12:48.078935 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x1), length 152
+20:12:48.084192 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x2), length 152
+20:12:48.090841 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x2), length 152
+20:12:48.099135 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x3), length 152
+20:12:48.110490 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x3), length 152
+20:12:48.120134 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x4), length 152
+20:12:48.128645 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x4), length 152
+20:12:48.139901 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x5), length 152
+20:12:48.146103 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x5), length 152
+20:12:48.152258 IP 192.0.2.1 > 192.0.2.5: ESP(spi=0x96a895e1,seq=0x6), length 152
+20:12:48.160539 IP 192.0.2.5 > 192.0.2.1: ESP(spi=0x539fe413,seq=0x6), length 152
+12 packets captured
+54 packets received by filter
+0 packets dropped by kernel

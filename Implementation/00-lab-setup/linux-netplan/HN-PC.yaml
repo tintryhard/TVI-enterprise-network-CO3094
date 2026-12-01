@@ -3,9 +3,6 @@ network:
   renderer: networkd
   ethernets:
     ens3:
-      dhcp4: false
-      addresses: [10.20.0.100/24, 198.18.17.1/24]
-      routes:
-        - to: default
-          via: 10.20.0.1
-      nameservers: {addresses: [10.10.47.10], search: [tvi.test]}
+      dhcp4: true
+      dhcp-identifier: mac
+      addresses: [198.18.17.1/24]

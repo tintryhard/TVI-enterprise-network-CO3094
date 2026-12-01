@@ -28,8 +28,8 @@ Cả 6 node dùng chung image gốc; mỗi node có overlay riêng trong `/opt/u
 |---|---|---|
 | HQ-SVC | 10.10.47.10/24 tĩnh, GW 10.10.47.1 | DHCP/DNS — xem `Baseline/Phase2/Services/HQ-SVC/` |
 | HQ-PC | DHCP (VLAN10) | nhận lease qua relay từ HQ-SVC |
-| HN-PC | 10.20.0.100/24 tĩnh tạm | chuyển DHCP sau Phase 4 (cần WAN) |
-| DN-PC | 10.30.0.100/24 tĩnh tạm | chuyển DHCP sau Phase 4 |
+| HN-PC | DHCP (VLAN20) | tĩnh tạm 10.20.0.100 tới hết Phase 3; DHCP qua WAN từ Phase 4b |
+| DN-PC | DHCP (VLAN30) | tĩnh tạm 10.30.0.100 tới hết Phase 3; DHCP qua WAN từ Phase 4b |
 | INET-PC | 203.0.113.6/30, GW 203.0.113.5 | máy "Internet" sau ISP1 |
 | HQ-AUTO | 10.10.46.20/24, GW 10.10.46.1 (VLAN99) | máy chạy automation (Phase 5) |
 

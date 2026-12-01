@@ -1,0 +1,10 @@
+10.10.0.169: 4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+10.10.47.10: 4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+10.20.0.100: 4 packets transmitted, 4 received, 0% packet loss, time 3007ms
+traceroute to 10.20.0.100 (10.20.0.100), 30 hops max, 60 byte packets
+ 1  10.30.0.2  14.691 ms
+ 2  10.30.240.1  17.747 ms
+ 3  10.250.0.9  83.088 ms
+ 4  10.250.0.2  89.724 ms
+ 5  10.20.240.2  97.800 ms
+ 6  10.20.0.100  122.700 ms

@@ -1,0 +1,14 @@
+show crypto ipsec sa | include interface:|pkts encaps|pkts decaps
+interface: Tunnel100
+    #pkts encaps: 14, #pkts encrypt: 14, #pkts digest: 14
+    #pkts decaps: 13, #pkts decrypt: 13, #pkts verify: 13
+interface: Tunnel101
+    #pkts encaps: 14, #pkts encrypt: 14, #pkts digest: 14
+    #pkts decaps: 14, #pkts decrypt: 14, #pkts verify: 14
+interface: Tunnel102
+    #pkts encaps: 13, #pkts encrypt: 13, #pkts digest: 13
+    #pkts decaps: 14, #pkts decrypt: 14, #pkts verify: 14
+interface: Tunnel103
+    #pkts encaps: 14, #pkts encrypt: 14, #pkts digest: 14
+    #pkts decaps: 14, #pkts decrypt: 14, #pkts verify: 14
+HQ-EDGE1#

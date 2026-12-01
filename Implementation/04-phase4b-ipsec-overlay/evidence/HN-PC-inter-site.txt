@@ -1,0 +1,18 @@
+10.10.0.169: 4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+10.10.47.10: 4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+10.30.0.100: 4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+10.10.250.3: 4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3006ms
+2001:db8:10:50::10: 4 packets transmitted, 3 received, 25% packet loss, time 3018ms
+2001:db8:30:fe00::3: 4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3005ms
+traceroute to 10.10.47.10 (10.10.47.10), 30 hops max, 60 byte packets
+ 1  10.20.0.2  24.548 ms
+ 2  10.20.240.1  24.537 ms
+ 3  10.250.0.1  105.352 ms
+ 4  10.10.240.0  81.041 ms
+ 5  10.10.47.10  80.798 ms
+traceroute to 2001:db8:10:50::10 (2001:db8:10:50::10), 30 hops max, 80 byte packets
+ 1  2001:db8:20:14::3  32.575 ms
+ 2  *
+ 3  2001:db8:250:1::  122.783 ms
+ 4  2001:db8:10:ff00::2  92.727 ms
+ 5  2001:db8:10:50::10  99.184 ms
