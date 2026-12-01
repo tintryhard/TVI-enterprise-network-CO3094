@@ -12,5 +12,10 @@ ip -br addr show "$br" 2>/dev/null | grep -q "198.18.$id.254" || ip addr add "19
 # broadcasts ARP into the access-switch port, so port-security only ever sees the PC.
 mac=$(printf '02:54:56:49:%02x:10' "$id")
 ip neigh replace "198.18.$id.1" lladdr "$mac" nud permanent dev "$br" 2>/dev/null
+# EVE bridges have ageing_time 0 (they flood like a cable), so also drop every frame this
+# host sends out of the bridge except towards the node's own tap: the switch/router port
+# on the same segment never sees the test-access traffic (no port-security/DAI side effects).
+ebtables -L OUTPUT 2>/dev/null | grep -q -- "--logical-out $br -j DROP" || \
+  ebtables -A OUTPUT --logical-out "$br" ! -o "vunl0_${id}_0" -j DROP
 exec ssh -q -i /root/.ssh/lab_ep -o BatchMode=yes -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 "root@198.18.$id.1" "$@"

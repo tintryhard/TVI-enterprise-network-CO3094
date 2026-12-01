@@ -1,0 +1,16 @@
+show policy-map interface GigabitEthernet0/2 output
+ GigabitEthernet0/2 
+
+  Service-policy output: LAB-CONTROL
+
+    Class-map: class-default (match-any)  
+      4093 packets, 5914755 bytes
+      5 minute offered rate 144000 bps, drop rate 6000 bps
+      Match: any 
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/182/0
+      (pkts output/bytes output) 3700/5339945
+      shape (average) cir 2000000, bc 8000, be 8000
+      target shape rate 2000000
+HN-EDGE1#
