@@ -1,0 +1,5 @@
+20:23:02.315306 IP 192.0.2.5 > 203.0.113.6: ICMP echo request, id 23, seq 2, length 64
+20:23:02.315334 IP 203.0.113.6 > 192.0.2.5: ICMP echo reply, id 23, seq 2, length 64
+20:23:03.320160 IP 192.0.2.5 > 203.0.113.6: ICMP echo request, id 23, seq 3, length 64
+20:23:03.320188 IP 203.0.113.6 > 192.0.2.5: ICMP echo reply, id 23, seq 3, length 64
+

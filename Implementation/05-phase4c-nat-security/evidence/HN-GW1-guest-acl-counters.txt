@@ -1,0 +1,6 @@
+    20 permit udp host 10.20.32.3 host 224.0.0.102 eq 1985 (34 matches)
+    30 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 matches)
+    50 permit udp 10.20.32.0 0.0.0.255 host 10.10.47.10 eq domain (31 matches)
+    70 permit icmp 10.20.32.0 0.0.0.255 host 203.0.113.6 echo (2 matches)
+    80 permit tcp 10.20.32.0 0.0.0.255 host 203.0.113.6 eq www (4 matches)
+    100 deny ip any any (13 matches)

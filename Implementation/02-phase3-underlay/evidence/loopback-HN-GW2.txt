@@ -1,0 +1,28 @@
+ping 10.20.250.1 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.20.250.1, timeout is 2 seconds:
+Packet sent with a source address of 10.20.250.2 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 5/8/11 ms
+HN-GW2#
+ping 2001:db8:20:fe00::1 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:20:FE00::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FE00::2
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/8/15 ms
+HN-GW2#
+ping 10.20.250.3 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.20.250.3, timeout is 2 seconds:
+Packet sent with a source address of 10.20.250.2 
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/3/7 ms
+HN-GW2#
+ping 2001:db8:20:fe00::3 source Loopback0 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:20:FE00::3, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:20:FE00::2
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 2/3/4 ms
+HN-GW2#

@@ -1,0 +1,30 @@
+== HQ-PC 10.10.0.169/24
+10.10.0.169: 0% packet loss
+10.20.0.168: 0% packet loss
+10.30.0.167: 0% packet loss
+10.10.47.10: 0% packet loss
+203.0.113.6: 0% packet loss
+== HN-PC 10.20.0.168/24
+10.10.0.169: 0% packet loss
+10.20.0.168: 0% packet loss
+10.30.0.167: 0% packet loss
+10.10.47.10: 0% packet loss
+203.0.113.6: 0% packet loss
+== DN-PC 10.30.0.167/24
+10.10.0.169: 0% packet loss
+10.20.0.168: 0% packet loss
+10.30.0.167: 0% packet loss
+10.10.47.10: 0% packet loss
+203.0.113.6: 0% packet loss
+traceroute to 10.20.0.168 (10.20.0.168), 30 hops max, 60 byte packets
+ 1  10.30.0.2  23.956 ms
+ 2  10.30.240.1  39.072 ms
+ 3  10.250.0.9  258.534 ms
+ 4  10.250.0.2  250.500 ms
+ 5  10.20.240.0  216.611 ms
+ 6  10.20.0.168  206.992 ms
+traceroute to 203.0.113.6 (203.0.113.6), 30 hops max, 60 byte packets
+ 1  10.30.0.2  11.007 ms
+ 2  10.30.240.1  13.274 ms
+ 3  192.0.2.10  55.626 ms
+ 4  203.0.113.6  55.618 ms

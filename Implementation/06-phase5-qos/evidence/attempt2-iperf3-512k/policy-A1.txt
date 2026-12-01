@@ -1,0 +1,55 @@
+show policy-map interface GigabitEthernet0/2 output
+ GigabitEthernet0/2 
+
+  Service-policy output: LAB-PARENT
+
+    Class-map: class-default (match-any)  
+      1565 packets, 432825 bytes
+      5 minute offered rate 13000 bps, drop rate 0000 bps
+      Match: any 
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/0/0
+      (pkts output/bytes output) 1565/432825
+      shape (average) cir 512000, bc 2048, be 2048
+      target shape rate 512000
+
+      Service-policy : LAB-CHILD
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 1501/423122
+
+        Class-map: LAB-EF (match-any)  
+          1501 packets, 423122 bytes
+          5 minute offered rate 13000 bps, drop rate 0000 bps
+          Match:  dscp ef (46)
+            1501 packets, 423122 bytes
+            5 minute rate 13000 bps
+          Priority: 160 kbps, burst bytes 4000, b/w exceed drops: 0
+          
+
+        Class-map: LAB-AF31 (match-any)  
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+            0 packets, 0 bytes
+            5 minute rate 0 bps
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 0/0
+          bandwidth 120 kbps
+
+        Class-map: class-default (match-any)  
+          64 packets, 9703 bytes
+          5 minute offered rate 2000 bps, drop rate 0000 bps
+          Match: any 
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0
+          (pkts output/bytes output) 64/9703
+          Fair-queue: per-flow queue limit 16 packets
+HN-EDGE1#

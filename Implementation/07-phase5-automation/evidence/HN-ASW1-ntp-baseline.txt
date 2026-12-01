@@ -1,0 +1,13 @@
+
+  address         ref clock       st   when   poll reach  delay  offset   disp
+*~10.10.47.10     127.127.1.1      8     47     64     3 38.187 6282.46 62.979
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+aaa authentication login default local
+aaa authentication login CONSOLE none
+aaa authorization exec default local 
+logging host 10.10.47.10
+banner exec ^C
+banner incoming ^C
+banner login ^C
+banner motd ^CUnauthorized access to TVI infrastructure is prohibited.^C
+ntp server 10.10.47.10

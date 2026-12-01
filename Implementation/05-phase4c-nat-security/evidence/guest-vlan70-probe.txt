@@ -1,0 +1,11 @@
+# HN-PC in GUEST VLAN70, lease 10.20.32.168
+DNS to HQ-SVC 10.10.47.10          ALLOW
+Internet ping 203.0.113.6          ALLOW
+Internet HTTP 203.0.113.6 tcp/80   ALLOW
+Internet SSH 203.0.113.6 tcp/22    BLOCK
+Corp HQ-PC 10.10.0.169             BLOCK
+Corp DN-PC 10.30.0.167             BLOCK
+HQ-SVC ping 10.10.47.10            BLOCK
+HQ-SVC ssh tcp/22                  BLOCK
+Gateway VIP 10.20.32.1             BLOCK
+HN-EDGE1 loopback 10.20.250.3      BLOCK

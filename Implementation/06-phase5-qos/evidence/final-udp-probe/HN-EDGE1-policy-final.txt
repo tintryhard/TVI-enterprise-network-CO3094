@@ -1,0 +1,96 @@
+show policy-map interface GigabitEthernet0/2 output
+ GigabitEthernet0/2 
+
+  Service-policy output: LAB-PARENT
+
+    Class-map: class-default (match-any)  
+      5057 packets, 4939872 bytes
+      5 minute offered rate 94000 bps, drop rate 58000 bps
+      Match: any 
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/2135/0
+      (pkts output/bytes output) 2922/1950346
+      shape (average) cir 512000, bc 2048, be 2048
+      target shape rate 512000
+
+      Service-policy : LAB-CHILD
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 1760/494720
+
+        Class-map: LAB-EF (match-any)  
+          1760 packets, 494720 bytes
+          5 minute offered rate 7000 bps, drop rate 0000 bps
+          Match:  dscp ef (46)
+            1760 packets, 494720 bytes
+            5 minute rate 7000 bps
+          Priority: 160 kbps, burst bytes 4000, b/w exceed drops: 0
+          
+
+        Class-map: LAB-AF31 (match-any)  
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+            0 packets, 0 bytes
+            5 minute rate 0 bps
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 0/0
+          bandwidth 120 kbps
+
+        Class-map: class-default (match-any)  
+          3297 packets, 4445152 bytes
+          5 minute offered rate 85000 bps, drop rate 56000 bps
+          Match: any 
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/2135/0/2135
+          (pkts output/bytes output) 1162/1455626
+          Fair-queue: per-flow queue limit 16 packets
+HN-EDGE1#
+IG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Dec  1 21:10:07.923: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.show policy-map interface GigabitEthernet0/0 input
+ GigabitEthernet0/0 
+
+  Service-policy input: LAB-MARK
+
+    Class-map: LAB-VOICE-IN (match-any)  
+      51034 packets, 7685728 bytes
+      5 minute offered rate 41000 bps, drop rate 0000 bps
+      Match: access-group name LAB-VOICE-MATCH
+        51034 packets, 7685728 bytes
+        5 minute rate 41000 bps
+      QoS Set
+        dscp ef
+          Packets marked 50928
+
+    Class-map: LAB-VIDEO-IN (match-any)  
+      0 packets, 0 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: access-group name LAB-VIDEO-MATCH
+        0 packets, 0 bytes
+        5 minute rate 0 bps
+      QoS Set
+        dscp af31
+          Packets marked 0
+
+    Class-map: LAB-DATA-IN (match-any)  
+      58175 packets, 80167684 bytes
+      5 minute offered rate 524000 bps, drop rate 0000 bps
+      Match: access-group name LAB-DATA-MATCH
+        58175 packets, 80167684 bytes
+        5 minute rate 524000 bps
+      QoS Set
+        dscp default
+          Packets marked 58069
+
+    Class-map: class-default (match-any)  
+      1447 packets, 130504 bytes
+      5 minute offered rate 0000 bps, drop rate 0000 bps
+      Match: any 
+HN-EDGE1#

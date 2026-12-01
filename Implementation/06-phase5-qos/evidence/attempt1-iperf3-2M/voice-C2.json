@@ -1,0 +1,19 @@
+{
+	"start":	{
+		"connected":	[],
+		"version":	"iperf 3.9",
+		"system_info":	"Linux HN-PC 5.15.0-203-generic #213-Ubuntu SMP Fri Oct 23 13:21:06 UTC 2026 x86_64",
+		"timestamp":	{
+			"time":	"Tue, 01 Dec 2026 20:46:25 GMT",
+			"timesecs":	1796157985
+		},
+		"connecting_to":	{
+			"host":	"10.10.24.169",
+			"port":	5004
+		},
+		"cookie":	"ezsgmys4j3aw2ifu26axlmopiiahiyephuyv"
+	},
+	"intervals":	[],
+	"end":	{
+	}
+}

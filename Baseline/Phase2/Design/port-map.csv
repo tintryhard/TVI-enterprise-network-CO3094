@@ -48,7 +48,7 @@ ISP1,P01,GigabitEthernet0/0,Phase 1 link,NO
 ISP1,P02,GigabitEthernet0/1,Phase 1 link,NO
 ISP1,P03,GigabitEthernet0/2,Phase 1 link,NO
 ISP1,P04,GigabitEthernet0/3,Phase 1 link,NO
-ISP1,P05,GigabitEthernet1/0,Phase 1 link,NO
+ISP1,P05,GigabitEthernet0/4,Phase 1 link,NO
 HQ-ASW1,P04,GigabitEthernet0/3,L34 permanent HQ-SVC VLAN80,NO
 HQ-ASW1,P05,GigabitEthernet1/0,X01 HQ-AUTO VLAN99,NO
 HN-ASW1,P04,GigabitEthernet0/3,Optional sequential test port,NO

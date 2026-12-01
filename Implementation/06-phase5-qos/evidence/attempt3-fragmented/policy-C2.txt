@@ -1,0 +1,61 @@
+show policy-map interface GigabitEthernet0/2 output
+ GigabitEthernet0/2 
+
+  Service-policy output: LAB-PARENT
+
+    Class-map: class-default (match-any)  
+      7877 packets, 5541774 bytes
+      5 minute offered rate 123000 bps, drop rate 42000 bps
+      Match: any 
+      Queueing
+      queue limit 64 packets
+      (queue depth/total drops/no-buffer drops) 0/4040/0
+      (pkts output/bytes output) 3833/1533718
+      shape (average) cir 512000, bc 2048, be 2048
+      target shape rate 512000
+
+      Service-policy : LAB-CHILD
+
+        queue stats for all priority classes:
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 3079/466870
+
+        Class-map: LAB-EF (match-any)  
+          4658 packets, 858724 bytes
+          5 minute offered rate 21000 bps, drop rate 10000 bps
+          Match:  dscp ef (46)
+            4658 packets, 858724 bytes
+            5 minute rate 21000 bps
+          Priority: 160 kbps, burst bytes 4000, b/w exceed drops: 1578
+          
+
+        Class-map: LAB-AF31 (match-any)  
+          0 packets, 0 bytes
+          5 minute offered rate 0000 bps, drop rate 0000 bps
+          Match:  dscp af31 (26)
+            0 packets, 0 bytes
+            5 minute rate 0 bps
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops) 0/0/0
+          (pkts output/bytes output) 0/0
+          bandwidth 120 kbps
+
+        Class-map: class-default (match-any)  
+          3219 packets, 4683050 bytes
+          5 minute offered rate 103000 bps, drop rate 80000 bps
+          Match: any 
+          Queueing
+          queue limit 64 packets
+          (queue depth/total drops/no-buffer drops/flowdrops) 0/2462/0/2462
+          (pkts output/bytes output) 754/1066848
+          Fair-queue: per-flow queue limit 16 packets
+HN-EDGE1#
+*Dec  1 21:02:24.147: %BGP-5-ADJCHANGE: neighbor 2001:DB8:250:1:: Up 
+*Dec  1 21:02:24.328: %BGP-3-NOTIFICATION: received from neighbor 10.250.0.1 4/0 (hold time expired) 0 bytes 
+*Dec  1 21:02:24.329: %BGP-5-NBR_RESET: Neighbor 10.250.0.1 reset (BGP Notification received)
+*Dec  1 21:02:24.334: %BGP-5-ADJCHANGE: neighbor 10.250.0.1 Down BGP Notification received
+*Dec  1 21:02:24.334: %BGP_SESSION-5-ADJCHANGE: neighbor 10.250.0.1 IPv4 Unicast topology base removed from session  BGP Notification received
+HN-EDGE1#

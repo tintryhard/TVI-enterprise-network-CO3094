@@ -1,0 +1,101 @@
+show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 0
+Number of aggregators:           0
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+
+HN-ASW1#
+show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Gi0/0       on               802.1q         trunking      998
+Gi0/1       on               802.1q         trunking      998
+
+Port        Vlans allowed on trunk
+Gi0/0       20,50,60,70,99,998
+Gi0/1       20,50,60,70,99,998
+
+Port        Vlans allowed and active in management domain
+Gi0/0       20,50,60,70,99,998
+Gi0/1       20,50,60,70,99,998
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gi0/0       20,50,60,70,99,998
+Gi0/1       none
+HN-ASW1#
+show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5000.0007.0000         0    2   20  15                  
+VLAN0020         24596 5000.0005.0000         4    2   20  15  Gi0/0           
+VLAN0050         24626 5000.0005.0000         4    2   20  15  Gi0/0           
+VLAN0060         24636 5000.0005.0000         4    2   20  15  Gi0/0           
+VLAN0070         24646 5000.0005.0000         4    2   20  15  Gi0/0           
+VLAN0099         24675 5000.0005.0000         4    2   20  15  Gi0/0           
+VLAN0998         25574 5000.0005.0000         4    2   20  15  Gi0/0           
+HN-ASW1#
+show spanning-tree summary
+Switch is in rapid-pvst mode
+Root bridge for: VLAN0001
+Extended system ID                      is enabled
+Portfast Default                        is disabled
+Portfast Edge BPDU Guard Default        is disabled
+Portfast Edge BPDU Filter Default       is disabled
+Loopguard Default                       is disabled
+PVST Simulation Default                 is enabled but inactive in rapid-pvst mode
+Bridge Assurance                        is enabled
+EtherChannel misconfig guard            is enabled
+Configured Pathcost method used is short
+UplinkFast                              is disabled
+BackboneFast                            is disabled
+
+Name                   Blocking Listening Learning Forwarding STP Active
+---------------------- -------- --------- -------- ---------- ----------
+VLAN0001                     0         0        0          3          3
+VLAN0020                     1         0        0          2          3
+VLAN0050                     1         0        0          1          2
+VLAN0060                     1         0        0          1          2
+VLAN0070                     1         0        0          1          2
+VLAN0099                     1         0        0          1          2
+VLAN0998                     1         0        0          1          2
+---------------------- -------- --------- -------- ---------- ----------
+7 vlans                      6         0        0         10         16
+HN-ASW1#
+show standby brief
+HN-ASW1#
+show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/1, Gi1/2, Gi1/3
+20   RND_ENGINEERING                  active    Gi0/2
+50   IOT                              active    
+60   VOICE                            active    
+70   GUEST                            active    
+99   MANAGEMENT                       active    
+998  UNUSED_NATIVE                    active    
+999  BLACKHOLE                        active    Gi0/3, Gi1/0
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+HN-ASW1#

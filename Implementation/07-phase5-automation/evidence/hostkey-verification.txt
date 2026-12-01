@@ -1,0 +1,13 @@
+HQ-GW1    10.10.46.2   console=yes network=yes MATCH
+HQ-GW2    10.10.46.3   console=yes network=yes MATCH
+HQ-ASW1   10.10.46.4   console=yes network=yes MATCH
+HQ-EDGE1  10.10.250.3  console=yes network=yes MATCH
+HN-GW1    10.20.34.2   console=yes network=yes MATCH
+HN-GW2    10.20.34.3   console=yes network=yes MATCH
+HN-ASW1   10.20.34.4   console=yes network=yes MATCH
+HN-EDGE1  10.20.250.3  console=yes network=yes MATCH
+DN-GW1    10.30.50.2   console=yes network=yes MATCH
+DN-GW2    10.30.50.3   console=yes network=yes MATCH
+DN-ASW1   10.30.50.4   console=yes network=yes MATCH
+DN-EDGE1  10.30.250.3  console=yes network=yes MATCH
+known_hosts entries written: 12/12
