@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 backups/
 logs/
+
+# Course material (assignment brief) is not redistributed
+*.docx

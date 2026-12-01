@@ -1,6 +1,6 @@
 # TVI — Hiện thực trên EVE-NG (bản Compact, 20 node)
 
-Mỗi thư mục là một phase, có `README.md` (đã làm gì, vì sao, kết quả) và `evidence/` (output CLI thật, ping, capture, số đo). Thực hiện theo `RUNBOOK.md`; cấu hình tham chiếu trong `Baseline/` và `CLI-Reference/`.
+Mỗi thư mục là một phase, có `README.md` (đã làm gì, vì sao, kết quả) và `evidence/` (output CLI thật, ping, capture, số đo). Thực hiện theo `../docs/RUNBOOK.md`; cấu hình tham chiếu trong `Baseline/` và `CLI-Reference/`; cấu hình cuối cùng của thiết bị ở `../Configurations/`.
 
 | Thư mục | Nội dung |
 |---|---|
@@ -12,7 +12,7 @@ Mỗi thư mục là một phase, có `README.md` (đã làm gì, vì sao, kết
 | `05-phase4c-nat-security/` | PAT local breakout, ACL Guest/IoT, DHCP snooping, port-security, DAI |
 | `06-phase5-qos/` | LLQ/CBWFQ cho voice, thí nghiệm A/B/C |
 | `07-phase5-automation/` | Python/Netmiko: backup, baseline AAA/NTP/Syslog/banner, idempotent |
-| `configs/` | startup-config xuất từ 14 thiết bị Cisco (đã che `secret` và PSK) |
+| `08-final-e2e/` | Kiểm thử đầu-cuối cuối cùng giữa 3 site, HQ-SVC và Internet |
 | `tools/` | công cụ console, thu bằng chứng, audit, đo QoS, xác minh host key |
 
 ## Ánh xạ 10 bước chấm điểm
@@ -38,7 +38,7 @@ Mỗi thư mục là một phase, có `README.md` (đã làm gì, vì sao, kết
 | 4c | ACL Guest/IoT chặn DHCP reply đi vòng qua GW kia (ECMP) | permit `10.10.47.10:67 → subnet:67` |
 | 5 QoS | mảnh IP không đầu khớp ACL voice → luồng nền bị đánh dấu EF | `deny ip any any fragments` đầu ACL voice/video |
 
-## Còn lại / hạn chế (xem thêm `Known-Gaps.md`)
+## Còn lại / hạn chế (chi tiết: `../docs/KNOWN-GAPS.md`)
 - EVPN-VXLAN, SD-WAN, NGFW, ZTNA/SASE, WLC: không dựng trong bản Compact (cần giảng viên chấp thuận phạm vi).
 - `Acceptance/master-test-matrix.csv` vẫn để `PENDING` (Tools/check_handoff.py yêu cầu vậy); kết quả thật nằm trong các `evidence/`.
 - QoS đo ở tốc độ thu nhỏ (giới hạn vIOS-L2), chỉ chiều HN → HQ.

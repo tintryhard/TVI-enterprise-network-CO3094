@@ -53,4 +53,4 @@ Trong lúc đứt: `show track 10` = Down, HN-GW1 priority 90, HN-GW2 Active cho
 ## Hạn chế
 - HQ-ASW1 và HQ-SVC vẫn là điểm lỗi đơn (single-homed) — đúng như thiết kế lab.
 - DHCP cho HN/DN chỉ chạy được sau khi WAN (Phase 4) thông.
-- EVPN-VXLAN không dựng trong bản Compact (xem `Known-Gaps.md`).
+- EVPN-VXLAN không dựng trong bản Compact (xem `docs/KNOWN-GAPS.md`).
