@@ -8,5 +8,9 @@ h=$1; shift
 id=${ID[$h]}; br=vnet0_${NET[$h]}
 [ -z "$id" ] && { echo "unknown host $h"; exit 2; }
 ip -br addr show "$br" 2>/dev/null | grep -q "198.18.$id.254" || ip addr add "198.18.$id.254/24" dev "$br" 2>/dev/null
+# Static ARP to the node (EVE firstmac 02:54:56:49:<id hex>:10): this host then never
+# broadcasts ARP into the access-switch port, so port-security only ever sees the PC.
+mac=$(printf '02:54:56:49:%02x:10' "$id")
+ip neigh replace "198.18.$id.1" lladdr "$mac" nud permanent dev "$br" 2>/dev/null
 exec ssh -q -i /root/.ssh/lab_ep -o BatchMode=yes -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 "root@198.18.$id.1" "$@"

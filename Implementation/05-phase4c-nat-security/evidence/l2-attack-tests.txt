@@ -1,0 +1,6 @@
+== spoof: unbound source 10.20.0.250 -> gateway
+4 packets transmitted, 0 received, 100% packet loss, time 3049ms
+== legit source after test
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+== rogue DHCP server on client port
+sent 5 rogue DHCPOFFER

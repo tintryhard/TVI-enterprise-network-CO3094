@@ -1,0 +1,78 @@
+show ip access-lists
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list HQ-GUEST-IN
+    10 permit udp host 10.10.44.2 host 224.0.0.102 eq 1985
+    20 permit udp host 10.10.44.3 host 224.0.0.102 eq 1985 (223 matches)
+    30 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    40 permit udp 10.10.44.0 0.0.0.255 eq bootpc host 10.10.47.10 eq bootps
+    50 permit udp 10.10.44.0 0.0.0.255 host 10.10.47.10 eq domain
+    60 permit tcp 10.10.44.0 0.0.0.255 host 10.10.47.10 eq domain
+    70 permit icmp 10.10.44.0 0.0.0.255 host 203.0.113.6 echo
+    80 permit tcp 10.10.44.0 0.0.0.255 host 203.0.113.6 eq www
+    90 permit tcp 10.10.44.0 0.0.0.255 host 203.0.113.6 eq 443
+    95 permit udp host 10.10.47.10 eq bootps 10.10.44.0 0.0.0.255 eq bootps
+    100 deny ip any any
+Extended IP access list HQ-IOT-IN
+    10 permit udp host 10.10.20.2 host 224.0.0.102 eq 1985
+    20 permit udp host 10.10.20.3 host 224.0.0.102 eq 1985 (226 matches)
+    30 permit udp any eq bootpc host 255.255.255.255 eq bootps
+    40 permit udp 10.10.20.0 0.0.0.255 eq bootpc host 10.10.47.10 eq bootps
+    50 permit udp 10.10.20.0 0.0.0.255 host 10.10.47.10 eq domain
+    60 permit tcp 10.10.20.0 0.0.0.255 host 10.10.47.10 eq domain
+    65 permit udp host 10.10.47.10 eq bootps 10.10.20.0 0.0.0.255 eq bootps
+    70 deny ip any any
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+HQ-GW1#
+show ipv6 access-list
+IPv6 access list HQ-GUEST6-IN
+    permit udp FE80::/10 host FF02::66 eq 2029 (224 matches) sequence 10
+    permit icmp any any nd-ns sequence 20
+    permit icmp any any nd-na sequence 30
+    permit icmp any any router-solicitation sequence 40
+    permit icmp any any packet-too-big sequence 50
+    permit icmp any any destination-unreachable sequence 60
+    permit icmp any any time-exceeded sequence 70
+    permit icmp any any parameter-problem sequence 80
+    deny ipv6 any any sequence 90
+IPv6 access list HQ-IOT6-IN
+    permit udp FE80::/10 host FF02::66 eq 2029 (227 matches) sequence 10
+    permit icmp any any nd-ns sequence 20
+    permit icmp any any nd-na sequence 30
+    permit icmp any any router-solicitation sequence 40
+    permit icmp any any packet-too-big sequence 50
+    permit icmp any any destination-unreachable sequence 60
+    permit icmp any any time-exceeded sequence 70
+    permit icmp any any parameter-problem sequence 80
+    deny ipv6 any any sequence 90
+IPv6 access list preauth_ipv6_acl (per-user)
+    permit udp any any eq domain sequence 10
+    permit tcp any any eq domain sequence 20
+    permit icmp any any nd-ns sequence 30
+    permit icmp any any nd-na sequence 40
+    permit icmp any any router-solicitation sequence 50
+    permit icmp any any router-advertisement sequence 60
+    permit icmp any any redirect sequence 70
+    permit udp any eq 547 any eq 546 sequence 80
+    permit udp any eq 546 any eq 547 sequence 90
+    deny ipv6 any any sequence 100
+HQ-GW1#
+show ip interface Vlan70 | include access list
+  Outgoing access list is not set
+  Inbound  access list is HQ-GUEST-IN
+HQ-GW1#
+show ip interface Vlan50 | include access list
+  Outgoing access list is not set
+  Inbound  access list is HQ-IOT-IN
+HQ-GW1#

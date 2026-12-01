@@ -1,0 +1,19 @@
+show ip arp inspection statistics vlan 20
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   20              3              0              0              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   20              1              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   20                   0                        0                       0
+HN-ASW1#
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 2
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+HN-ASW1#

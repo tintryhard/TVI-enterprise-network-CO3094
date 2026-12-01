@@ -1,0 +1,78 @@
+show ip access-lists
+Extended IP access list CISCO-CWA-URL-REDIRECT-ACL
+    100 deny udp any any eq domain
+    101 deny tcp any any eq domain
+    102 deny udp any eq bootps any
+    103 deny udp any any eq bootpc
+    104 deny udp any eq bootpc any
+    105 permit tcp any any eq www
+Extended IP access list HN-GUEST-IN
+    10 permit udp host 10.20.32.2 host 224.0.0.102 eq 1985
+    20 permit udp host 10.20.32.3 host 224.0.0.102 eq 1985 (227 matches)
+    30 permit udp any eq bootpc host 255.255.255.255 eq bootps (4 matches)
+    40 permit udp 10.20.32.0 0.0.0.255 eq bootpc host 10.10.47.10 eq bootps
+    50 permit udp 10.20.32.0 0.0.0.255 host 10.10.47.10 eq domain (81 matches)
+    60 permit tcp 10.20.32.0 0.0.0.255 host 10.10.47.10 eq domain
+    70 permit icmp 10.20.32.0 0.0.0.255 host 203.0.113.6 echo (2 matches)
+    80 permit tcp 10.20.32.0 0.0.0.255 host 203.0.113.6 eq www (4 matches)
+    90 permit tcp 10.20.32.0 0.0.0.255 host 203.0.113.6 eq 443
+    95 permit udp host 10.10.47.10 eq bootps 10.20.32.0 0.0.0.255 eq bootps
+    100 deny ip any any (13 matches)
+Extended IP access list HN-IOT-IN
+    10 permit udp host 10.20.14.2 host 224.0.0.102 eq 1985
+    20 permit udp host 10.20.14.3 host 224.0.0.102 eq 1985 (226 matches)
+    30 permit udp any eq bootpc host 255.255.255.255 eq bootps (36 matches)
+    40 permit udp 10.20.14.0 0.0.0.255 eq bootpc host 10.10.47.10 eq bootps
+    50 permit udp 10.20.14.0 0.0.0.255 host 10.10.47.10 eq domain (1 match)
+    60 permit tcp 10.20.14.0 0.0.0.255 host 10.10.47.10 eq domain
+    65 permit udp host 10.10.47.10 eq bootps 10.20.14.0 0.0.0.255 eq bootps (4 matches)
+    70 deny ip any any (31 matches)
+Extended IP access list preauth_ipv4_acl (per-user)
+    10 permit udp any any eq domain
+    20 permit tcp any any eq domain
+    30 permit udp any eq bootps any
+    40 permit udp any any eq bootpc
+    50 permit udp any eq bootpc any
+    60 deny ip any any
+HN-GW1#
+show ipv6 access-list
+IPv6 access list HN-GUEST6-IN
+    permit udp FE80::/10 host FF02::66 eq 2029 (229 matches) sequence 10
+    permit icmp any any nd-ns (1 match) sequence 20
+    permit icmp any any nd-na sequence 30
+    permit icmp any any router-solicitation (1 match) sequence 40
+    permit icmp any any packet-too-big sequence 50
+    permit icmp any any destination-unreachable sequence 60
+    permit icmp any any time-exceeded sequence 70
+    permit icmp any any parameter-problem sequence 80
+    deny ipv6 any any (3 matches) sequence 90
+IPv6 access list HN-IOT6-IN
+    permit udp FE80::/10 host FF02::66 eq 2029 (228 matches) sequence 10
+    permit icmp any any nd-ns (4 matches) sequence 20
+    permit icmp any any nd-na sequence 30
+    permit icmp any any router-solicitation (4 matches) sequence 40
+    permit icmp any any packet-too-big sequence 50
+    permit icmp any any destination-unreachable sequence 60
+    permit icmp any any time-exceeded sequence 70
+    permit icmp any any parameter-problem sequence 80
+    deny ipv6 any any (14 matches) sequence 90
+IPv6 access list preauth_ipv6_acl (per-user)
+    permit udp any any eq domain sequence 10
+    permit tcp any any eq domain sequence 20
+    permit icmp any any nd-ns sequence 30
+    permit icmp any any nd-na sequence 40
+    permit icmp any any router-solicitation sequence 50
+    permit icmp any any router-advertisement sequence 60
+    permit icmp any any redirect sequence 70
+    permit udp any eq 547 any eq 546 sequence 80
+    permit udp any eq 546 any eq 547 sequence 90
+    deny ipv6 any any sequence 100
+HN-GW1#
+show ip interface Vlan70 | include access list
+  Outgoing access list is not set
+  Inbound  access list is HN-GUEST-IN
+HN-GW1#
+show ip interface Vlan50 | include access list
+  Outgoing access list is not set
+  Inbound  access list is HN-IOT-IN
+HN-GW1#

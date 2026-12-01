@@ -1,0 +1,9 @@
+== HQ-PC
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+== HN-PC
+3 packets transmitted, 3 received, 0% packet loss, time 2008ms
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+== DN-PC
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms

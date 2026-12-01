@@ -1,0 +1,21 @@
+== HQ-PC 10.10.0.169
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+traceroute to 203.0.113.6 (203.0.113.6), 30 hops max, 60 byte packets
+ 1  10.10.0.2  14.522 ms
+ 2  10.10.240.1  63.499 ms
+ 3  192.0.2.2  95.995 ms
+ 4  203.0.113.6  101.402 ms
+== HN-PC 10.20.0.168
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+traceroute to 203.0.113.6 (203.0.113.6), 30 hops max, 60 byte packets
+ 1  10.20.0.2  12.760 ms
+ 2  10.20.240.1  19.351 ms
+ 3  192.0.2.6  58.229 ms
+ 4  203.0.113.6  66.944 ms
+== DN-PC 10.30.0.167
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+traceroute to 203.0.113.6 (203.0.113.6), 30 hops max, 60 byte packets
+ 1  10.30.0.2  50.989 ms
+ 2  10.30.240.1  129.935 ms
+ 3  192.0.2.10  127.237 ms
+ 4  203.0.113.6  126.044 ms

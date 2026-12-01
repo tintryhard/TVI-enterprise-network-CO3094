@@ -1,0 +1,36 @@
+show ip nat statistics
+Total active translations: 0 (0 static, 0 dynamic; 0 extended)
+Peak translations: 36, occurred 00:10:02 ago
+Outside interfaces:
+  GigabitEthernet0/2, GigabitEthernet0/3
+Inside interfaces: 
+  GigabitEthernet0/0, GigabitEthernet0/1
+Hits: 81  Misses: 0
+CEF Translated packets: 66, CEF Punted packets: 15
+Expired translations: 38
+Dynamic mappings:
+-- Inside Source
+[Id: 1] route-map PAT-ISP1 interface GigabitEthernet0/2 refcount 0
+[Id: 2] route-map PAT-ISP2 interface GigabitEthernet0/3 refcount 0
+
+Total doors: 0
+Appl doors: 0
+Normal doors: 0
+Queued Packets: 0
+HN-EDGE1#
+show ip nat translations
+HN-EDGE1#
+show running-config | section ip nat|route-map PAT
+ ip nat inside
+ ip nat inside
+ ip nat outside
+ ip nat outside
+ip nat inside source route-map PAT-ISP1 interface GigabitEthernet0/2 overload
+ip nat inside source route-map PAT-ISP2 interface GigabitEthernet0/3 overload
+route-map PAT-ISP2 permit 10
+ match ip address HN-PAT
+ match interface GigabitEthernet0/3
+route-map PAT-ISP1 permit 10
+ match ip address HN-PAT
+ match interface GigabitEthernet0/2
+HN-EDGE1#

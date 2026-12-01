@@ -1,0 +1,8 @@
+# HN-PC in IOT VLAN50, lease 10.20.14.168
+DNS to HQ-SVC 10.10.47.10          ALLOW
+Internet ping 203.0.113.6          BLOCK
+Internet HTTP 203.0.113.6 tcp/80   BLOCK
+Corp HQ-PC 10.10.0.169             BLOCK
+Corp DN-PC 10.30.0.167             BLOCK
+HQ-SVC ping 10.10.47.10            BLOCK
+Gateway VIP 10.20.14.1             BLOCK
