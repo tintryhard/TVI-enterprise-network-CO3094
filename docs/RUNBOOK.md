@@ -1,51 +1,43 @@
-# Runbook dựng simulation EVE-NG
+# Build runbook — EVE-NG lab `TVI-Compact-20`
 
-## 0. Preflight — bắt buộc
-- Dựng project riêng, không bridge DHCP vào mạng thật. Xác nhận `/dev/kvm`, boot thử từng họ IOSv, IOSv-L2 và Ubuntu Server minimal. Ghi `show version`, image/template, RAM/vCPU, tên NIC. Chỉ dùng image có quyền sử dụng.
-- Cisco P01–P04 dự kiến Gi0/0–0/3, P05 Gi1/0; Linux eth0–eth4; đây chưa phải tên cổng chắc chắn. Chú ý IOSv có thể cần thêm adapter group để có Gi1/0. ISP1 và HQ-ASW1 cần ít nhất 5 cổng; HQ-ASW1 cần 6 nếu thêm client test. HQ-GW1/2 cần 4. Đối chiếu bằng console và EVE link labels. Không đánh đồng cổng EVE với tên IOS.
-- Tạo các node đặt tên theo baseline. Trước khi đổi naming convention theo rubric, thống nhất bảng tên và cập nhật inventory/script/topology cùng lúc. Đừng đổi riêng một hostname.
-- Chạy mỗi nhóm nhỏ trước, sau đó bật full lab nếu đủ tài nguyên. Nếu không đủ RAM, dùng host mạnh hơn hoặc báo giới hạn tích hợp, không tuyên bố full lab đã pass từ test rời.
-- Sao lưu snapshot/clone hoặc export config ở mỗi checkpoint. Không apply config qua SSH đang có nguy cơ mất đường quản trị. Mỗi file CLI có thể vào config mode, nên apply riêng ở privileged EXEC; không nối thẳng các file thành startup-config.
+This runbook describes the procedure used to build the lab, in deployment order. Each phase ends with an acceptance gate; the corresponding evidence is listed in the phase README under `Implementation/`. Configuration files are applied from the console in privileged EXEC mode, one file at a time, with `Implementation/tools/ios_console.py apply` (which reports every rejected command).
 
-## 1. Campus L2 + HSRP (Phase2)
-- Dựng 3 cụm GW1/GW2/ASW1 theo L01–L05, L10–L14, L19–L23. Hai dây GW–GW là Po1; ASW uplink độc lập, không EtherChannel xuyên hai switch. Gắn các PC theo VLAN 10/20/30.
-- Apply `Baseline/Phase2/Configurations/Phase2/Campus/<hostname>.cfg` cho 9 switch. Các cổng routed dự trữ đang shutdown, sẽ mở ở Phase3. Kiểm tra VLAN, trunk native 998, allowed list, LACP, Rapid PVST+, HSRP priority/preempt. Shutdown các port không dùng, VLAN999. Nếu image không nhận `switchport trunk encapsulation dot1q`, kiểm tra hỗ trợ cố định dot1q trước khi bỏ lệnh.
-- Sau khi IPv4 ổn, dùng `IPv6-FHRP/` trên 6 GW nếu image hỗ trợ. Kiểm tra SLAAC/RA, nhóm HSRPv6, virtual link-local; không gọi DHCPv6 là đã triển khai.
-- Gắn HQ-SVC L34 (HQ-ASW1 P04/Gi0/3) ngay Phase2, VLAN80 đã có sẵn trong 3 file Campus HQ. Không dùng staging/transition cũ.
-- Gate: Po1 bundled, STP root/alternate, VIP ping, chuyển HSRP. Nếu chưa có DHCP, để các test DHCP/DNS pending. Xem `Baseline/Phase2/Design/implementation-guide.md`.
+## 0. Preparation
+1. Host: VMware Workstation Pro with *Virtualize Intel VT-x/EPT* enabled; Windows Hyper-V and virtualization-based security disabled so that nested virtualization is available.
+2. EVE-NG: confirm `/dev/kvm`; install the images `viosl2-152` (IOSv-L2), `vios-159` (IOSv) and `linux-ubuntu-2204` under `/opt/unetlab/addons/qemu/` and run `/opt/unetlab/wrappers/unl_wrapper -a fixpermissions`.
+3. Create the 20 nodes with the hostnames of `Build/02-node-inventory.csv` and the 31 links of `Build/01-wiring.csv`. On IOSv-L2 the fifth port is `Gi1/0`; on IOSv the ports are `Gi0/0`–`Gi0/7`.
+4. Prepare the Linux hosts as described in `Implementation/00-lab-setup/README.md`.
+5. Start nodes in batches; the full lab uses approximately 17 GiB of guest memory.
 
-## 2. Underlay (Phase3)
-- Nối L06/L07, L15/L16, L24/L25. Apply `Baseline/Phase3/Configurations/Phase3/Underlay/` cho 6 GW + 3 EDGE. Đây là cấu hình cộng dồn lên Campus, không thay thế Phase2. Check /31, /127, loopback, OSPF FULL; không có OSPF trên ISP/user ports. `Tracking/` sau khi P04 up; `Tracking-IPv6/` chỉ khi IPv6 FHRP đã xác nhận.
-- Gate: 6 link OSPF (2/site), mỗi Edge có 2 FULL, mỗi GW có 1 FULL theo từng AF. 18 cặp loopback có hướng; kiểm tra VLAN80 passive trên hai GW HQ và route 10.10.47.0/24 trên HQ-EDGE1. Không có WAN private routes lúc này.
+## 1. Campus Layer 2 and HSRP (Phase 2)
+- Apply `Baseline/Phase2/Configurations/Phase2/Campus/<host>.cfg` to the nine switches, then `IPv6-FHRP/<host>.cfg` to the six gateways.
+- Gate: Po1 bundled with both members; gateway 1 is STP root for all user VLANs; HSRP active on gateway 1 and standby on gateway 2 for every IPv4 and IPv6 group; hosts reach the virtual gateway.
 
-## 3. HQ-SVC — VLAN80 permanent (có thể thực hiện ngay Phase2)
-- Nối L34 HQ-ASW1 Gi0/3 đến NIC Linux. GW1 .2, GW2 .3, VIP .1; HSRP group80. HQ-SVC 10.10.47.10/24 gateway 10.10.47.1. IPv6 ::10/64 qua verified RA/HSRPv6 FE80::1 nếu hỗ trợ. Không chạy DHCP scope VLAN80.
-- Cài dnsmasq/dnsutils/tcpdump theo `Baseline/Phase2/Services/setup.md`. Đổi LAB_NIC_REPLACE; 13 scope giữ nguyên. Kiểm tra HQ DHCP/DNS trước WAN, branch sau Phase4. Lưu guest network config và service persistent; không nối DHCP lab ra mạng thật.
-- Test ping VIP, DHCP/DNS, stop GW1 hoặc shut GW1 P04 sau OSPF, restore; đo thời gian hồi phục. HQ-ASW1/HQ-SVC đơn vẫn là SPOF. Production Data Center chỉ logical design; EVPN-VXLAN runtime deferred, chưa có giảng viên chấp thuận.
+## 2. Underlay (Phase 3)
+- Apply `Baseline/Phase3/Configurations/Phase3/Underlay/` to the six gateways and three edge routers, then `Tracking/` and `Tracking-IPv6/` to the gateways.
+- Gate: each edge has two FULL adjacencies and each gateway one, for OSPFv2 and OSPFv3; all intra-site loopback pairs reachable from Loopback0; `10.10.47.0/24` present on HQ-EDGE1.
 
-## 4. WAN/BGP/IPsec/NAT (Phase4)
-Các file trong CLI-Reference là bản mở rộng từ syntax reference và CSV Phase4, chưa được CLI parser của image xác nhận. Dùng `Baseline/Phase4/Design/implementation-guide.md` để hiểu chính sách. Nếu cổng thực tế khác, sửa mọi chỗ (interface, NAT match, source tunnel, route pin, QoS).
-1. Nối L08/09, L17/18, L26/27, L37/38. INET-PC static 203.0.113.6/30 GW 203.0.113.5. Apply `04a-transport` cho ISP1, ISP2 và 3 EDGE. Gate: 7 IPv4 transport BGP sessions Established, không có private prefix ở ISP, sourced ping outer peer thành công. ISP2 chỉ học INET qua ISP1.
-2. `04b-ipsec-SUBSTITUTE-PSK`: thay từng token `<T01_PSK>`… bằng secret khác nhau cho từng tunnel, cùng secret ở hai đầu tương ứng, thao tác local trên console; không commit. Tunnels ở shutdown. Kiểm tra IKEv2/profile/transform/route pin; apply `04c-enable-tunnels` sau khi hai đầu xong. Gate: cả 4 tunnel protected, ping inner IPv4/IPv6, SA/counters tăng, capture ESP/UDP4500; up/up một mình không đủ. Không chạy tunnel cleartext khi crypto lỗi.
-3. `04d-overlay-BGP` trên ba EDGE, kiểm tra 8 AF-specific peerings (4 tunnel × 2 AF; đếm cùng 7 transport = 15, không nhân đôi hai đầu). `04e-redistribution` chỉ sau khi overlay ổn; quảng bá remote VLAN prefix + INET IPv4 vào OSPF có filter. Kiểm tra table cả hai chiều. Branch DHCP/DNS lúc này mới có thể hoạt động qua WAN; test trước ACL.
-4. `04f-nat` trên 3 EDGE. Test từ từng corporate client tới INET-PC, `show ip nat translations`, private traffic không NAT. Shutdown một local ISP1 link và kiểm tra đường tunnel/Internet qua ISP2 khi ISP1 router vẫn sống. Restore sau test. Nếu toàn ISP1 chết, chỉ VPN failover được kỳ vọng; INET-PC mất.
-5. Lưu checkpoint sau WAN trước security. Apply `04g-guest-iot-ACL` từng VLAN, cả 2 GW, test DHCP/DNS/FHRP và negative traffic. Đây chỉ là ACL Guest/IoT ingress tham chiếu; không phải stateful/đầy đủ tất cả zone. Hoàn thiện corporate/voice/management policies theo security-policy.md với allow cần thiết (đặc biệt test flows), cả chiều ngược nếu yêu cầu. IoT collector chưa tồn tại. Optional WAN ingress ACL có trong syntax reference, cần review return traffic/NAT/crypto thứ tự trước khi attach.
-6. `04h-snooping` trên 3 ASW. Chuyển client user sang DHCP, verify binding trên port thật. Sau đó `04i-DAI-after-bindings`; giữ uplinks trusted, client ports untrusted. VLAN80 service static và VLAN99 management không thuộc snooping/DAI user VLAN list; giữ HQ-SVC/HQ-AUTO ở cổng riêng, không mở trust cho user port. Cổng test thêm cũng cần port security/snooping rate limit phù hợp; không trust client. Dùng binding/ARP ACL hợp lệ nếu static. Chạy negative tests chỉ trong lab cô lập. Cấm Telnet/HTTP plaintext và SNMPv1/v2c; SSHv2/VTY ACL dùng console với tài khoản dự phòng; kiểm tra service đã tắt thực tế, không tắt SSH đang dùng. Không tuyên bố NGFW/SASE/MPLS/WLC đã hoạt động.
-7. Gate: tất cả authorized inter-site flow, remote DHCP, BGP/IPsec, NAT, guest blocked, DAI valid client, HSRP/OSPF regression. Ghi runtime evidence; lưu cấu hình verified.
+## 3. Central services (HQ-SVC, VLAN 80)
+- Deploy the files of `Baseline/Phase2/Services/HQ-SVC/` (dnsmasq, netplan, chrony, rsyslog).
+- Gate: an HQ client obtains a lease in `.100–.199` with router `.1` and DNS `10.10.47.10`; `dig @10.10.47.10 svc.tvi.test` returns `10.10.47.10`.
 
-## 5. QoS (Phase5)
-- Dùng lại HQ-PC/HN-PC/DN-PC (Linux) ở VLAN60 theo test hoặc port test: HQ P06/Gi1/1, HN/DN P04/Gi0/3. Không dùng HQ P04 (HQ-SVC) hay P05 (HQ-AUTO). Không ghi đè MAC/DAI binding cũ; renew DHCP, ghi lease. Dùng `Baseline/Phase5/Testing/traffic-lab.md`; kiểm tra security permits cho đúng luồng hai chiều trước QoS.
-- `05-qos-SUBSTITUTE-LEASES`: đổi LOCAL_xx_LEASE/REMOTE_LEASE theo lease thật; thêm rule cho mọi hướng/endpoint cần đo, không match toàn bộ UDP. Xác nhận MQC hierarchy, priority 400 kbps, bandwidth 300 kbps, parent shape 2 Mbps trên cả hai egress. `LAB-CONTROL` để so sánh shape giống nhau không LLQ (detach parent trước). Kiểm tra mark ở ingress và outer DSCP, dùng `qos pre-classify` nếu cần và được hỗ trợ; không giả định lệnh đó tự bảo đảm outer marking.
-- Chạy iperf3 voice UDP 64kbps/5004 và background 3Mbps/5201; A không nghẽn, B shape không LLQ, C shape+LLQ. Thu JSON receiver và policy counters, lặp 3 lần nếu có thể, ghi đường ISP đang dùng. Video 5006/300kbps kiểm tra AF31 riêng. Nếu image không hỗ trợ shape/LLQ hoặc capture không đúng marking, ghi BLOCKED/FAIL và dùng image hợp lệ khác nếu có.
-- Restore VLAN/ACL thử nghiệm, kiểm thử lại guest/DHCP/DAI/BGP. Không để test access port mở thừa.
+## 4. WAN, security (Phase 4)
+1. **Transport** — apply `CLI-Reference/04a-transport` to ISP1, ISP2 and the three edges. Gate: seven transport sessions Established; providers hold only public transport prefixes.
+2. **IPsec** — substitute a distinct pre-shared key for each tunnel in `04b-ipsec-SUBSTITUTE-PSK` locally (never committed), apply on both ends, then `04c-enable-tunnels`. Gate: four IKEv2 SAs `READY`, inner IPv4/IPv6 pings succeed, encapsulation counters increase, captures on the provider links show ESP only.
+3. **Overlay** — apply `04d-overlay-BGP`, then `04e-redistribution`. Gate: eight overlay sessions (four tunnels × two address families); remote VLAN prefixes present as OSPF external type-1 routes at every gateway; branch clients obtain DHCP leases across the WAN.
+4. **NAT** — apply `04f-nat`. Gate: clients reach INET-PC with translated source addresses; inter-site traffic is not translated; Internet access continues through ISP2 when the local ISP1 link fails.
+5. **Access control** — apply `04g-guest-iot-ACL` to both gateways of each site. Gate: Guest and IoT allow/deny matrix as specified in `Implementation/05-phase4c-nat-security/README.md`.
+6. **Layer 2 security** — apply `04h-snooping` to the access switches, let the clients renew their leases, verify the bindings, then apply `04i-DAI-after-bindings`. Gate: valid clients unaffected; ARP with an unbound source and DHCP server messages from client ports are dropped.
 
-## 6. Automation (Phase5 v1.1)
-- Thêm X01 HQ-AUTO ở VLAN99: Linux 10.10.46.20/24 GW 10.10.46.1, không nối Internet thật; cấu hình port theo `05-management-REVIEW/HQ-ASW1.cfg` sau khi xác nhận không trùng port/IP. 20 node đã bao gồm controller. Test Linux guest riêng có thể tái sử dụng tuần tự.
-- Hai branch EDGE loopback chưa export trong Phase4; dùng optional `05-management-REVIEW` delta theo approved policy (chỉ /32 hai branch tới HQ, không ISP, không export sang branch khác). Kiểm tra inbound prefix refresh theo CLI và routing/return path tới HQ-AUTO. Hạn chế VTY TCP22 nguồn controller, kiểm tra cả IPv6 quản trị hoặc tắt không dùng. Không mở tất cả nguồn. ISP quản trị console hoặc mạng riêng; không expose SSH qua WAN. Nếu đề yêu cầu automation cả ISP, phải bổ sung management path riêng có phê duyệt.
-- HQ-SVC có DHCP/DNS; cài NTP và Syslog riêng (chrony/rsyslog hoặc tương đương đã kiểm chứng), bind đúng interface, cho phép nguồn quản trị, kiểm tra UDP123/514 và log nhận được. Không claim AAA tập trung, lab local AAA có console fallback. SSH bootstrap từ console, xác minh host key, enable từng record trong inventory sau khi reachability. Không ghi mật khẩu trong YAML/Git.
-- Copy nguyên `Baseline/Phase5` lên controller vì script đọc Reference relative paths. Trong thư mục Phase5: `python -m pip install -r Automation/requirements.txt`, `python Automation/auto_provision.py plan`, `python -m unittest discover -s Automation -p 'test_*.py' -v`. Sau đó backup HQ-GW1, apply `--target HQ-GW1 --yes --vlan-only`, validate và chạy lần hai kiểm tra no change. Full baseline chỉ khi NTP/Syslog/SSH sẵn sàng; AAA opt-in `--allow-aaa` với console và login dự phòng. Xem `Automation/START-HERE.md` cho CLI đầy đủ. Đừng ghi PASS nếu chỉ unit test mocked.
-- Gate: reachable authorized targets, before/after, no-change rerun, backup/log file, drift detection và OSPF/BGP validate. HSRP/STP/QoS manual verification. Test lỗi SSH trên node lab được phép, không log credentials.
+## 5. Quality of service (Phase 5)
+- Move the two measurement hosts to VLAN 60, renew their leases, substitute the leases into `CLI-Reference/05-qos-SUBSTITUTE-LEASES` and apply it, followed by `Implementation/06-phase5-qos/lab-scaled-policy.cfg`.
+- Run `Implementation/tools/qos_probe_run.sh` (scenarios A, B, C, three runs each). Gate: no drops on the access-layer uplink; EF traffic protected under congestion.
 
-## 7. Integration & return
-- Chạy `Acceptance/master-test-matrix.csv` theo phase, ưu tiên FIRST. test branch DHCP cuối Phase4/5. Thu CLI, pcap, measurements, actual topology; không dùng output mẫu làm evidence. Checkpoint trước mỗi lỗi, gây một failure rồi restore và xác nhận hội tụ.
-- Sau khi toàn module ổn, kiểm tra một lần với tất cả node cần thiết đang bật. Nếu không đủ RAM, ghi BLOCKED integration. Save startup configs, export lab (không kèm image bản quyền), kiểm tra reopen/restart từ bản sao cô lập; lưu service persistent. Gửi theo RETURN-CHECKLIST, không gửi secrets vào Git.
+## 6. Automation (Phase 5)
+- Apply `Implementation/07-phase5-automation/bootstrap-ssh.cfg` (secret substituted locally) to the twelve managed devices and `CLI-Reference/05-management-REVIEW` to HQ-ASW1 and the three edges.
+- Prepare HQ-AUTO (Netmiko, package under `/opt/tvi/Phase5`), enrol host keys with `Implementation/tools/verify_hostkeys.py`, then run `backup`, `apply`, a second `apply` and `validate` as documented in `Implementation/07-phase5-automation/README.md`.
+- Gate: all targets reachable over SSH; before/after snapshots and log written; second run reports `changed=False`; NTP synchronised and syslog received on HQ-SVC.
+
+## 7. Integration
+- Run the end-to-end matrix of `Implementation/08-final-e2e/` and save the configuration of every device (`write memory`).
+- Export sanitised startup configurations to `Configurations/`.

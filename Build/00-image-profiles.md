@@ -1,8 +1,9 @@
-# Required image profiles — Compact
-| Image family | Profile theo tài liệu | Nodes | RAM thử nghiệm/node |
-|---|---|---:|---:|
-| Cisco vIOS-L2 | viosl2-adventerprisek9-m.vmdk.SSA.152-4.0.55a | 9 | 1024 MiB |
-| Cisco vIOS-L3 | vios-adventerprisek9-m.spa.152-4.M3 | 5 | 512–1024 MiB |
-| Linux | Ubuntu Server minimal | 6 | 512 MiB (cần kiểm tra boot/service) |
+# Image profiles — Compact lab
 
-6 Linux gồm HQ-SVC, HQ-AUTO, HQ-PC, HN-PC, DN-PC, INET-PC; cùng image, không FRR/Keepalived, không VPCS. Dùng image được cấp phép, SFTP tới EVE, xác nhận template/filename và fixpermissions theo tài liệu EVE. Không upload image lên GitHub. Tổng mục tiêu 14.5–17 GiB node RAM (9 GiB + 2.5–5 GiB + 3 GiB = 14.5–17 GiB); chưa tính EVE/VMware/Windows. Không bảo đảm host 16 GiB chạy cùng lúc. Dựng module trước; integration trên host đủ RAM hoặc ghi BLOCKED. KVM/feature support vẫn cần kiểm tra.
+| Image family | EVE-NG image folder | Software version | Nodes | RAM per node |
+|---|---|---|---:|---:|
+| Cisco IOSv-L2 | `viosl2-152` | IOS vios_l2 15.2 (Experimental, 2020-09-24) | 9 | 1024 MiB |
+| Cisco IOSv | `vios-159` | IOSv 15.9(3)M6 | 5 | 1024 MiB |
+| Linux | `linux-ubuntu-2204` | Ubuntu Server 22.04.5 LTS | 6 | 512 MiB |
+
+The six Linux nodes (HQ-SVC, HQ-AUTO, HQ-PC, HN-PC, DN-PC, INET-PC) share one base disk; each node keeps its own copy-on-write overlay. Total guest memory is approximately 17 GiB. Images are licensed material and are not stored in this repository.

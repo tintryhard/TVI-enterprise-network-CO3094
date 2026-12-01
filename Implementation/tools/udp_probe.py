@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""UDP probe without a TCP control channel (iperf3's control TCP dies in a congested queue).
+"""UDP probe for QoS measurements; it needs no TCP control channel, so it stays valid in saturated queues.
 
   udp_probe.py send HOST PORT PPS SIZE SECONDS     packets carry seq + send time
   udp_probe.py recv PORT SECONDS                   prints JSON: sent/received/loss/jitter

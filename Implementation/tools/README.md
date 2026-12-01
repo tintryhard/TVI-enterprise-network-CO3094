@@ -1,32 +1,31 @@
-# Công cụ dùng khi hiện thực lab
+# Lab tooling
 
-Các script dưới đây không thuộc thiết kế mạng; chúng là công cụ để nạp cấu hình, thu bằng chứng và đo đạc. Trừ khi ghi khác, chạy trên **EVE-NG host** (root), đặt ở `/root/`.
+These scripts support the deployment and verification of the lab; they are not part of the network design. Unless stated otherwise they run as root on the **EVE-NG host** from `/root/`.
 
-## Điều khiển thiết bị Cisco
-| Script | Mục đích | Cách dùng |
+## Cisco devices
+| Script | Purpose | Usage |
 |---|---|---|
-| `ios_console.py` | Điều khiển console IOS qua telnet `127.0.0.1:32768+<node-id>`: tự trả lời setup dialog/`[yes/no]`/`[confirm]`, vào `enable`, tắt phân trang; gửi file CLI từng dòng và báo mọi dòng lỗi `%` | `ios_console.py PORT show "cmd" ...` · `ios_console.py PORT apply FILE` |
-| `ev.sh` | Thu bằng chứng song song: cùng các lệnh show trên nhiều thiết bị, mỗi thiết bị một file | `ev.sh OUTDIR "HQ-GW1 HQ-GW2" "show standby brief"` |
-| `audit.py` | So từng file CLI tham chiếu (theo `Build/04-config-index.csv`) với running-config, báo % dòng đã có | `audit.py REPO_DIR RUNCFG_DIR` |
-| `verify_hostkeys.py` | Ghi nhận host key SSH cho HQ-AUTO chỉ khi key thấy qua mạng trùng key in trên console (`show ip ssh`) | `verify_hostkeys.py inventory.yaml` |
+| `ios_console.py` | Drives an IOS console over telnet `127.0.0.1:32768+<node-id>`: answers setup, `[yes/no]` and `[confirm]` prompts, enters privileged mode, disables paging; sends a CLI file line by line and reports every rejected command (`%`) | `ios_console.py PORT show "cmd" ...` · `ios_console.py PORT apply FILE` |
+| `ev.sh` | Evidence collection: runs the same show commands on several devices in parallel, one output file per device | `ev.sh OUTDIR "HQ-GW1 HQ-GW2" "show standby brief"` |
+| `audit.py` | Compares every reference CLI file (per `Build/04-config-index.csv`) with the device running-configuration and reports the share of lines present | `audit.py REPO_DIR RUNCFG_DIR` |
+| `verify_hostkeys.py` | Enrols SSH host keys on HQ-AUTO only when the key observed over the network equals the key shown on the console (`show ip ssh`) | `verify_hostkeys.py inventory.yaml` |
 
-`/root/nodes.txt` (bảng `node-id hostname`) dùng chung cho các script; xem `../00-lab-setup/README.md`.
+`/root/nodes.txt` (pairs `node-id hostname`) is shared by these scripts; see `../00-lab-setup/README.md`.
 
-## Điều khiển node Linux
-| Script | Mục đích | Cách dùng |
+## Linux hosts
+| Script | Purpose | Usage |
 |---|---|---|
-| `ep.sh` | Chạy lệnh trên node Linux qua SSH bằng địa chỉ kiểm thử `198.18.<id>.1`; tự gắn `198.18.<id>.254` vào bridge của node, đặt ARP tĩnh và quy tắc `ebtables` để switch không bao giờ thấy traffic kiểm thử | `ep.sh HQ-PC "ip -br addr"` |
-| `acl_probe.sh` | Chạy trên PC: in ALLOW/BLOCK cho từng luồng (icmp/tcp/dns) | `ep.sh HN-PC "bash -s -- 'label:icmp:10.10.0.169'" < acl_probe.sh` |
-| `rogue_offer.py` | Kiểm thử âm: phát DHCPOFFER giả từ cổng PC (DHCP snooping phải chặn) | `ep.sh HN-PC "python3 -" < rogue_offer.py` |
+| `ep.sh` | Runs a command on a Linux host over SSH through the test-access address `198.18.<id>.1`; attaches `198.18.<id>.254` to the host's bridge with a static ARP entry and an `ebtables` rule so that switch ports never see this traffic | `ep.sh HQ-PC "ip -br addr"` |
+| `acl_probe.sh` | Runs on a client and prints ALLOW/BLOCK for each flow (icmp, tcp, dns) | `ep.sh HN-PC "bash -s -- 'label:icmp:10.10.0.169'" < acl_probe.sh` |
+| `rogue_offer.py` | Negative test: broadcasts DHCPOFFER messages from a client port, which DHCP snooping must drop | `ep.sh HN-PC "python3 -" < rogue_offer.py` |
 
-## Đo QoS
-| Script | Mục đích |
+## QoS measurement
+| Script | Purpose |
 |---|---|
-| `udp_probe.py` | Phát/nhận UDP có số thứ tự + timestamp; tính mất gói và jitter (RFC 3550) mà không cần kênh TCP điều khiển. Chạy trên PC. |
-| `qos_probe_run.sh` | Điều phối thí nghiệm A/B/C × 3 lần bằng `udp_probe.py` (bản dùng cho kết quả cuối) |
-| `qos_run.sh` | Bản điều phối dùng iperf3 (các lần đo đầu; iperf3 hỏng khi nghẽn — xem `../06-phase5-qos/README.md`) |
-| `qos_summary.py` | Tổng hợp JSON (iperf3 hoặc udp_probe) và bộ đếm policy-map thành bảng Markdown |
+| `udp_probe.py` | UDP sender/receiver with per-packet sequence numbers and timestamps; reports loss and RFC 3550 jitter without a TCP control channel. Runs on the clients. |
+| `qos_probe_run.sh` | Runs scenarios A, B and C three times each with `udp_probe.py` and records the policy-map and access-uplink counters |
+| `qos_summary.py` | Summarises the probe results and policy-map counters as a Markdown table |
 
-## Lưu ý
-- Các script giả định topology và node-id của lab `TVI-Compact-20`; muốn dùng cho lab khác cần sửa bảng ánh xạ.
-- `ep.sh` dùng `StrictHostKeyChecking=no` vì chỉ đi tới node Linux trong lab cô lập qua địa chỉ không định tuyến; **không** áp dụng cho thiết bị mạng (thiết bị dùng `verify_hostkeys.py`).
+## Notes
+- The scripts assume the topology and node identifiers of the lab `TVI-Compact-20`.
+- `ep.sh` disables SSH host-key checking because it reaches only lab Linux hosts over a non-routed address; network devices are accessed with verified host keys (`verify_hostkeys.py`).
